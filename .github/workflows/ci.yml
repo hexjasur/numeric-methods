@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - master
-      - tauri-desktop
   pull_request:
     branches:
       - master
-      - tauri-desktop
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

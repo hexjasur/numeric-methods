@@ -1,11 +1,8 @@
 name: Release
 
 on:
-  # master'dagi release'larni faqat release-please.yml chaqiradi (workflow_call),
-  # aks holda ikkala workflow bir vaqtda ishlab, bitta tag uchun 2 ta release yaratadi.
-  push:
-    branches:
-      - tauri-desktop
+  # Release'larni faqat release-please.yml chaqiradi (workflow_call),
+  # aks holda ikkala workflow bir vaqtda ishlab, race holati yuzaga keladi.
   workflow_call:
     inputs:
       force:
