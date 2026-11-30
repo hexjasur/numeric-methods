@@ -1,10 +1,18 @@
 name: Release
 
 on:
+  # master'dagi release'larni faqat release-please.yml chaqiradi (workflow_call),
+  # aks holda ikkala workflow bir vaqtda ishlab, bitta tag uchun 2 ta release yaratadi.
   push:
     branches:
-      - master
       - tauri-desktop
+  workflow_call:
+    inputs:
+      force:
+        description: 'Force release even if tag exists'
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       force:
@@ -162,6 +170,15 @@ jobs:
           releaseBody: ${{ steps.changelog.outputs.body }}
           releaseDraft: false
           prerelease: false
+
+      - name: Normalize release title
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          $version = "${{ needs.check-version.outputs.version }}"
+          gh release edit "v$version" --repo $env:GITHUB_REPOSITORY --title "Numeric Methods v$version"
 
       - name: Generate and publish Tauri updater manifest
         if: matrix.platform == 'windows-latest'

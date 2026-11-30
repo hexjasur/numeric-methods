@@ -36,3 +36,12 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+  release:
+    name: Build & Publish Assets
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    uses: ./.github/workflows/release.yml
+    with:
+      force: true   # tag'ni release-please allaqachon yaratgan
+    secrets: inherit
