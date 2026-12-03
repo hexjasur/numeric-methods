@@ -75,7 +75,7 @@ export interface MethodOgConfig {
   descriptionLines: string[];
   formulaLatex: string;
   conditionLatex?: string;
-  badge: string;
+  badge?: string;
   accent?: OgAccent;
 }
 
@@ -141,6 +141,10 @@ export function generateOgSvg({
       ${conditionSvg.inner}
     </svg>`
     : '';
+  const badgeSvg = badge
+    ? `<rect x="72" y="526" width="${Math.max(180, badge.length * 12 + 40)}" height="36" rx="8" fill="${accentSoft}" stroke="${accentColor}" stroke-opacity="0.4" />
+  <text x="${72 + Math.max(180, badge.length * 12 + 40) / 2}" y="550" fill="${accentColor}" font-size="16" font-family="${MONO}" font-weight="700" text-anchor="middle" letter-spacing="1">${escapeXml(badge)}</text>`
+    : '';
 
   return `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -180,8 +184,7 @@ export function generateOgSvg({
 
   <!-- Footer -->
   <line x1="72" y1="500" x2="1128" y2="500" stroke="${THEME.line}" stroke-width="1.5" />
-  <rect x="72" y="526" width="${Math.max(180, badge.length * 12 + 40)}" height="36" rx="8" fill="${accentSoft}" stroke="${accentColor}" stroke-opacity="0.4" />
-  <text x="${72 + Math.max(180, badge.length * 12 + 40) / 2}" y="550" fill="${accentColor}" font-size="16" font-family="${MONO}" font-weight="700" text-anchor="middle" letter-spacing="1">${escapeXml(badge)}</text>
+  ${badgeSvg}
   <text x="1128" y="552" fill="${THEME.ink}" font-size="24" font-family="${MONO}" font-weight="700" text-anchor="end">sonli-usullar<tspan fill="${accentColor}">.uz</tspan></text>
 </svg>`;
 }
@@ -198,7 +201,6 @@ export const ALL_OG_CONFIGS: MethodOgConfig[] = [
       'yechuvchi interaktiv online laboratoriya.',
     ],
     formulaLatex: "f(x) = 0 \\quad \\int_a^b f(x)\\,dx \\quad y' = f(x,y)",
-    badge: '13 TA USUL',
     accent: 'brand',
   },
   {
