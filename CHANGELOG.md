@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.7.1](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.7.0...numeric-methods-v3.7.1) (2026-12-03)
+
+
+### 🐛 Bug Fixes
+
+* **og:** remove method count from main preview 🐛 ([bea012e](https://github.com/hexjasur/numeric-methods/commit/bea012ea6155ed532a84d60a27f69c95e5f35e4f))
+
 ## [3.7.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.6.0...numeric-methods-v3.7.0) (2026-11-30)
 
 
