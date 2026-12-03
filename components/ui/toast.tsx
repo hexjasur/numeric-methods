@@ -54,10 +54,9 @@ function ToastCard({ item, onDismiss, closeLabel }: { item: ToastItem; onDismiss
   return (
     <div
       role={isError ? 'alert' : 'status'}
-      className="toast-frame pointer-events-auto relative w-full max-w-[460px] rounded-xl p-[1.5px] shadow-[var(--shadow)]"
+      className={`pointer-events-auto w-full max-w-[460px] rounded-xl border-2 ${isError ? 'border-neg' : 'border-pos'} bg-panel shadow-[var(--shadow)]`}
     >
-      <div className="toast-spin" aria-hidden="true" />
-      <div className="relative flex items-start gap-3 rounded-[10.5px] bg-panel px-4 py-3">
+      <div className="flex items-start gap-3 rounded-[10px] bg-panel px-4 py-3">
         <Icon size={18} className={`mt-0.5 shrink-0 ${isError ? 'text-neg' : 'text-pos'}`} aria-hidden="true" />
         <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink">{item.message}</p>
         <button
