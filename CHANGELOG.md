@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.8.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.7.0...numeric-methods-v3.8.0) (2026-12-06)
+
+
+### ✨ Features
+
+* **installer:** add NSIS installer artwork and manual Windows demo build ✨ ([d63fa76](https://github.com/hexjasur/numeric-methods/commit/d63fa761a17596b89ba5b6665a2cfbb7baf3677e))
+* **installer:** add NSIS sidebar and header images 🎨 ([748b8aa](https://github.com/hexjasur/numeric-methods/commit/748b8aaa86e61c246cb1a3dffe03823ed86ef728))
+* **installer:** wire sidebar and header images into NSIS config 🔧 ([b7273b6](https://github.com/hexjasur/numeric-methods/commit/b7273b67fbab692069b29469f00bbb32fb300864))
+
+
+### 🐛 Bug Fixes
+
+* **og:** remove method count from main preview 🐛 ([bea012e](https://github.com/hexjasur/numeric-methods/commit/bea012ea6155ed532a84d60a27f69c95e5f35e4f))
+
 ## [3.7.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.6.0...numeric-methods-v3.7.0) (2026-11-30)
 
 
