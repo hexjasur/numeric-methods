@@ -49,7 +49,9 @@
       "nsis": {
         "installMode": "both",
         "displayLanguageSelector": false,
-        "installerIcon": "icons/icon.ico"
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "icons/installer/installer-sidebar.bmp",
+        "headerImage": "icons/installer/installer-header.bmp"
       }
     }
   },
