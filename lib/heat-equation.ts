@@ -74,6 +74,7 @@ function parseNumber(value: string, label: string): number {
 }
 
 function compileFn(expression: string, label: string): Fn2 {
+  if (!expression.trim()) throw new Error(`${label}: ifodani kiriting`);
   const compiled = compileMath(expression);
   if (!compiled) throw new Error(`${label}: noto'g'ri ifoda — ${expression}`);
   return (x, t) => {
@@ -259,6 +260,20 @@ export function solveHeat(input: HeatInput): HeatResult {
   };
 }
 
+export const EMPTY_HEAT_INPUT: HeatInput = {
+  c2: '',
+  a: '',
+  b: '',
+  T: '',
+  n: '',
+  m: '',
+  f: '',
+  u0: '',
+  left: '',
+  right: '',
+  exact: '',
+};
+
 export const DEFAULT_HEAT_INPUT: HeatInput = {
   c2: '1',
   a: '0',
@@ -276,12 +291,12 @@ export const DEFAULT_HEAT_INPUT: HeatInput = {
 export const HEAT_PRESETS: Array<{ id: string; label: string; input: HeatInput }> = [
   {
     id: 'notebook',
-    label: 'Daftardagi masala: u_t = u_xx + 2t − 2',
+    label: 'Djabborov masalasi',
     input: DEFAULT_HEAT_INPUT,
   },
   {
     id: 'task1',
-    label: '1-masala: u_t = u_xx + 2cos2t + 6x·eᵗ',
+    label: '1-masala',
     input: {
       c2: '1',
       a: '0',
@@ -298,7 +313,7 @@ export const HEAT_PRESETS: Array<{ id: string; label: string; input: HeatInput }
   },
   {
     id: 'task4',
-    label: 'Masala 4: u_t = u_xx + 4t³ − 12x²',
+    label: 'Masala 4',
     input: {
       c2: '1',
       a: '0',
