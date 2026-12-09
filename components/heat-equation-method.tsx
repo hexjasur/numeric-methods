@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import katex from 'katex';
 import { useScrollToResult } from '@/components/ui/use-scroll-to-result';
-import { PsHero, PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
+import { PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
 import { DEFAULT_HEAT_INPUT, solveHeat, type HeatInput, type HeatResult } from '@/lib/heat-equation';
 
 const fmt = (value: number): string => {
@@ -312,14 +312,25 @@ export function HeatEquationMethod() {
   return (
     <div className="relative mx-auto max-w-[1160px] px-0 pb-12 sm:px-2 md:px-4">
       <PsStrip eyebrow="PDE / PARABOLIC" id="PDE" name="Issiqlik tenglamasi" />
-      <PsHero
-        eyebrow="Parabolik tenglama · To‘r usuli"
-        title="Issiqlik tenglamasi:"
-        titleHighlight="ochiq va oshkormas sxema"
-        lead="Vaqt bo‘yicha o‘zgaruvchan jarayonni chekli ayirmalar bilan yeching: har bir qadamni qo‘lda ko‘rinadigan shaklda kuzating."
-        conditionMain={<InlineTex tex="u_t = c^2\\, u_{xx} + f(x,t)" />}
-        conditionSub="ochiq (oshkor) va oshkormas sxemalar"
-      />
+      <section className="flex flex-wrap items-end justify-between gap-4 sm:gap-6 my-2 sm:my-4">
+        <div className="min-w-0 max-w-[620px]">
+          <span className="block font-mono text-[11px] sm:text-xs font-semibold tracking-[.12em] uppercase text-muted">
+            Parabolik tenglama · To‘r usuli
+          </span>
+          <h1 className="my-2 text-[clamp(26px,5vw,56px)] font-bold leading-[1.05] tracking-[-.04em] break-words">
+            Issiqlik tenglamasi: <em className="not-italic text-cyan">ochiq va oshkormas sxema</em>
+          </h1>
+          <p className="m-0 text-muted text-[14px] sm:text-[16px] leading-relaxed">
+            Vaqt bo‘yicha o‘zgaruvchan jarayonni chekli ayirmalar bilan yeching: har bir qadamni qo‘lda ko‘rinadigan shaklda kuzating.
+          </p>
+        </div>
+        <div className="relative shrink-0 rounded-[10px] border border-line bg-panel px-3 py-2 shadow-[var(--shadow)]">
+          <span className="block font-mono text-base sm:text-lg font-semibold text-ink">
+            <InlineTex tex="u_t = c^2\, u_{xx} + f(x,t)" />
+          </span>
+          <small className="mt-1 block font-mono text-[11px] text-muted">ochiq (oshkor) va oshkormas sxemalar</small>
+        </div>
+      </section>
       <PsMap
         eyebrow="Usul xaritasi"
         title="3 ta asosiy qadam"

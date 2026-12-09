@@ -137,12 +137,6 @@ export function AppShell({
         isNew: true,
       },
       {
-        href: '/methods/heat',
-        label: t('nav.heat'),
-        icon: Thermometer,
-        isNew: true,
-      },
-      {
         href: '/methods/collocation',
         label: t('nav.collocation'),
         icon: Orbit,
@@ -152,6 +146,12 @@ export function AppShell({
         href: '/methods/galerkin',
         label: t('nav.galerkin'),
         icon: Layers,
+        isNew: true,
+      },
+      {
+        href: '/methods/heat',
+        label: t('nav.heat'),
+        icon: Thermometer,
         isNew: true,
       },
     ];
