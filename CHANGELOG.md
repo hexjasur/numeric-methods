@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.9.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.8.0...numeric-methods-v3.9.0) (2026-12-09)
+
+
+### ✨ Features
+
+* **brand:** replace logo and OG image with Print Stream lockup ✨ ([cfe3b87](https://github.com/hexjasur/numeric-methods/commit/cfe3b877d977b72cff519fd8c1d8a94b6ded0114))
+* heat equation method (explicit & implicit finite differences) ([7a2ba91](https://github.com/hexjasur/numeric-methods/commit/7a2ba91c189a35587be0c0431de3f22ffdd4c71a))
+* **heat:** add explicit and implicit finite difference solver for heat equation ✨ ([200d3ce](https://github.com/hexjasur/numeric-methods/commit/200d3ceca1df036fb2d18fb2dc1e22273625f44f))
+* **heat:** add heat equation to sidebar navigation ✨ ([6428d03](https://github.com/hexjasur/numeric-methods/commit/6428d03d7bfa13908bd8eae14491062eee27600b))
+* **heat:** add notebook task 1 preset ✨ ([43cf941](https://github.com/hexjasur/numeric-methods/commit/43cf9411ab6f171f867afbb42d6eb5841e569ea7))
+* **heat:** add step-by-step heat equation page with grid, schemes and charts ✨ ([2c2f63e](https://github.com/hexjasur/numeric-methods/commit/2c2f63ee62c196c8e74433d80ca6214858f719a5))
+* **heat:** add task presets and labeled parameter inputs ✨ ([3f59b96](https://github.com/hexjasur/numeric-methods/commit/3f59b96246e75f97be17fc341d56bb66230b6a39))
+* **heat:** improve grid layout, empty inputs, and i18n ✨ ([fa21655](https://github.com/hexjasur/numeric-methods/commit/fa2165552215902a84f5b00c4631ca88fd82cd06))
+* **seo:** add heat equation OG image, metadata, and logo main OG ✨ ([376ee80](https://github.com/hexjasur/numeric-methods/commit/376ee8084976c152e9fceab10ee7698607a544c6))
+* **toast:** add warning toast variant ✨ ([1919302](https://github.com/hexjasur/numeric-methods/commit/191930257698516da02ed9cba23ff38e9d522824))
+
+
+### 🐛 Bug Fixes
+
+* **heat-equation:** correct grid boundaries and formula values 🐛 ([583dd10](https://github.com/hexjasur/numeric-methods/commit/583dd10a63ee2297fe2c39dfd60870837d3d159a))
+* **heat:** render KaTeX formulas correctly and tidy sweep system display 🐛 ([a565cb5](https://github.com/hexjasur/numeric-methods/commit/a565cb5f8c66b6ff98907a8e6c4540d72a8b36e6))
+
 ## [3.8.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.7.0...numeric-methods-v3.8.0) (2026-12-06)
 
 
