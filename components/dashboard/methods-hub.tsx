@@ -10,6 +10,7 @@ import {
   Search,
   Sigma,
   Spline,
+  Thermometer,
   Split,
   type LucideIcon,
 } from 'lucide-react';
@@ -85,6 +86,19 @@ const METHODS: MethodDef[] = [
     orderTex: 'O(n)',
     icon: Activity,
     accentClass: 'text-brand bg-brand-soft border-brand/25',
+  },
+  {
+    id: 'heat',
+    code: '13 / PDE',
+    category: 'odes',
+    categoryKey: 'dashboard.cat_odes',
+    titleKey: 'nav.heat',
+    descKey: 'dashboard.desc_heat',
+    href: '/methods/heat',
+    formulaTex: 'u_t = c^2 u_{xx} + f(x,t)',
+    orderTex: 'O(\\tau + h^2)',
+    icon: Thermometer,
+    accentClass: 'text-cyan bg-cyan-soft border-cyan/25',
   },
   {
     id: 'lagrange',
