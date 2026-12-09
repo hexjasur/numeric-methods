@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
-import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Menu, Sigma, Spline, Split, X, type LucideIcon, Download } from 'lucide-react';
+import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Menu, Sigma, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
 
 interface NavItem {
   href: string;
@@ -137,6 +137,12 @@ export function AppShell({
         isNew: true,
       },
       {
+        href: '/methods/heat',
+        label: t('nav.heat'),
+        icon: Thermometer,
+        isNew: true,
+      },
+      {
         href: '/methods/collocation',
         label: t('nav.collocation'),
         icon: Orbit,
@@ -195,6 +201,8 @@ export function AppShell({
               ? t('nav.newton')
           : pathname.startsWith('/methods/bvp')
             ? t('nav.bvp')
+          : pathname.startsWith('/methods/heat')
+            ? t('nav.heat')
           : pathname.startsWith('/methods/collocation')
             ? t('nav.collocation')
           : pathname.startsWith('/methods/galerkin')
