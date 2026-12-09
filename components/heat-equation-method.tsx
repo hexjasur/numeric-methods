@@ -348,7 +348,7 @@ export function HeatEquationMethod() {
           <PsPanel>
             <PsPanelHead eyebrow="Kirish" title="Parametrlarni kiriting" idx="01" />
             <div className="mb-4 space-y-2">
-              <span className="block text-xs font-semibold text-ink">Tayyor misol tanlang</span>
+              <span className="block text-xs font-semibold text-ink">Namunaviy misollar:</span>
               <div className="flex flex-wrap gap-2">
                 {HEAT_PRESETS.map((preset) => (
                   <button
@@ -431,7 +431,7 @@ export function HeatEquationMethod() {
                 <PsPanelHead eyebrow="Qadam 01" title="Masala va hisob to‘ri" idx="01" />
                 <div className="space-y-4">
                   <MathBlock tex="u_t = c^2 u_{xx} + f(x,t), \quad x\in[a,b],\ t\in[0,T]" />
-                  <MathBlock tex={`h=\\dfrac{b-a}{n}=${texNum(result.h)},\\qquad \\tau=\\dfrac{T}{m}=${texNum(result.tau)},\\qquad r=\\dfrac{c^2\\tau}{h^2}=${texNum(result.r)}`} />
+                  <MathBlock tex={`h=\\dfrac{b-a}{n}=\\dfrac{${texNum(Number(input.b))}-${texNum(Number(input.a))}}{${input.n}}=${texNum(result.h)},\\qquad \\tau=\\dfrac{T}{m}=\\dfrac{${texNum(Number(input.T))}}{${input.m}}=${texNum(result.tau)},\\qquad r=\\dfrac{c^2\\tau}{h^2}=\\dfrac{${texNum(Number(input.c2))}\\cdot ${texNum(result.tau)}}{${texNum(result.h)}^2}=${texNum(result.r)}`} />
                   <MathBlock tex={`x_i=a+ih,\\quad t_j=j\\tau,\\quad u_i^j\\approx u(x_i,t_j)`} />
                   <GridFigure result={result} />
                   <div className="grid gap-3 sm:grid-cols-2">

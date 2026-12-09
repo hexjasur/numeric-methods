@@ -40,6 +40,11 @@ export interface ImplicitTraceRow {
 
 export interface HeatResult {
   c2: number;
+  a: number;
+  b: number;
+  T: number;
+  n: number;
+  m: number;
   h: number;
   tau: number;
   r: number;
@@ -145,8 +150,8 @@ export function solveHeat(input: HeatInput): HeatResult {
     // 1) Explicit (open) scheme
     if (explicitDivergedAt === null) {
       const next = new Array<number>(n + 1);
-      next[0] = leftFn(0, tNext);
-      next[n] = rightFn(0, tNext);
+      next[0] = leftFn(a, tNext);
+      next[n] = rightFn(b, tNext);
       for (let i = 1; i < n; i += 1) {
         const value = explicitLayer[i]
           + r * (explicitLayer[i + 1] - 2 * explicitLayer[i] + explicitLayer[i - 1])
@@ -176,8 +181,8 @@ export function solveHeat(input: HeatInput): HeatResult {
     }
 
     // 2) Implicit (closed) scheme: (1+2r)u_i - r(u_{i-1}+u_{i+1}) = u_i^j + τ f(x_i, t_{j+1})
-    const left0 = leftFn(0, tNext);
-    const rightN = rightFn(0, tNext);
+    const left0 = leftFn(a, tNext);
+    const rightN = rightFn(b, tNext);
     const size = n - 1;
     const rhs = Array.from({ length: size }, (_, k) => {
       const i = k + 1;
@@ -225,6 +230,11 @@ export function solveHeat(input: HeatInput): HeatResult {
 
   return {
     c2,
+    a,
+    b,
+    T,
+    n,
+    m,
     h,
     tau,
     r,
@@ -243,8 +253,8 @@ export function solveHeat(input: HeatInput): HeatResult {
     explicitError: layerError(explicit),
     implicitError: layerError(implicit),
     cornerGaps: {
-      left: u0Fn(a, 0) - leftFn(0, 0),
-      right: u0Fn(b, 0) - rightFn(0, 0),
+      left: u0Fn(a, 0) - leftFn(a, 0),
+      right: u0Fn(b, 0) - rightFn(b, 0),
     },
   };
 }
