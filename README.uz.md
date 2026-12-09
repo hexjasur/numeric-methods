@@ -37,8 +37,8 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Versiya / Fayl | Tavsif va Arxitektura | To'g'ridan-to'g'ri havola |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_universal.apk) |
 
 > 💡 **Eng so'nggi Android relizini olish:**  
 > [GitHub Latest Releases sahifasi](https://github.com/hexjasur/numeric-methods/releases/latest) orqali doimo eng so'nggi `.apk` paketini yuklab olishingiz mumkin.
@@ -49,10 +49,10 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Platforma | Paket formati | Yuklab olish havolasi |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64-setup.exe) |
-| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.deb) |
-| **Linux (Har qanday dist)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.AppImage) |
+| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64-setup.exe) |
+| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.deb) |
+| **Linux (Har qanday dist)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.AppImage) |
 
 ---
 
