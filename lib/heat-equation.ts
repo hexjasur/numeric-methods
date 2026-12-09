@@ -280,6 +280,23 @@ export const HEAT_PRESETS: Array<{ id: string; label: string; input: HeatInput }
     input: DEFAULT_HEAT_INPUT,
   },
   {
+    id: 'task1',
+    label: '1-masala: u_t = u_xx + 2cos2t + 6x·eᵗ',
+    input: {
+      c2: '1',
+      a: '0',
+      b: '1',
+      T: '1',
+      n: '5',
+      m: '10',
+      f: '2*cos(2*t) + 6*x*exp(t)',
+      u0: 'x^3',
+      left: 'sin(2*t)',
+      right: 'sin(2*t) + exp(t)',
+      exact: '',
+    },
+  },
+  {
     id: 'task4',
     label: 'Masala 4: u_t = u_xx + 4t³ − 12x²',
     input: {
