@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://sonli-usullar.uz"><img src="https://img.shields.io/badge/Web-sonli--usullar.uz-00D26A?style=flat-square&logo=googlechrome&logoColor=white" alt="Live Website" /></a>
-  <a href="https://github.com/hexjasur/numeric-methods/releases/latest"><img src="https://img.shields.io/github/v/release/hexjasur/numeric-methods?style=flat-square&color=blue&label=Reliz" alt="Latest Release" /></a>
+  <a href="https://github.com/hexjasur/numeric-methods/releases/latest"><img src="https://img.shields.io/github/v/release/hexjasur/numeric-methods?style=flat-square&color=blue&label=Versiya" alt="Latest Release" /></a>
   <a href="https://github.com/hexjasur/numeric-methods/releases"><img src="https://img.shields.io/badge/Platformalar-Web%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-purple?style=flat-square" alt="Supported Platforms" /></a>
   <a href="https://bun.sh"><img src="https://img.shields.io/badge/Paket_Menejeri-Bun-f472b6?style=flat-square&logo=bun&logoColor=white" alt="Bun Only" /></a>
   <a href="https://tauri.app"><img src="https://img.shields.io/badge/Tauri-v2-24C8D8?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" /></a>
@@ -37,10 +37,10 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Versiya / Fayl | Tavsif va Arxitektura | To'g'ridan-to'g'ri havola |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_universal.apk) |
 
-> 💡 **Eng so'nggi Android relizini olish:**  
+> 💡 **Eng so'nggi Android versiyasini olish:**  
 > [GitHub Latest Releases sahifasi](https://github.com/hexjasur/numeric-methods/releases/latest) orqali doimo eng so'nggi `.apk` paketini yuklab olishingiz mumkin.
 
 ---
@@ -49,10 +49,10 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Platforma | Paket formati | Yuklab olish havolasi |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64-setup.exe) |
-| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.deb) |
-| **Linux (Har qanday dist)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.AppImage) |
+| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64-setup.exe) |
+| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.deb) |
+| **Linux (Har qanday tarqatuvchi)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.AppImage) |
 
 ---
 
@@ -66,18 +66,30 @@ O'rnatishni talab qilmaydigan to'liq onlayn laboratoriya:
 
 ## 🧮 Mavjud Sonli Usullar (Implemented Methods)
 
-Ilova o'z ichiga 10 ta asosiy hisoblash matematikasi usullarini oladi:
+Ilova 6 ta ilmiy yo'nalishga bo'lingan 11 ta asosiy hisoblash usulini o'z ichiga oladi:
 
-1. **Yarmini bo'lish (Biseksiya) usuli** — Tenglamalar ildizlarini oraliqni teng ikkiga bo'lish orqali topish.
-2. **Nyuton (Urinmalar) usuli** — Hosila yordamida kvadratik tezlikda ildizga yaqinlashish.
-3. **Progonka (Tridiagonal matritsa) usuli** — Uch diagonalli chiziqli tenglamalar sistemasini $O(n)$ da yechish.
+### 1. Algebraik va transsendent tenglamalar
+1. **Yarmiga bo'lish (bisektsiya) usuli** — Oraliqni ketma-ket teng ikkiga bo'lish orqali tenglama ildizini topish.
+2. **Nyuton (urinmalar) usuli** — Hosila yordamida kvadratik tezlikda ildizga yaqinlashish.
+
+### 2. Chiziqli tenglamalar sistemasi
+3. **Progonka (tridiagonal matritsa) usuli** — Uch diagonalli chiziqli tenglamalar sistemasini $O(n)$ vaqtda yechish.
+
+### 3. Interpolyatsiya
 4. **Lagranj interpolyatsiyasi** — Berilgan nuqtalar to'plami bo'yicha interpolyatsion ko'phad qurish.
-5. **Nyuton interpolyatsiyasi (Bo'lingan ayirmalar)** — Bosqichma-bosqich bo'lingan ayirmalar jadvali va polinomi.
-6. **To'g'ri to'rtburchaklar usuli** — Aniq integrallarni chap, o'ng va o'rta to'rtburchaklar yordamida taqribiy hisoblash.
-7. **Trapetsiyalar usuli** — Egri chiziqli trapetsiyalar orqali kvadratura hisoblash.
-8. **Simpson (Parabolalar) usuli** — 2-tartibli parabolalar yordamida yuqori aniqlikdagi integral hisoblash ($O(h^4)$).
-9. **Eyler usuli** — Oddiy differensial tenglamalarni (Koshi masalasi) birinchi tartibli taqribiy integrallash.
-10. **Runge-Kutta 4-tartibli usuli (RK4)** — Oddiy differensial tenglamalar uchun yuqori aniqlikdagi klassik RK4 integrallash.
+5. **Nyuton interpolyatsiyasi (bo'lingan ayirmalar)** — Bosqichma-bosqich bo'lingan ayirmalar jadvali va ko'phadni qurish.
+
+### 4. Sonli integrallash (kvadratura)
+6. **To'g'ri to'rtburchaklar usuli** — Aniq integralni chap, o'ng va o'rta to'rtburchaklar yordamida taqribiy hisoblash.
+7. **Trapetsiyalar usuli** — Egri chiziqni trapetsiyalar yig'indisi bilan taqribiy hisoblash ($O(h^2)$).
+8. **Simpson (parabolalar) usuli** — Ikkinchi tartibli parabolalar yordamida yuqori aniqlikdagi integrallash ($O(h^4)$).
+
+### 5. Oddiy differensial tenglamalar (Koshi masalasi)
+9. **Eyler usuli** — Birinchi tartibli oddiy differensial tenglamani taqribiy yechish.
+10. **Runge-Kutta usuli (4-tartibli, RK4)** — Oddiy differensial tenglamalar uchun yuqori aniqlikdagi klassik usul.
+
+### 6. Xususiy hosilali differensial tenglamalar
+11. **Issiqlik tenglamasi (oshkor va oshkormas chekli ayirmalar)** — $u_t = c^2 u_{xx} + f(x,t)$ tenglamasini oshkor sxema (turg'unlik soni $r$ tekshiriladi) va oshkormas sxema bilan yechish; oshkormas sxemada har bir qatlam progonka usulida hisoblanadi.
 
 Har bir usulda:
 - 📊 **Interaktiv grafiklar va koordinata o'qlari** (Recharts)
@@ -87,7 +99,7 @@ Har bir usulda:
 
 ---
 
-## 🛠 Texnologiyalar Staki (Tech Stack)
+## 🛠 Texnologiyalar steki (Tech Stack)
 
 - **Frontend:** [Next.js 16](https://nextjs.org/) (App Router, Static Export), [React 19](https://react.dev/)
 - **Native Runtime:** [Tauri v2](https://tauri.app/) (Desktop va Android uchun Rust yadrosi)
@@ -119,7 +131,7 @@ bun dev
 ```
 Brauzerda [http://localhost:3000](http://localhost:3000) manzilini oching.
 
-### 3. Veb-saytni statik eksport qilish (Build)
+### 3. Veb-saytni statik eksport qilish (yig'ish)
 
 ```bash
 bun run build
@@ -129,13 +141,13 @@ Statik fayllar `out/` jildiga yoziladi. Ushbu papka Web xosting hamda Tauri inte
 
 ---
 
-## 💻 Desktop (Tauri) Ishga Tushirish va Build
+## 💻 Desktop (Tauri) ishga tushirish va yig'ish
 
 ```bash
 # Ishlab chiqish rejimida (Dev)
 bun td
 
-# Ishchi versiyani yig'ish (Build: .exe / .msi / .deb / .AppImage)
+# Tayyor dastur yig'ish (.exe / .msi / .deb / .AppImage)
 bun tb
 ```
 
@@ -143,7 +155,7 @@ Desktop konfiguratsiyasi: `src-tauri/tauri.conf.json`.
 
 ---
 
-## 📱 Android (APK) Build Qilish
+## 📱 Android (APK) yig'ish
 
 Android ilovasini yaratish uchun:
 - Java JDK 17+
@@ -156,7 +168,7 @@ Android ilovasini yaratish uchun:
 ### Android komandalari:
 
 ```bash
-# Android loyihasini initsializatsiya qilish
+# Android loyihasini ishga tushirishga tayyorlash
 bun run tauri:android:init
 
 # Emulyator yoki ulangan telefonda ishga tushirish (Dev)
@@ -205,5 +217,5 @@ Ushbu loyiha **Maxsus Tijoriy bo'lmagan va Mualliflikni saqlash Litsenziyasi (Cu
 - **Asosiy muallif:** Jasurbek Haydarov ([@hexjasur](https://github.com/hexjasur))
 - **Rasmiy veb-sayt:** [sonli-usullar.uz](https://sonli-usullar.uz)
 - **Telegram:** [@KanYonA](https://t.me/KanYonA)
-- **Email:** jasurhaydarovcode@gmail.com
+- **Aloqa:** https://jasurdev.uz/contact/
 

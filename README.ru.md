@@ -36,8 +36,8 @@
 
 | Пакет | Архитектура / Назначение | Прямая ссылка на скачивание |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Рекомендуется)* | Оптимизировано для современных 64-битных смартфонов и планшетов (arm64-v8a). Меньший размер и максимальная скорость работы. | [⬇️ Скачать ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Универсальный установщик, совместимый со всеми архитектурами процессоров Android (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Скачать Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Рекомендуется)* | Оптимизировано для современных 64-битных смартфонов и планшетов (arm64-v8a). Меньший размер и максимальная скорость работы. | [⬇️ Скачать ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Универсальный установщик, совместимый со всеми архитектурами процессоров Android (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Скачать Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_universal.apk) |
 
 > 💡 **Зеркало последних релизов:** Свежие версии APK всегда доступны на [странице релизов GitHub](https://github.com/hexjasur/numeric-methods/releases/latest).
 
@@ -47,10 +47,10 @@
 
 | Платформа | Формат пакета | Ссылка на скачивание |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-бит)** | Установщик NSIS (`.exe`) | [⬇️ Скачать Windows Setup (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64-setup.exe) |
-| **Windows 10 / 11 (64-бит)** | Пакет MSI (`.msi`) | [⬇️ Скачать Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Пакет Debian (`.deb`) | [⬇️ Скачать Debian (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.deb) |
-| **Linux (Любой дистрибутив)** | Портативный AppImage (`.AppImage`) | [⬇️ Скачать AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.AppImage) |
+| **Windows 10 / 11 (64-бит)** | Установщик NSIS (`.exe`) | [⬇️ Скачать Windows Setup (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64-setup.exe) |
+| **Windows 10 / 11 (64-бит)** | Пакет MSI (`.msi`) | [⬇️ Скачать Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Пакет Debian (`.deb`) | [⬇️ Скачать Debian (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.deb) |
+| **Linux (Любой дистрибутив)** | Портативный AppImage (`.AppImage`) | [⬇️ Скачать AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.AppImage) |
 
 ---
 
@@ -64,7 +64,7 @@
 
 ## 🧮 Реализованные Численные Методы
 
-Приложение включает 10 ключевых вычислительных алгоритмов, разделенных на 5 академических разделов:
+Приложение включает 11 ключевых вычислительных алгоритмов, разделенных на 6 академических разделов:
 
 ### 1. Нелинейные алгебраические и трансцендентные уравнения
 - **Метод половинного деления (Дихотомия / Биссекция):** Нахождение корня непрерывной функции делением отрезка $[a, b]$ пополам ($O(\log_2(1/\varepsilon))$).
@@ -85,6 +85,9 @@
 ### 5. Обыкновенные дифференциальные уравнения (ОДУ / Задача Коши)
 - **Метод Эйлера:** Классический явный одношаговый метод первого порядка: $y_{i+1} = y_i + h \cdot f(x_i, y_i)$.
 - **Метод Рунге-Кутты 4-го порядка (RK4):** Классический четырехэтапный численный метод повышенной точности.
+
+### 6. Уравнения в частных производных (УЧП)
+- **Уравнение теплопроводности (явная и неявная разностные схемы):** Решает $u_t = c^2 u_{xx} + f(x,t)$ явной схемой (с проверкой числа устойчивости $r$) и неявной схемой, где на каждом временном слое применяется метод прогонки.
 
 ### ✨ Возможности каждого метода
 - 📈 **Интерактивные графики:** Построены на базе Recharts, поддерживают масштабирование, сетку и подсветку точек.
@@ -218,5 +221,5 @@ bun run tauri:android:build --apk --split-per-abi
 - **Автор:** Жасурбек Хайдаров ([@hexjasur](https://github.com/hexjasur))
 - **Официальный сайт:** [sonli-usullar.uz](https://sonli-usullar.uz)
 - **Telegram:** [@KanYonA](https://t.me/KanYonA)
-- **Email:** jasurhaydarovcode@gmail.com
+- **Контакт:** https://jasurdev.uz/contact/
 

@@ -36,8 +36,8 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Package | Architecture / Target | Download Link |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_universal.apk) |
 
 > 💡 **Latest Release Mirror:** You can always find the newest APK releases at the [GitHub Releases page](https://github.com/hexjasur/numeric-methods/releases/latest).
 
@@ -47,10 +47,10 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Platform | Format | Download Link |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64-setup.exe) |
-| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.deb) |
-| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.AppImage) |
+| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64-setup.exe) |
+| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.deb) |
+| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.AppImage) |
 
 ---
 
@@ -64,7 +64,7 @@ Instant access without installation:
 
 ## 🧮 Implemented Numerical Methods
 
-The application includes 10 fundamental computational algorithms divided into 5 academic categories:
+The application includes 11 fundamental computational algorithms divided into 6 academic categories:
 
 ### 1. Algebraic & Transcendental Equations
 - **Bisection Method (Interval Halving):** Finding roots by iteratively halving an interval $[a, b]$ where $f(a) \cdot f(b) < 0$. Convergence rate: $O(\log_2(1/\varepsilon))$.
@@ -85,6 +85,9 @@ The application includes 10 fundamental computational algorithms divided into 5 
 ### 5. Ordinary Differential Equations (ODEs / Cauchy Initial Value Problem)
 - **Euler's Method:** First-order explicit step solver: $y_{i+1} = y_i + h \cdot f(x_i, y_i)$.
 - **Runge-Kutta 4th Order (RK4):** Classic fourth-order predictor-corrector solver with weighted sub-step slopes ($k_1, k_2, k_3, k_4$).
+
+### 6. Partial Differential Equations (PDEs)
+- **Heat Equation (Explicit & Implicit Finite Differences):** Solves $u_t = c^2 u_{xx} + f(x,t)$ with an explicit scheme (stability number $r$ is checked) and an implicit scheme, where each time layer is solved with the sweep method.
 
 ### ✨ Key Features Across All Solvers
 - 📈 **Dynamic Interactive Charts:** Powered by Recharts and custom coordinate axes with zoom, inspection, and function traces.
@@ -218,5 +221,5 @@ This project is licensed under a **Custom Non-Commercial & Attribution License**
 - **Author:** Jasurbek Haydarov ([@hexjasur](https://github.com/hexjasur))
 - **Official Website:** [sonli-usullar.uz](https://sonli-usullar.uz)
 - **Telegram:** [@KanYonA](https://t.me/KanYonA)
-- **Email:** jasurhaydarovcode@gmail.com
+- **Contact:** https://jasurdev.uz/contact/
 

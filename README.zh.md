@@ -36,8 +36,8 @@
 
 | 安装包 | CPU 架构 / 适用机型 | 直链下载地址 (Download URL) |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/Numeric.Methods_3.2.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_universal.apk) |
 
 > 💡 **获取最新版本镜像：**  
 > 您可随时访问 [GitHub Releases 页面](https://github.com/hexjasur/numeric-methods/releases/latest) 查看或下载最新的 APK 安装文件。
@@ -48,10 +48,10 @@
 
 | 操作系统 | 安装包格式 | 下载直链 |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64-setup.exe) |
-| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.deb) |
-| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.2.0/numeric-methods_3.2.0_amd64.AppImage) |
+| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64-setup.exe) |
+| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.deb) |
+| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.AppImage) |
 
 ---
 
@@ -65,7 +65,7 @@
 
 ## 🧮 已实现的数值计算方法 (Algorithms)
 
-本应用完整实现了高等计算数学中的 10 种核心算法，覆盖 5 大计算领域：
+本应用完整实现了高等计算数学中的 11 种核心算法，覆盖 6 大计算领域：
 
 ### 1. 非线性代数与超越方程求根
 - **二分法 (Bisection Method)：** 通过不断将区间 $[a, b]$ 对半折半逼近根所在区间，保证收敛性 ($O(\log_2(1/\varepsilon))$)。
@@ -86,6 +86,9 @@
 ### 5. 常微分方程初值问题 (ODEs / Cauchy Problem)
 - **欧拉显式法 (Euler's Method)：** 一阶基础步长数值积分算法：$y_{i+1} = y_i + h \cdot f(x_i, y_i)$。
 - **经典四阶龙格-库塔法 (Runge-Kutta 4th Order / RK4)：** 加权综合四个斜率分量的高精度标准积分算法。
+
+### 6. 偏微分方程
+- **热传导方程（显式与隐式有限差分）：** 求解 $u_t = c^2 u_{xx} + f(x,t)$，分别使用显式格式（检验稳定性数 $r$）和隐式格式（每一时间层通过追赶法求解三对角方程组）。
 
 ### ✨ 全算法通用功能亮点
 - 📈 **动态交互式函数图表：** 基于 Recharts 构建，支持缩放、坐标轴自适应与函数轨迹追踪。
@@ -219,5 +222,5 @@ bun run tauri:android:build --apk --split-per-abi
 - **项目作者：** Jasurbek Haydarov ([@hexjasur](https://github.com/hexjasur))
 - **在线主页：** [sonli-usullar.uz](https://sonli-usullar.uz)
 - **Telegram 频道/联系：** [@KanYonA](https://t.me/KanYonA)
-- **联系邮箱：** jasurhaydarovcode@gmail.com
+- **联系方式：** https://jasurdev.uz/contact/
 
