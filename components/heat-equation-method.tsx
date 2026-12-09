@@ -4,7 +4,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import katex from 'katex';
 import { useScrollToResult } from '@/components/ui/use-scroll-to-result';
 import { PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
-import { DEFAULT_HEAT_INPUT, solveHeat, type HeatInput, type HeatResult } from '@/lib/heat-equation';
+import { DEFAULT_HEAT_INPUT, HEAT_PRESETS, solveHeat, type HeatInput, type HeatResult } from '@/lib/heat-equation';
 
 const fmt = (value: number): string => {
   if (!Number.isFinite(value)) return '—';
@@ -277,26 +277,28 @@ export function HeatEquationMethod() {
     }
   };
 
-  const loadExample = () => {
-    setInput(DEFAULT_HEAT_INPUT);
+  const loadPreset = (id: string) => {
+    const preset = HEAT_PRESETS.find((item) => item.id === id);
+    if (!preset) return;
+    setInput(preset.input);
     setResult(null);
     setError(null);
   };
 
-  const fields: Array<{ key: keyof HeatInput; label: string; hint?: string }> = [
-    { key: 'c2', label: 'c²' },
-    { key: 'a', label: 'a' },
-    { key: 'b', label: 'b' },
-    { key: 'T', label: 'T (yakuniy vaqt)' },
-    { key: 'n', label: 'n (x bo‘yicha bo‘linish)' },
-    { key: 'm', label: 'm (t bo‘yicha bo‘linish)' },
+  const numericFields: Array<{ key: keyof HeatInput; label: string; where: string; example: string }> = [
+    { key: 'c2', label: 'c²', where: 'Tenglamadagi u_xx oldidagi koeffitsient', example: '1' },
+    { key: 'a', label: 'a', where: 'x ning chap chegarasi', example: '0' },
+    { key: 'b', label: 'b', where: 'x ning o‘ng chegarasi', example: '1' },
+    { key: 'T', label: 'T', where: 'D sohadagi t ning yuqori chegarasi', example: '1' },
+    { key: 'n', label: 'n', where: 'x bo‘yicha bo‘linishlar soni (h = (b−a)/n)', example: '5' },
+    { key: 'm', label: 'm', where: 't bo‘yicha bo‘linishlar soni (τ = T/m)', example: '10' },
   ];
-  const functionFields: Array<{ key: keyof HeatInput; label: string; hint: string }> = [
-    { key: 'f', label: 'f(x, t)', hint: 'Manba funksiyasi, masalan: 2*t - 2' },
-    { key: 'u0', label: 'u(x, 0)', hint: 'Boshlang‘ich shart, masalan: 1 + x^2' },
-    { key: 'left', label: 'u(a, t)', hint: 'Chap chegaraviy shart, masalan: t^2' },
-    { key: 'right', label: 'u(b, t)', hint: 'O‘ng chegaraviy shart, masalan: 1 + t^2' },
-    { key: 'exact', label: 'Aniq yechim (ixtiyoriy)', hint: 'Taqqoslash uchun, masalan: 1 + x^2 + t^2. Bo‘sh qoldirsangiz, taqqoslash bo‘lmaydi.' },
+  const functionFields: Array<{ key: keyof HeatInput; label: string; where: string; example: string }> = [
+    { key: 'f', label: 'f(x, t)', where: 'Tenglamadagi u_t = c²u_xx + f(x,t) dagi f, tenglik belgisidan keyingi qism', example: '4*t^3 - 12*x^2' },
+    { key: 'u0', label: 'u(x, 0)', where: 'Boshlang‘ich shart: u(x,0) = … ', example: 'x^4' },
+    { key: 'left', label: 'u(a, t)', where: 'Chap chegaraviy shart: u(0,t) = …', example: 't^4' },
+    { key: 'right', label: 'u(b, t)', where: 'O‘ng chegaraviy shart: u(1,t) = …', example: '1 + t^4' },
+    { key: 'exact', label: 'Aniq yechim', where: 'Ixtiyoriy: agar masalada aniq yechim berilsa, u(x,t) = …', example: 'x^4 + t^4' },
   ];
 
   const n = result ? result.xs.length - 1 : 0;
@@ -344,49 +346,72 @@ export function HeatEquationMethod() {
       <div className="min-w-0 space-y-[18px]">
         <aside className="mx-auto w-full min-w-0 max-w-3xl space-y-[18px]">
           <PsPanel>
-            <PsPanelHead eyebrow="Kirish" title="Masala parametrlari" idx="01" />
-            <form onSubmit={calculate} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                {fields.map(({ key, label }) => (
+            <PsPanelHead eyebrow="Kirish" title="Parametrlarni kiriting" idx="01" />
+            <div className="mb-4 space-y-2">
+              <span className="block text-xs font-semibold text-ink">Tayyor misol tanlang</span>
+              <div className="flex flex-wrap gap-2">
+                {HEAT_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => loadPreset(preset.id)}
+                    className="rounded-md border border-line bg-bg-2 px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-brand"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <form onSubmit={calculate} className="space-y-5">
+              <fieldset className="space-y-3">
+                <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted">1. Sohа va to‘r</legend>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {numericFields.map(({ key, label, where, example }) => (
+                    <label key={key} className="block min-w-0">
+                      <span className="mb-1 flex items-baseline justify-between gap-2 text-xs font-semibold text-ink">
+                        <span className="font-mono text-sm">{label}</span>
+                        <span className="font-mono text-[11px] font-normal text-muted">masalan: {example}</span>
+                      </span>
+                      <input
+                        name={key}
+                        type="text"
+                        inputMode="decimal"
+                        value={input[key]}
+                        onChange={(event) => update(key, event.target.value)}
+                        autoComplete="off"
+                        spellCheck={false}
+                        className="w-full rounded-md border border-line bg-bg-2 px-2.5 py-2 font-mono text-sm text-ink outline-none focus:border-brand"
+                      />
+                      <span className="mt-1 block text-[11px] leading-snug text-muted">{where}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="space-y-3">
+                <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted">2. Tenglama va shartlar</legend>
+                {functionFields.map(({ key, label, where, example }) => (
                   <label key={key} className="block min-w-0">
-                    <span className="mb-1 block text-xs font-semibold text-ink">{label}</span>
+                    <span className="mb-1 flex items-baseline justify-between gap-2 text-xs font-semibold text-ink">
+                      <span className="font-mono text-sm">{label}</span>
+                      <span className="font-mono text-[11px] font-normal text-muted">masalan: {example}</span>
+                    </span>
                     <input
                       name={key}
                       type="text"
-                      inputMode="decimal"
                       value={input[key]}
                       onChange={(event) => update(key, event.target.value)}
+                      placeholder={example}
                       autoComplete="off"
                       spellCheck={false}
                       className="w-full rounded-md border border-line bg-bg-2 px-2.5 py-2 font-mono text-sm text-ink outline-none focus:border-brand"
                     />
+                    <span className="mt-1 block text-[11px] leading-snug text-muted">{where}</span>
                   </label>
                 ))}
-              </div>
-              <div className="space-y-3">
-                {functionFields.map(({ key, label, hint }) => (
-                  <label key={key} className="block min-w-0">
-                    <span className="mb-1 block text-xs font-semibold text-ink">{label}</span>
-                    <input
-                      name={key}
-                      type="text"
-                      value={input[key]}
-                      onChange={(event) => update(key, event.target.value)}
-                      placeholder={hint}
-                      autoComplete="off"
-                      spellCheck={false}
-                      className="w-full rounded-md border border-line bg-bg-2 px-2.5 py-2 font-mono text-sm text-ink outline-none focus:border-brand"
-                    />
-                    <span className="mt-1 block text-[11px] leading-snug text-muted">{hint}</span>
-                  </label>
-                ))}
-              </div>
+              </fieldset>
               <div className="flex flex-wrap gap-2">
                 <button type="submit" className="inline-flex items-center rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white">
                   Hisoblash
-                </button>
-                <button type="button" onClick={loadExample} className="inline-flex items-center rounded-md border border-line px-4 py-2 text-sm font-semibold text-ink">
-                  Daftar misoli
                 </button>
               </div>
               {error ? <p role="alert" className="text-sm text-orange-600 dark:text-orange-400">{error}</p> : null}

@@ -262,3 +262,28 @@ export const DEFAULT_HEAT_INPUT: HeatInput = {
   right: '1 + t^2',
   exact: '',
 };
+
+export const HEAT_PRESETS: Array<{ id: string; label: string; input: HeatInput }> = [
+  {
+    id: 'notebook',
+    label: 'Daftardagi masala: u_t = u_xx + 2t − 2',
+    input: DEFAULT_HEAT_INPUT,
+  },
+  {
+    id: 'task4',
+    label: 'Masala 4: u_t = u_xx + 4t³ − 12x²',
+    input: {
+      c2: '1',
+      a: '0',
+      b: '1',
+      T: '1',
+      n: '5',
+      m: '60',
+      f: '4*t^3 - 12*x^2',
+      u0: 'x^4',
+      left: 't^4',
+      right: '1 + t^4',
+      exact: 'x^4 + t^4',
+    },
+  },
+];
