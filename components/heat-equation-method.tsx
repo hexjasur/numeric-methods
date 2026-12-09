@@ -251,7 +251,7 @@ function systemTex(size: number, lower: number, diag: number, upper: number, rhs
     });
     return [...cells, texNum(rhs[k])].join(' & ');
   });
-  return `\\begin{array}{${'c'.repeat(size)}|c}\n${rows.join(' \\\\\n')}\n\\end{array}`;
+  return `\\left[\\begin{array}{${'c'.repeat(size)}|c}\n${rows.join(' \\\\\n')}\n\\end{array}\\right]`;
 }
 
 export function HeatEquationMethod() {
@@ -471,8 +471,8 @@ export function HeatEquationMethod() {
                   <p className="text-sm leading-relaxed text-muted">
                     Keyingi qatlamning har bir nuqtasi faqat oldingi qatlamdagi qo‘shni nuqtalar orqali topiladi. Hisob hech qanday tenglamalar sistemasini talab qilmaydi, lekin barqarorlik sharti bor.
                   </p>
-                  <MathBlock tex="u_i^{j+1} = u_i^j + r\\left(u_{i+1}^j - 2u_i^j + u_{i-1}^j\\right) + \\tau f(x_i,t_j)" />
-                  <MathBlock tex="u_0^{j+1}=u(a,t_{j+1}),\\qquad u_n^{j+1}=u(b,t_{j+1})" />
+                  <MathBlock tex="u_i^{j+1} = u_i^j + r\left(u_{i+1}^j - 2u_i^j + u_{i-1}^j\right) + \tau f(x_i,t_j)" />
+                  <MathBlock tex="u_0^{j+1}=u(a,t_{j+1}),\qquad u_n^{j+1}=u(b,t_{j+1})" />
                   {result.explicitStable ? (
                     <PsNote variant="cyan">
                       r = {fmt(result.r)} ≤ 1/2 — ochiq sxema barqaror.
@@ -550,12 +550,13 @@ export function HeatEquationMethod() {
                   <p className="text-sm leading-relaxed text-muted">
                     Keyingi qatlamning qo‘shni nuqtalari ham noma’lum bo‘ladi. Har bir qatlam uchun uch diagonalli chiziqli tenglamalar sistemasi yechiladi.
                   </p>
-                  <MathBlock tex="-r\\,u_{i-1}^{j+1} + (1+2r)\\,u_i^{j+1} - r\\,u_{i+1}^{j+1} = u_i^j + \\tau f(x_i,t_{j+1})" />
-                  <MathBlock tex="u_0^{j+1}=u(a,t_{j+1}),\\qquad u_n^{j+1}=u(b,t_{j+1})\\quad\\text{(chegaraviy shartlar tenglamaga o‘tkaziladi)}" />
+                  <MathBlock tex="-r\,u_{i-1}^{j+1} + (1+2r)\,u_i^{j+1} - r\,u_{i+1}^{j+1} = u_i^j + \tau f(x_i,t_{j+1})" />
+                  <MathBlock tex="u_0^{j+1}=u(a,t_{j+1}),\qquad u_n^{j+1}=u(b,t_{j+1})\quad\text{(chegaraviy shartlar tenglamaga o‘tkaziladi)}" />
 
                   <div className="space-y-2">
                     <span className="block text-xs font-semibold text-ink">Birinchi qatlam uchun sistema (j = 0 → 1)</span>
                     <MathBlock tex={`-r=${texNum(result.implicitTrace[0]?.a ?? 0)},\\qquad 1+2r=${texNum(result.implicitTrace[0]?.b ?? 0)},\\qquad -r=${texNum(result.implicitTrace[0]?.c ?? 0)}`} />
+                    <MathBlock tex={`\\mathbf{A}\\,\\mathbf{y}=\\mathbf{d},\\qquad \\mathbf{y}=(u_1^{j+1},\\dots,u_{n-1}^{j+1})^{T}`} />
                     {showSystemMatrix ? (
                       <MathBlock tex={systemTex(implicitSystemSize, result.implicitTrace[0].a, result.implicitTrace[0].b, result.implicitTrace[0].c, result.implicitTrace.map((row) => row.d))} />
                     ) : (
@@ -565,8 +566,8 @@ export function HeatEquationMethod() {
 
                   <div className="space-y-2">
                     <span className="block text-xs font-semibold text-ink">Haydash (progonka) usuli: birinchi qatlam</span>
-                    <MathBlock tex="\\text{pivot}_k = a\\,u_{k-1} + b,\\quad u_k=\\dfrac{-c}{\\text{pivot}_k},\\quad v_k=\\dfrac{d_k-a\\,v_{k-1}}{\\text{pivot}_k}" />
-                    <MathBlock tex="y_{n-1}=v_{n-1},\\qquad y_k=u_k\\,y_{k+1}+v_k" />
+                    <MathBlock tex="\text{pivot}_k = a\,u_{k-1} + b,\quad u_k=\dfrac{-c}{\text{pivot}_k},\quad v_k=\dfrac{d_k-a\,v_{k-1}}{\text{pivot}_k}" />
+                    <MathBlock tex="y_{n-1}=v_{n-1},\qquad y_k=u_k\,y_{k+1}+v_k" />
                     <div className="w-full overflow-x-auto rounded-lg border border-line">
                       <table className="w-full min-w-[640px] border-collapse font-mono text-[12px]">
                         <thead>
