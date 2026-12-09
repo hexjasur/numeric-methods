@@ -1,10 +1,10 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
-import { CircleAlert, CircleCheck, X } from 'lucide-react';
+import { AlertTriangle, CircleAlert, CircleCheck, X } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 
-export type ToastKind = 'error' | 'success';
+export type ToastKind = 'error' | 'warning' | 'success';
 
 type ToastItem = { id: number; kind: ToastKind; message: string };
 
@@ -50,14 +50,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
 function ToastCard({ item, onDismiss, closeLabel }: { item: ToastItem; onDismiss: () => void; closeLabel: string }) {
   const isError = item.kind === 'error';
-  const Icon = isError ? CircleAlert : CircleCheck;
+  const isWarning = item.kind === 'warning';
+  const Icon = isError ? CircleAlert : isWarning ? AlertTriangle : CircleCheck;
+  const borderClass = isError ? 'border-neg' : isWarning ? 'border-amber-500' : 'border-pos';
+  const iconClass = isError ? 'text-neg' : isWarning ? 'text-amber-500' : 'text-pos';
   return (
     <div
       role={isError ? 'alert' : 'status'}
-      className={`pointer-events-auto w-full max-w-[460px] rounded-xl border-2 ${isError ? 'border-neg' : 'border-pos'} bg-panel shadow-[var(--shadow)]`}
+      className={`pointer-events-auto w-full max-w-[460px] rounded-xl border-2 ${borderClass} bg-panel shadow-[var(--shadow)]`}
     >
       <div className="flex items-start gap-3 rounded-[10px] bg-panel px-4 py-3">
-        <Icon size={18} className={`mt-0.5 shrink-0 ${isError ? 'text-neg' : 'text-pos'}`} aria-hidden="true" />
+        <Icon size={18} className={`mt-0.5 shrink-0 ${iconClass}`} aria-hidden="true" />
         <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink">{item.message}</p>
         <button
           type="button"
