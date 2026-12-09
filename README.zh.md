@@ -65,7 +65,7 @@
 
 ## 🧮 已实现的数值计算方法 (Algorithms)
 
-本应用完整实现了高等计算数学中的 10 种核心算法，覆盖 5 大计算领域：
+本应用完整实现了高等计算数学中的 11 种核心算法，覆盖 6 大计算领域：
 
 ### 1. 非线性代数与超越方程求根
 - **二分法 (Bisection Method)：** 通过不断将区间 $[a, b]$ 对半折半逼近根所在区间，保证收敛性 ($O(\log_2(1/\varepsilon))$)。
@@ -86,6 +86,9 @@
 ### 5. 常微分方程初值问题 (ODEs / Cauchy Problem)
 - **欧拉显式法 (Euler's Method)：** 一阶基础步长数值积分算法：$y_{i+1} = y_i + h \cdot f(x_i, y_i)$。
 - **经典四阶龙格-库塔法 (Runge-Kutta 4th Order / RK4)：** 加权综合四个斜率分量的高精度标准积分算法。
+
+### 6. 偏微分方程
+- **热传导方程（显式与隐式有限差分）：** 求解 $u_t = c^2 u_{xx} + f(x,t)$，分别使用显式格式（检验稳定性数 $r$）和隐式格式（每一时间层通过追赶法求解三对角方程组）。
 
 ### ✨ 全算法通用功能亮点
 - 📈 **动态交互式函数图表：** 基于 Recharts 构建，支持缩放、坐标轴自适应与函数轨迹追踪。
@@ -219,5 +222,5 @@ bun run tauri:android:build --apk --split-per-abi
 - **项目作者：** Jasurbek Haydarov ([@hexjasur](https://github.com/hexjasur))
 - **在线主页：** [sonli-usullar.uz](https://sonli-usullar.uz)
 - **Telegram 频道/联系：** [@KanYonA](https://t.me/KanYonA)
-- **联系邮箱：** jasurhaydarovcode@gmail.com
+- **联系方式：** https://jasurdev.uz/contact/
 

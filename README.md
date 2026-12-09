@@ -64,7 +64,7 @@ Instant access without installation:
 
 ## 🧮 Implemented Numerical Methods
 
-The application includes 10 fundamental computational algorithms divided into 5 academic categories:
+The application includes 11 fundamental computational algorithms divided into 6 academic categories:
 
 ### 1. Algebraic & Transcendental Equations
 - **Bisection Method (Interval Halving):** Finding roots by iteratively halving an interval $[a, b]$ where $f(a) \cdot f(b) < 0$. Convergence rate: $O(\log_2(1/\varepsilon))$.
@@ -85,6 +85,9 @@ The application includes 10 fundamental computational algorithms divided into 5 
 ### 5. Ordinary Differential Equations (ODEs / Cauchy Initial Value Problem)
 - **Euler's Method:** First-order explicit step solver: $y_{i+1} = y_i + h \cdot f(x_i, y_i)$.
 - **Runge-Kutta 4th Order (RK4):** Classic fourth-order predictor-corrector solver with weighted sub-step slopes ($k_1, k_2, k_3, k_4$).
+
+### 6. Partial Differential Equations (PDEs)
+- **Heat Equation (Explicit & Implicit Finite Differences):** Solves $u_t = c^2 u_{xx} + f(x,t)$ with an explicit scheme (stability number $r$ is checked) and an implicit scheme, where each time layer is solved with the sweep method.
 
 ### ✨ Key Features Across All Solvers
 - 📈 **Dynamic Interactive Charts:** Powered by Recharts and custom coordinate axes with zoom, inspection, and function traces.
@@ -218,5 +221,5 @@ This project is licensed under a **Custom Non-Commercial & Attribution License**
 - **Author:** Jasurbek Haydarov ([@hexjasur](https://github.com/hexjasur))
 - **Official Website:** [sonli-usullar.uz](https://sonli-usullar.uz)
 - **Telegram:** [@KanYonA](https://t.me/KanYonA)
-- **Email:** jasurhaydarovcode@gmail.com
+- **Contact:** https://jasurdev.uz/contact/
 
