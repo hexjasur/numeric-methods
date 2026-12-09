@@ -39,6 +39,9 @@ export const siteConfig = {
     'kollokatsiya usuli',
     'kollokatsiya nuqtalari',
     'quvib otish usuli',
+    'issiqlik tenglamasi',
+    'ochiq va oshkormas sxema',
+    "to'r usuli",
     'tenglama ildizini topish',
     'differensial tenglamalar yeçiş',
     'sonli integrallash',
@@ -64,6 +67,9 @@ export const siteConfig = {
     'метод коллокаций',
     'точки коллокации',
     'краевая задача методом коллокаций',
+    'уравнение теплопроводности',
+    'явная и неявная разностная схема',
+    'метод сеток',
     'решение дифференциальных уравнений онлайн',
     'численное интегрирование',
     // Inglizça
@@ -88,6 +94,8 @@ export const siteConfig = {
     'boundary value problem collocation',
     'galerkin method',
     'galerkin boundary value problem',
+    'heat equation finite difference',
+    'explicit and implicit scheme',
     'math solver online',
   ],
 };
