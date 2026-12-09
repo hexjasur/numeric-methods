@@ -77,6 +77,7 @@ export interface MethodOgConfig {
   conditionLatex?: string;
   badge?: string;
   accent?: OgAccent;
+  useLogo?: boolean;
 }
 
 const TITLE_MAX_PX = 84;
@@ -111,6 +112,7 @@ export function generateOgSvg({
   conditionLatex,
   badge,
   accent = DEFAULT_ACCENT,
+  useLogo = false,
 }: MethodOgConfig): string {
   const accentColor = accent === 'brand' ? THEME.brand : accent === 'cyan' ? THEME.cyan : THEME.pos;
   const accentSoft = accent === 'brand' ? THEME.brandSoft : accent === 'cyan' ? THEME.cyanSoft : '#dcf3ea';
@@ -131,8 +133,13 @@ export function generateOgSvg({
     .map((line, i) => `<text x="72" y="${descStartY + i * 32}" fill="${THEME.ink2}" font-size="22" font-family="${SANS}">${escapeXml(line)}</text>`)
     .join('\n    ');
 
-  const formulaSvg = renderLatexToSvgInner(formulaLatex, THEME.ink);
-  const conditionSvg = conditionLatex ? renderLatexToSvgInner(conditionLatex, THEME.ink) : null;
+  const formulaSvg = useLogo ? null : renderLatexToSvgInner(formulaLatex, THEME.ink);
+  const conditionSvg = !useLogo && conditionLatex ? renderLatexToSvgInner(conditionLatex, THEME.ink) : null;
+
+  const logoPath = path.join(process.cwd(), 'public', 'logo.png');
+  const logoDataUri = useLogo && fs.existsSync(logoPath)
+    ? `data:image/png;base64,${fs.readFileSync(logoPath).toString('base64')}`
+    : '';
 
   const conditionBlock = conditionSvg
     ? `<rect x="724" y="316" width="380" height="56" rx="8" fill="${accentSoft}" stroke="${accentColor}" stroke-opacity="0.35" />
@@ -141,6 +148,20 @@ export function generateOgSvg({
       ${conditionSvg.inner}
     </svg>`
     : '';
+
+  const rightCardSvg = useLogo
+    ? `<rect x="700" y="146" width="428" height="316" rx="14" fill="${THEME.bg2}" stroke="${THEME.line}" stroke-width="1.5" />
+  <rect x="700" y="146" width="428" height="316" rx="14" fill="url(#grid)" opacity="0.55" />
+  <text x="724" y="180" fill="${THEME.muted}" font-size="14" font-family="${MONO}" font-weight="700" letter-spacing="1.5">SONLI USULLAR // 3.0</text>
+  <rect x="794" y="198" width="240" height="240" rx="20" fill="${THEME.panel}" stroke="${THEME.line}" stroke-width="1.5" />
+  ${logoDataUri ? `<image href="${logoDataUri}" x="814" y="218" width="200" height="200" preserveAspectRatio="xMidYMid meet" />` : ''}`
+    : `<rect x="700" y="150" width="428" height="240" rx="10" fill="${THEME.bg2}" stroke="${THEME.line}" stroke-width="1.5" />
+  <text x="724" y="184" fill="${THEME.muted}" font-size="15" font-family="${MONO}" font-weight="700" letter-spacing="1.5">FORMULA</text>
+  <rect x="724" y="200" width="380" height="${conditionSvg ? 100 : 140}" rx="8" fill="${THEME.panel}" stroke="${THEME.line2}" />
+  <svg x="740" y="208" width="348" height="${conditionSvg ? 84 : 124}" viewBox="${formulaSvg?.viewBox ?? '0 0 1000 1000'}" preserveAspectRatio="xMidYMid meet">
+    ${formulaSvg?.inner ?? ''}
+  </svg>
+  ${conditionBlock}`;
   const badgeSvg = badge
     ? `<rect x="72" y="526" width="${Math.max(180, badge.length * 12 + 40)}" height="36" rx="8" fill="${accentSoft}" stroke="${accentColor}" stroke-opacity="0.4" />
   <text x="${72 + Math.max(180, badge.length * 12 + 40) / 2}" y="550" fill="${accentColor}" font-size="16" font-family="${MONO}" font-weight="700" text-anchor="middle" letter-spacing="1">${escapeXml(badge)}</text>`
@@ -173,14 +194,8 @@ export function generateOgSvg({
   <text x="72" y="${subtitleY}" fill="${THEME.muted}" font-size="30" font-family="${SANS}" font-weight="600">${escapeXml(subtitleUz)}</text>
   ${descriptionSvg}
 
-  <!-- Right column: formula card -->
-  <rect x="700" y="150" width="428" height="240" rx="10" fill="${THEME.bg2}" stroke="${THEME.line}" stroke-width="1.5" />
-  <text x="724" y="184" fill="${THEME.muted}" font-size="15" font-family="${MONO}" font-weight="700" letter-spacing="1.5">FORMULA</text>
-  <rect x="724" y="200" width="380" height="${conditionSvg ? 100 : 140}" rx="8" fill="${THEME.panel}" stroke="${THEME.line2}" />
-  <svg x="740" y="208" width="348" height="${conditionSvg ? 84 : 124}" viewBox="${formulaSvg.viewBox}" preserveAspectRatio="xMidYMid meet">
-    ${formulaSvg.inner}
-  </svg>
-  ${conditionBlock}
+  <!-- Right column: logo or formula card -->
+  ${rightCardSvg}
 
   <!-- Footer -->
   <line x1="72" y1="500" x2="1128" y2="500" stroke="${THEME.line}" stroke-width="1.5" />
@@ -197,11 +212,13 @@ export const ALL_OG_CONFIGS: MethodOgConfig[] = [
     titleLines: ['Numerical', 'Methods'],
     subtitleUz: 'Sonli Usullar Laboratoriyasi',
     descriptionLines: [
-      "Matematik va muhandislik masalalarini qadam-baqam",
+      'Matematik va muhandislik masalalarini qadam-baqadam',
       'yechuvchi interaktiv online laboratoriya.',
     ],
-    formulaLatex: "f(x) = 0 \\quad \\int_a^b f(x)\\,dx \\quad y' = f(x,y)",
+    formulaLatex: '',
+    badge: 'UZ · RU · EN',
     accent: 'brand',
+    useLogo: true,
   },
   {
     slug: 'bisection',
@@ -347,6 +364,18 @@ export const ALL_OG_CONFIGS: MethodOgConfig[] = [
     formulaLatex: "A_2(x)\\,u'' + A_1(x)\\,u' + A_0(x)\\,u = f(x)",
     conditionLatex: '\\alpha_0 u(a)+\\alpha_1 u\'(a)=A',
     badge: 'KOLLOKATSIYA',
+    accent: 'cyan',
+  },
+  {
+    slug: 'heat',
+    methodId: 'METHOD // 015',
+    category: 'PDE // PARABOLIC',
+    titleLines: ['Heat', 'Equation'],
+    subtitleUz: 'Issiqlik tenglamasi',
+    descriptionLines: ['Ochiq (FTCS) va oshkormas (BTCS) sxemalar,', 'barqarorlik sharti va haydash usuli.'],
+    formulaLatex: 'u_t = c^2\\, u_{xx} + f(x,t)',
+    conditionLatex: 'r = \\frac{c^2\\tau}{h^2} \\le \\frac{1}{2}',
+    badge: 'FINITE DIFFERENCE PDE',
     accent: 'cyan',
   },
 ];
