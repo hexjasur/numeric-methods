@@ -34,6 +34,14 @@ function MathBlock({ tex }: { tex: string }) {
   );
 }
 
+function InlineTex({ tex }: { tex: string }) {
+  const markup = useMemo(
+    () => katex.renderToString(tex, { throwOnError: false, displayMode: false }),
+    [tex],
+  );
+  return <span dangerouslySetInnerHTML={{ __html: markup }} />;
+}
+
 function SchemeBadge({ variant, children }: { variant: 'explicit' | 'implicit'; children: React.ReactNode }) {
   const className = variant === 'explicit'
     ? 'border-cyan/25 bg-cyan-soft text-cyan'
@@ -309,7 +317,7 @@ export function HeatEquationMethod() {
         title="Issiqlik tenglamasi:"
         titleHighlight="ochiq va oshkormas sxema"
         lead="Vaqt bo‘yicha o‘zgaruvchan jarayonni chekli ayirmalar bilan yeching: har bir qadamni qo‘lda ko‘rinadigan shaklda kuzating."
-        conditionMain={'u_t = c² · u_xx + f(x,t)'}
+        conditionMain={<InlineTex tex="u_t = c^2\\, u_{xx} + f(x,t)" />}
         conditionSub="ochiq (oshkor) va oshkormas sxemalar"
       />
       <PsMap
@@ -322,8 +330,8 @@ export function HeatEquationMethod() {
         ]}
       />
 
-      <div className="grid min-w-0 items-start gap-[18px] lg:grid-cols-[minmax(280px,340px)_minmax(0,1fr)]">
-        <aside className="min-w-0 space-y-[18px] lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
+      <div className="min-w-0 space-y-[18px]">
+        <aside className="mx-auto w-full min-w-0 max-w-3xl space-y-[18px]">
           <PsPanel>
             <PsPanelHead eyebrow="Kirish" title="Masala parametrlari" idx="01" />
             <form onSubmit={calculate} className="space-y-4">
@@ -375,7 +383,7 @@ export function HeatEquationMethod() {
           </PsPanel>
         </aside>
 
-        <div ref={resultRef} className="min-w-0 space-y-[18px]">
+        <div ref={resultRef} className="min-w-0 scroll-mt-24 space-y-[18px]">
           {!result ? (
             <PsPanel>
               <PsPanelHead eyebrow="Natija" title="Hisob hali boshlanmagan" idx="—" />
@@ -647,6 +655,6 @@ export function HeatEquationMethod() {
           )}
         </div>
       </div>
-    </div>
+      </div>
   );
 }
