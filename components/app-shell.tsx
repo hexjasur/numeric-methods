@@ -392,7 +392,11 @@ export function AppShell({
         />
       )}
 
-      <BottomDeck menuOpen={mobileOpen} onToggleMenu={() => setMobileOpen((open) => !open)} />
+      <BottomDeck
+        menuOpen={mobileOpen}
+        onToggleMenu={() => setMobileOpen((open) => !open)}
+        onNavigate={() => setMobileOpen(false)}
+      />
 
       {/* ───────── CONTENT ───────── */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen md:ml-[272px]">

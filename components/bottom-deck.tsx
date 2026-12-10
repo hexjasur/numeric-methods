@@ -8,6 +8,7 @@ import { useI18n } from '@/components/i18n-provider';
 interface BottomDeckProps {
   menuOpen: boolean;
   onToggleMenu: () => void;
+  onNavigate: () => void;
 }
 
 interface DeckLinkItem {
@@ -26,7 +27,7 @@ const idleClass = 'text-muted hover:text-ink hover:bg-bg-2';
  * Fixed bottom navigation for small screens. Keeps the primary controls
  * within thumb reach; the full method list opens in the drawer above it.
  */
-export function BottomDeck({ menuOpen, onToggleMenu }: BottomDeckProps) {
+export function BottomDeck({ menuOpen, onToggleMenu, onNavigate }: BottomDeckProps) {
   const pathname = usePathname();
   const { t } = useI18n();
 
@@ -48,6 +49,7 @@ export function BottomDeck({ menuOpen, onToggleMenu }: BottomDeckProps) {
         key={href}
         href={href}
         prefetch={false}
+        onClick={onNavigate}
         aria-current={active ? 'page' : undefined}
         className={`${itemClass} ${active ? activeClass : idleClass}`}
       >
