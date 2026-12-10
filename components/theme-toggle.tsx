@@ -30,7 +30,9 @@ export function ThemeToggle() {
 
   function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
     const next: Theme = isDark ? 'light' : 'dark';
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.dataset.reduceMotion === 'true';
 
     // Instant switch: no View Transitions support or the user prefers reduced motion
     if (!document.startViewTransition || reduceMotion) {

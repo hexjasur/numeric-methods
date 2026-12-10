@@ -286,3 +286,23 @@ html[data-winter] .splash-winter {
     animation: none;
   }
 }
+
+/* Settings: "turn off animations" — no transitions, keyframe loops or splash */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduce-motion="true"] #app-splash {
+  display: none !important;
+}
+
+html[data-reduce-motion="true"]:has(#app-splash) {
+  overflow: auto !important;
+}
