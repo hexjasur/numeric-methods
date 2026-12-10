@@ -28,6 +28,7 @@ import { LangToggle } from '@/components/lang-toggle';
 import { useI18n } from '@/components/i18n-provider';
 import { UpdaterHost } from '@/components/updater/updater-host';
 import { UpdateProvider } from '@/components/updater/update-context';
+import { useWinterSeason } from '@/components/winter/use-winter-season';
 import { UpdateCheckButton } from '@/components/updater/update-check-button';
 import { BackToTop } from '@/components/back-to-top';
 import packageJson from '@/package.json';
@@ -37,6 +38,7 @@ export function AppShell({
 }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const winter = useWinterSeason();
   const { t } = useI18n();
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
 
@@ -242,7 +244,11 @@ export function AppShell({
             aria-label="Sonli Usullar bosh sahifasi"
           >
             <span className="grid place-items-center w-[46px] h-[46px]">
-              <Image src={logo} width={40} height={40} alt="Sonli Usullar" />
+              {winter ? (
+                <Image src="/brand/logo-winter.svg" width={40} height={40} alt="Sonli Usullar" />
+              ) : (
+                <Image src={logo} width={40} height={40} alt="Sonli Usullar" />
+              )}
             </span>
             <span className="flex flex-col leading-none">
               <strong className="text-[15px] font-bold tracking-[.16em]">

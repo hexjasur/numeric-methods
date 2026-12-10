@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Numeric Methods — winter</title>
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfe6ef"/>
+    </linearGradient>
+    <clipPath id="disc">
+      <path d="M100 14C160 14 186 40 186 100C186 160 160 186 100 186C40 186 14 160 14 100C14 40 40 14 100 14Z"/>
+    </clipPath>
+    <g id="flake" stroke="#5fa8c0" stroke-width="2">
+      <path d="M0 -8V8M-8 0H8M-5.6 -5.6L5.6 5.6M5.6 -5.6L-5.6 5.6"/>
+      <path d="M-3 -6L0 -4L3 -6M-3 6L0 4L3 6" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <path fill="url(#ice)" stroke="#a7cddb" stroke-width="3" d="M100 14C160 14 186 40 186 100C186 160 160 186 100 186C40 186 14 160 14 100C14 40 40 14 100 14Z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 7" d="M100 24C154 24 176 46 176 100C176 154 154 176 100 176C46 176 24 154 24 100C24 46 46 24 100 24Z"/>
+  <path clip-path="url(#disc)" fill="#ffffff" d="M10 184C40 174 62 180 92 177C122 174 150 182 190 172L190 200L10 200Z"/>
+  <path stroke="#3b4855" stroke-width="3.5" d="M72 172V34M64 46L72 34L80 46"/>
+  <path stroke="#3b4855" stroke-width="3.5" d="M32 120H168M156 112L168 120L156 128"/>
+  <path stroke="#3b4855" stroke-width="2.5" d="M66 80H78M66 100H78M66 140H78M66 160H78M90 116V124M118 116V124M138 116V124"/>
+  <path stroke="#7fc4d8" stroke-width="9" opacity="0.35" d="M34 64C58 64 86 176 104 120C122 64 146 176 170 120"/>
+  <path stroke="#0891b2" stroke-width="5" d="M34 64C58 64 86 176 104 120C122 64 146 176 170 120"/>
+  <path stroke="#e8480c" stroke-width="2.5" d="M88 126V150M120 126V150M90 150H100M118 150H108M100 150L92 146M100 150L92 154M108 150L116 146M108 150L116 154"/>
+  <circle cx="104" cy="120" r="8" fill="#e8480c" stroke="none"/>
+  <use href="#flake" transform="translate(24 26) scale(0.9)"/>
+  <use href="#flake" transform="translate(178 40) scale(0.7)"/>
+  <use href="#flake" transform="translate(184 156) scale(0.8)"/>
+  <use href="#flake" transform="translate(16 164) scale(0.6)"/>
+  <use href="#flake" transform="translate(112 12) scale(0.5)"/>
+</svg>
