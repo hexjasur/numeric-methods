@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" width="130" alt="Логотип Численные Методы"/>
+  <img src="src-tauri/icon-sets/default/icon.png" width="130" alt="Логотип Численные Методы"/>
 </p>
 
 <h1 align="center">Численные Методы (Numeric Methods) <sup>v3</sup></h1>

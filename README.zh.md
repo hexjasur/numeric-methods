@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" width="130" alt="数值计算方法图标"/>
+  <img src="src-tauri/icon-sets/default/icon.png" width="130" alt="数值计算方法图标"/>
 </p>
 
 <h1 align="center">数值计算方法 (Numeric Methods) <sup>v3</sup></h1>

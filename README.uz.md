@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" width="130" alt="Sonli Usullar Logo"/>
+  <img src="src-tauri/icon-sets/default/icon.png" width="130" alt="Sonli Usullar Logo"/>
 </p>
 
 <h1 align="center">Sonli Usullar (Numeric Methods) <sup>v3</sup></h1>

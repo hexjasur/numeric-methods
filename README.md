@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" width="130" alt="Numeric Methods Logo"/>
+  <img src="src-tauri/icon-sets/default/icon.png" width="130" alt="Numeric Methods Logo"/>
 </p>
 
 <h1 align="center">Numeric Methods <sup>v3</sup></h1>
