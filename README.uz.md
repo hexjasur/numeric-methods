@@ -29,6 +29,14 @@
 
 ---
 
+## 📸 Skrinshotlar
+
+| Boshqaruv paneli | Issiqlik tenglamasi (English) | Issiqlik tenglamasi (O'zbekcha) |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dashboard.png" alt="Boshqaruv paneli" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Issiqlik tenglamasi (English)" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="Issiqlik tenglamasi (O'zbekcha)" width="320"/> |
+
+---
+
 ## 📥 Yuklab Olish (Downloads)
 
 Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows va Linux kompyuter dasturlari** hamda **Android (APK) mobil ilovasi**. Barcha imzolangan rasmiy dasturlar [GitHub Releases](https://github.com/hexjasur/numeric-methods/releases/latest) sahifasida e'lon qilib boriladi.

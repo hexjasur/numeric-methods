@@ -28,6 +28,14 @@
 
 ---
 
+## 📸 Скриншоты
+
+| Панель | Уравнение теплопроводности (English) | Уравнение теплопроводности (O'zbekcha) |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dashboard.png" alt="Панель" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Уравнение теплопроводности (English)" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="Уравнение теплопроводности (O'zbekcha)" width="320"/> |
+
+---
+
 ## 📥 Загрузки и Установка (Downloads)
 
 Приложение **Numeric Methods** собирается из единой кодовой базы сразу для трех сред: **Web**, **ПК (Windows / Linux)** и **Мобильные устройства (Android APK)**. Все официальные подписанные сборки публикуются на странице [GitHub Releases](https://github.com/hexjasur/numeric-methods/releases/latest).

@@ -28,6 +28,14 @@
 
 ---
 
+## 📸 截图 (Screenshots)
+
+| 仪表盘 | 热传导方程（English） | 热传导方程（O'zbekcha） |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dashboard.png" alt="仪表盘" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="热传导方程（English）" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="热传导方程（O'zbekcha）" width="320"/> |
+
+---
+
 ## 📥 下载与安装 (Downloads)
 
 **Numeric Methods** 基于单一代码库构建，全平台覆盖 **网页端 (Web)**、**桌面端 (Windows / Linux)** 以及 **移动端 (Android APK)**。所有官方编译且附带签名的安装包均可在 [GitHub Releases](https://github.com/hexjasur/numeric-methods/releases/latest) 直接获取。

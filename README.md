@@ -28,6 +28,14 @@
 
 ---
 
+## 📸 Screenshots
+
+| Dashboard | Heat Equation (English) | Heat Equation (Uzbek) |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Heat Equation (English)" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="Heat Equation (Uzbek)" width="320"/> |
+
+---
+
 ## 📥 Downloads
 
 Numeric Methods targets three main environments from a single codebase: **Web**, **Desktop (Windows / Linux)**, and **Mobile (Android APK)**. All signed binary packages and releases are hosted directly on [GitHub Releases](https://github.com/hexjasur/numeric-methods/releases/latest).
