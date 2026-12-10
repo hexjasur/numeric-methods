@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpenText, LayoutDashboard, Menu, Settings, X, type LucideIcon } from 'lucide-react';
+import { Info, LayoutDashboard, Menu, Settings, X, type LucideIcon } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 
 interface BottomDeckProps {
@@ -38,7 +38,7 @@ export function BottomDeck({ menuOpen, onToggleMenu, onNavigate }: BottomDeckPro
     { href: '/', label: t('nav.workspace'), icon: LayoutDashboard },
   ];
   const rightItems: DeckLinkItem[] = [
-    { href: '/learn', label: t('nav.learn'), icon: BookOpenText },
+    { href: '/about', label: t('nav.about'), icon: Info },
     { href: '/settings', label: t('nav.settings'), icon: Settings },
   ];
 
