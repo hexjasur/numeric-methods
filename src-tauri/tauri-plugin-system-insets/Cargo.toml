@@ -1,0 +1,14 @@
+[package]
+name = "tauri-plugin-system-insets"
+version = "0.1.0"
+description = "Applies Android system-bar insets natively so the WebView never draws under the status or navigation bar"
+edition = "2021"
+rust-version = "1.90"
+publish = false
+links = "tauri-plugin-system-insets"
+
+[dependencies]
+tauri = "2"
+
+[build-dependencies]
+tauri-plugin = "2"
