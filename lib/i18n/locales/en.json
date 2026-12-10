@@ -23,7 +23,8 @@
     "heat": "Heat Equation (parabolic)",
     "collocation": "Collocation Method",
     "galerkin": "Galerkin Method",
-    "download": "Download"
+    "download": "Download",
+    "settings": "Settings"
   },
   "about": {
     "strip": "DOC-002 / ABOUT",
@@ -1182,5 +1183,9 @@
     "warn_corner_gap": "Initial and boundary conditions mismatch at the corner points.",
     "warn_large_grid": "Grid has over 400 nodes, so the diagram is hidden.",
     "err_unknown": "Unknown error"
+  },
+  "deck": {
+    "label": "Bottom navigation",
+    "methods": "Methods"
   }
 }

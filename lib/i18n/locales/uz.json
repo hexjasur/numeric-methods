@@ -23,7 +23,8 @@
     "heat": "Issiqlik tenglamasi (parabolik)",
     "collocation": "Kollokatsiya usuli",
     "galerkin": "Galyorkin usuli",
-    "download": "Yuklab olish"
+    "download": "Yuklab olish",
+    "settings": "Sozlamalar"
   },
   "about": {
     "strip": "DOC-002 / HAQIDA",
@@ -1182,5 +1183,9 @@
     "warn_corner_gap": "Burchak nuqtalarda boshlang‘ich va chegaraviy shartlar bir-biriga mos emas.",
     "warn_large_grid": "To‘r nuqtalari 400 tadan oshgani uchun chizma ko‘rsatilmaydi.",
     "err_unknown": "Noma’lum xatolik"
+  },
+  "deck": {
+    "label": "Pastki navigatsiya",
+    "methods": "Usullar"
   }
 }

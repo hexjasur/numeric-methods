@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
-import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Menu, Sigma, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
+import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Sigma, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
 
 interface NavItem {
   href: string;
@@ -31,6 +31,7 @@ import { UpdateProvider } from '@/components/updater/update-context';
 import { useWinterSeason } from '@/components/winter/use-winter-season';
 import { UpdateCheckButton } from '@/components/updater/update-check-button';
 import { BackToTop } from '@/components/back-to-top';
+import { BottomDeck } from '@/components/bottom-deck';
 import packageJson from '@/package.json';
 
 export function AppShell({
@@ -232,7 +233,8 @@ export function AppShell({
       <div className="flex min-h-screen text-ink font-sans text-[15px] leading-[1.5]">
       {/* ───────── SIDEBAR ───────── */}
       <aside
-        className={`ps-side-panel fixed inset-y-0 left-0 z-30 w-[272px] flex flex-col p-[26px_18px_18px] max-md:pt-[calc(20px+var(--sat))] max-md:pb-[calc(18px+var(--sab))] bg-panel border-r border-line transition-transform duration-220 ease-out overflow-hidden max-md:w-[min(300px,86vw)] max-md:shadow-[var(--shadow)] ${
+        id="app-sidebar"
+        className={`ps-side-panel fixed inset-y-0 left-0 z-30 w-[272px] flex flex-col p-[26px_18px_18px] max-md:top-0 max-md:bottom-[calc(68px+var(--sab))] max-md:pt-[calc(20px+var(--sat))] max-md:pb-[18px] bg-panel border-r border-line transition-transform duration-220 ease-out overflow-hidden max-md:w-[min(300px,86vw)] max-md:shadow-[var(--shadow)] ${
           mobileOpen ? 'max-md:translate-x-0' : 'max-md:-translate-x-full'
         }`}
         aria-label="Asosiy navigatsiya"
@@ -383,17 +385,12 @@ export function AppShell({
         />
       )}
 
+      <BottomDeck menuOpen={mobileOpen} onToggleMenu={() => setMobileOpen((open) => !open)} />
+
       {/* ───────── CONTENT ───────── */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen md:ml-[272px]">
         <header className="sticky top-0 z-20 flex items-center justify-between h-[60px] sm:h-[72px] px-3 sm:px-6 md:px-8 bg-head-bg backdrop-blur-[12px] border-b border-line gap-2 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[1px] after:h-[1px] after:bg-[linear-gradient(90deg,var(--brand)_0_64px,transparent_64px)]">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 mr-1">
-            <button
-              className="hidden max-md:grid place-items-center w-9 h-9 shrink-0 cursor-pointer border border-line-2 rounded-lg bg-panel text-ink transition-all hover:border-brand hover:text-brand hover:bg-brand-soft"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Menyuni ochish"
-            >
-              <Menu size={18} />
-            </button>
             <div className="flex items-center gap-2 text-[13px] sm:text-[14px] text-muted min-w-0 flex-1">
               <span className="hidden lg:inline shrink-0">Sonli Usullar</span>
               <b className="font-normal text-line-2 hidden lg:inline">/</b>
@@ -426,7 +423,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="w-full max-w-[1420px] mx-auto flex-1 p-3 sm:p-5 md:p-8 lg:p-10 max-md:pb-[calc(24px+var(--sab))]">
+        <main className="w-full max-w-[1420px] mx-auto flex-1 p-3 sm:p-5 md:p-8 lg:p-10 max-md:pb-[calc(92px+var(--sab))]">
           {children}
         </main>
         <BackToTop />
