@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.10.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.9.0...numeric-methods-v3.10.0) (2026-12-10)
+
+
+### ✨ Features
+
+* **icons:** add winter icon set, applied automatically Dec–Mar ✨ ([4ea8297](https://github.com/hexjasur/numeric-methods/commit/4ea82979b881be92e87810a6d6c1cc270498ff60))
+* **splash:** add winter frost and falling snow to splash screen ✨ ([4e03a1c](https://github.com/hexjasur/numeric-methods/commit/4e03a1c0293958c5ad8461b483a7ec70bb84181f))
+* **winter:** add seasonal snowfall and holiday lights, Dec–Mar ✨ ([a258d15](https://github.com/hexjasur/numeric-methods/commit/a258d15a10e85092b163e6b579b040945cff0935))
+* **winter:** swap sidebar logo to snowy variant during winter season ✨ ([754df7d](https://github.com/hexjasur/numeric-methods/commit/754df7d8abfd08dba90801c80cd423e0cfdde3c2))
+
+
+### ♻️ Refactors
+
+* **icons:** move app icons into icon-sets and sync per season ♻️ ([5090936](https://github.com/hexjasur/numeric-methods/commit/509093648ab99814350acc069f331b89d92acde1))
+
 ## [3.9.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.8.0...numeric-methods-v3.9.0) (2026-12-09)
 
 
