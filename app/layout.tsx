@@ -7,6 +7,7 @@ import { SplashScreen } from "@/components/splash-screen";
 import { siteConfig } from "@/lib/config";
 import { RootJsonLd } from "@/components/seo/json-ld";
 import { WinterDecor } from "@/components/winter/winter-decor";
+import { WINTER_MONTHS } from "@/lib/winter-season";
 
 const geistSans = { variable: "--font-geist-sans" };
 const geistMono = { variable: "--font-geist-mono" };
@@ -133,6 +134,12 @@ try {
   if (typeof navigator !== "undefined" && /android/i.test(navigator.userAgent)) {
     document.documentElement.style.setProperty("--sat", "max(env(safe-area-inset-top, 0px), 36px)");
     document.documentElement.style.setProperty("--sab", "max(env(safe-area-inset-bottom, 0px), 16px)");
+  }
+} catch {}
+try {
+  const winterMonths = ${JSON.stringify(WINTER_MONTHS)};
+  if (winterMonths.includes(new Date().getMonth() + 1)) {
+    document.documentElement.dataset.winter = "true";
   }
 } catch {}`,
           }}

@@ -262,6 +262,15 @@ html:has(#app-splash) {
   overflow: hidden;
 }
 
+/* Winter mode — frost layer on the splash logo, gated by html[data-winter] */
+.splash-winter {
+  display: none;
+}
+
+html[data-winter] .splash-winter {
+  display: inline;
+}
+
 /* Winter mode — soft twinkle for the holiday string lights */
 @keyframes winter-twinkle {
   0%, 100% { opacity: 0.35; }

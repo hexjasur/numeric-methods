@@ -15,7 +15,13 @@ interface Flake {
 const MAX_FLAKES = 140;
 const FLAKE_SPACING_PX = 9;
 
-export function Snowfall() {
+interface SnowfallProps {
+  className?: string;
+}
+
+export function Snowfall({
+  className = 'pointer-events-none fixed inset-0 z-[35]',
+}: SnowfallProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -95,7 +101,7 @@ export function Snowfall() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[35]"
+      className={className}
     />
   );
 }

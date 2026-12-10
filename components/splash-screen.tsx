@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Snowfall } from '@/components/winter/snowfall';
+import { useWinterSeason } from '@/components/winter/use-winter-season';
 
 const SHOW_MS = 2100;
 const FADE_MS = 450;
@@ -16,6 +18,7 @@ const REDUCED_SHOW_MS = 150;
 export function SplashScreen() {
   const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
+  const winter = useWinterSeason();
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,6 +53,8 @@ export function SplashScreen() {
         style={{ transitionDuration: `${FADE_MS}ms` }}
       >
         <span className="sr-only">Yuklanmoqda</span>
+
+        {winter && <Snowfall className="pointer-events-none fixed inset-0 z-0" />}
 
         <svg
           viewBox="0 0 200 200"
@@ -124,6 +129,24 @@ export function SplashScreen() {
             stroke="var(--brand)"
             strokeWidth={2.5}
           />
+
+          {/* Winter frost — only shown while html[data-winter] is set */}
+          <g className="splash-winter splash-fill" style={{ '--d': '1.1s' } as React.CSSProperties}>
+            <path
+              d="M100 14C160 14 186 40 186 100C186 160 160 186 100 186C40 186 14 160 14 100C14 40 40 14 100 14Z"
+              fill="#ffffff"
+              fillOpacity={0.45}
+              stroke="none"
+            />
+            <path
+              d="M100 24C154 24 176 46 176 100C176 154 154 176 100 176C46 176 24 154 24 100C24 46 46 24 100 24Z"
+              stroke="#ffffff"
+              strokeWidth={2}
+              strokeDasharray="2 7"
+            />
+            <path stroke="#7fb8cb" strokeWidth={1.6} d="M26 26V34M22 30H30M22.5 27.5L29.5 32.5M29.5 27.5L22.5 32.5" />
+            <path stroke="#7fb8cb" strokeWidth={1.6} d="M170 160V166M167 163H173M167.8 160.8L172.2 165.2M172.2 160.8L167.8 165.2" />
+          </g>
 
           {/* Orange point */}
           <circle
