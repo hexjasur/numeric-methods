@@ -131,12 +131,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 try {
-  if (typeof navigator !== "undefined" && /android/i.test(navigator.userAgent)) {
-    document.documentElement.style.setProperty("--sat", "max(env(safe-area-inset-top, 0px), 36px)");
-    document.documentElement.style.setProperty("--sab", "max(env(safe-area-inset-bottom, 0px), 16px)");
-  }
-} catch {}
-try {
   const winterMonths = ${JSON.stringify(WINTER_MONTHS)};
   if (winterMonths.includes(new Date().getMonth() + 1)) {
     document.documentElement.dataset.winter = "true";

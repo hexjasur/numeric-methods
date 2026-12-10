@@ -85,10 +85,16 @@ jobs:
           fi
           echo "path=$APK" >> $GITHUB_OUTPUT
 
+      - name: Sanitize branch name for artifact
+        id: safe
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: echo "name=$(printf '%s' "$BRANCH" | tr -c 'A-Za-z0-9._-' '-')" >> "$GITHUB_OUTPUT"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: numeric-methods-test-${{ inputs.branch }}-${{ github.run_number }}
+          name: numeric-methods-test-${{ steps.safe.outputs.name }}-${{ github.run_number }}
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
           retention-days: 14
