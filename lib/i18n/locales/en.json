@@ -1187,5 +1187,29 @@
   "deck": {
     "label": "Bottom navigation",
     "methods": "Methods"
+  },
+  "settings": {
+    "eyebrow": "Settings",
+    "title": "Settings",
+    "lead": "Adjust theme, language and motion. Settings are saved on this device.",
+    "appearance_eyebrow": "Appearance",
+    "appearance_title": "Theme and language",
+    "theme_label": "Theme",
+    "theme_desc": "Light or dark mode. “System” follows your device setting.",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "lang_label": "Language",
+    "lang_desc": "Interface language.",
+    "motion_eyebrow": "Motion",
+    "motion_title": "Animations and decorations",
+    "reduce_label": "Turn off animations",
+    "reduce_desc": "Turns off all animations, the loading screen and the New Year decorations. The site runs faster and lighter.",
+    "winter_label": "New Year decorations",
+    "winter_desc": "Light strings and snow. In Auto mode they show from December to March only.",
+    "winter_auto": "Auto",
+    "winter_on": "On",
+    "winter_off": "Off",
+    "winter_note": "Animations are off, so the decorations are hidden."
   }
 }

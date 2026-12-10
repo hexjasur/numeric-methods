@@ -1187,5 +1187,29 @@
   "deck": {
     "label": "Pastki navigatsiya",
     "methods": "Usullar"
+  },
+  "settings": {
+    "eyebrow": "Sozlamalar",
+    "title": "Sozlamalar",
+    "lead": "Mavzu, til va animatsiyalarni o'zingizga moslang. Sozlamalar shu qurilmada saqlanadi.",
+    "appearance_eyebrow": "Ko'rinish",
+    "appearance_title": "Mavzu va til",
+    "theme_label": "Mavzu",
+    "theme_desc": "Yorug' yoki qorong'i rejim. «Tizim» tanlansa, qurilmangiz sozlamasiga ergashadi.",
+    "theme_system": "Tizim",
+    "theme_light": "Yorug'",
+    "theme_dark": "Qorong'i",
+    "lang_label": "Til",
+    "lang_desc": "Interfeys tili.",
+    "motion_eyebrow": "Harakat",
+    "motion_title": "Animatsiya va bezaklar",
+    "reduce_label": "Animatsiyalarni o'chirish",
+    "reduce_desc": "Yoqilganda barcha animatsiyalar, yuklash ekrani va yangi yil bezaklari o'chadi. Sayt tezroq va yengilroq ishlaydi.",
+    "winter_label": "Yangi yil bezaklari",
+    "winter_desc": "Qishki lampochkalar va qor. Avto rejimda faqat dekabr–mart oylarida ko'rinadi.",
+    "winter_auto": "Avto",
+    "winter_on": "Yoqish",
+    "winter_off": "O'chirish",
+    "winter_note": "Animatsiyalar o'chirilgan, shuning uchun bezaklar ko'rsatilmaydi."
   }
 }

@@ -3,30 +3,55 @@
 import { Moon, Sun } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 
-type Theme = 'light' | 'dark';
-const themeEvent = 'numeric-theme-change';
+export type Theme = 'light' | 'dark';
+export type ThemePreference = 'system' | Theme;
 
-function getTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-  const stored = window.localStorage.getItem('numeric-theme');
-  if (stored === 'dark' || stored === 'light') return stored;
+const themeEvent = 'numeric-theme-change';
+const themeKey = 'numeric-theme';
+
+function systemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-function subscribe(callback: () => void) {
+function getTheme(): Theme {
+  if (typeof window === 'undefined') return 'light';
+  const stored = window.localStorage.getItem(themeKey);
+  if (stored === 'dark' || stored === 'light') return stored;
+  return systemTheme();
+}
+
+/** The saved choice, or `system` when the user has not picked one. */
+export function getThemePreference(): ThemePreference {
+  if (typeof window === 'undefined') return 'system';
+  const stored = window.localStorage.getItem(themeKey);
+  return stored === 'dark' || stored === 'light' ? stored : 'system';
+}
+
+export function subscribeTheme(callback: () => void): () => void {
   window.addEventListener(themeEvent, callback);
   return () => window.removeEventListener(themeEvent, callback);
 }
 
-export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => 'light');
-  const isDark = theme === 'dark';
+function applyTheme(next: Theme) {
+  document.documentElement.dataset.theme = next;
+  window.localStorage.setItem(themeKey, next);
+  window.dispatchEvent(new Event(themeEvent));
+}
 
-  function applyTheme(next: Theme) {
-    document.documentElement.dataset.theme = next;
-    window.localStorage.setItem('numeric-theme', next);
+/** Sets the theme from the settings page; `system` clears the saved choice. */
+export function setThemePreference(preference: ThemePreference): void {
+  if (preference === 'system') {
+    window.localStorage.removeItem(themeKey);
+    document.documentElement.dataset.theme = systemTheme();
     window.dispatchEvent(new Event(themeEvent));
+    return;
   }
+  applyTheme(preference);
+}
+
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => 'light');
+  const isDark = theme === 'dark';
 
   function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
     const next: Theme = isDark ? 'light' : 'dark';

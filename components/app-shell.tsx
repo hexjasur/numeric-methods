@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
-import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Sigma, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
+import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Sigma, Settings, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
 
 interface NavItem {
   href: string;
@@ -60,6 +60,11 @@ export function AppShell({
         href: '/download',
         label: t('nav.download'),
         icon: Download,
+      },
+      {
+        href: '/settings',
+        label: t('nav.settings'),
+        icon: Settings,
       },
       {
         href: '/docs/syntax',
@@ -196,6 +201,8 @@ export function AppShell({
           ? t('nav.syntax')
           : pathname.startsWith('/learn')
             ? t('nav.learn')
+          : pathname.startsWith('/settings')
+            ? t('nav.settings')
           : pathname.startsWith('/methods/bisection')
             ? t('nav.bisection')
           : pathname.startsWith('/methods/newton-interpolation')
