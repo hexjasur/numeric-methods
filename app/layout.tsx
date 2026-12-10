@@ -6,6 +6,7 @@ import { TopLoader } from "@/components/top-loader";
 import { SplashScreen } from "@/components/splash-screen";
 import { siteConfig } from "@/lib/config";
 import { RootJsonLd } from "@/components/seo/json-ld";
+import { WinterDecor } from "@/components/winter/winter-decor";
 
 const geistSans = { variable: "--font-geist-sans" };
 const geistMono = { variable: "--font-geist-mono" };
@@ -139,6 +140,7 @@ try {
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <SplashScreen />
+        <WinterDecor />
         <TopLoader />
         <I18nProvider>
           <ToastProvider>{children}</ToastProvider>

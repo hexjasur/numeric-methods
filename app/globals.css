@@ -261,3 +261,19 @@
 html:has(#app-splash) {
   overflow: hidden;
 }
+
+/* Winter mode — soft twinkle for the holiday string lights */
+@keyframes winter-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.winter-bulb {
+  animation: winter-twinkle 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-bulb {
+    animation: none;
+  }
+}
