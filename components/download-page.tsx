@@ -132,10 +132,11 @@ export function DownloadPage() {
   const recommended: ReleaseAsset | null = platform && assets ? assets[platform] : null;
   const recommendedLabel = PLATFORMS.find((p) => p.id === platform)?.label ?? null;
 
-  // Only the Windows installer and the universal APK are scanned, so only those get a card.
+  // Only the universal APK is scanned, so only Android gets a security card.
   const scanned = useMemo(() => {
     if (!security || !assets) return [];
     return PLATFORMS.flatMap((p) => {
+      if (p.id !== 'android') return [];
       const asset = assets[p.id];
       const entry = security.files.find((f) => asset && f.name === asset.name && f.status === 'ok');
       return asset && entry ? [{ label: p.label, entry }] : [];
