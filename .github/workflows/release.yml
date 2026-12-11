@@ -411,3 +411,31 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: gh release upload "v${{ needs.check-version.outputs.version }}" security.json --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Publish security report for the website
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          report="$RUNNER_TEMP/security.json"
+          cp security.json "$report"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+
+          if git ls-remote --exit-code --heads origin security-reports >/dev/null 2>&1; then
+            git fetch origin security-reports
+            git switch --track origin/security-reports
+          else
+            git switch --orphan security-reports
+            git rm -rf --ignore-unmatch .
+          fi
+
+          cp "$report" security.json
+          git add security.json
+          if git diff --cached --quiet; then
+            echo "Security report is already current."
+            exit 0
+          fi
+
+          git commit -m "chore(security): update VirusTotal report"
+          git push origin HEAD:security-reports

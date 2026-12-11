@@ -2,6 +2,7 @@
 export const RELEASES_REPO = 'hexjasur/numeric-methods';
 export const RELEASES_PAGE_URL = `https://github.com/${RELEASES_REPO}/releases/latest`;
 const LATEST_API_URL = `https://api.github.com/repos/${RELEASES_REPO}/releases/latest`;
+const SECURITY_REPORT_URL = `https://raw.githubusercontent.com/${RELEASES_REPO}/security-reports/security.json`;
 
 export type ReleaseAsset = { name: string; browser_download_url: string; size: number };
 export type LatestRelease = { tag_name: string; name: string | null; html_url: string; published_at: string | null; assets: ReleaseAsset[] };
@@ -65,12 +66,10 @@ function isSecurityReport(value: unknown): value is SecurityReport {
   return typeof report.version === 'string' && Array.isArray(report.files);
 }
 
-// security.json is attached to the release by the VirusTotal workflow. Missing or invalid means no badges.
+// The report is published to a dedicated branch because GitHub release asset URLs do not allow browser CORS reads.
 export async function fetchSecurityReport(release: LatestRelease, signal?: AbortSignal): Promise<SecurityReport | null> {
-  const asset = release.assets.find((item) => item.name === 'security.json');
-  if (!asset) return null;
-  const response = await fetch(asset.browser_download_url, { signal });
+  const response = await fetch(SECURITY_REPORT_URL, { signal });
   if (!response.ok) return null;
   const data: unknown = await response.json();
-  return isSecurityReport(data) ? data : null;
+  return isSecurityReport(data) && data.version === release.tag_name ? data : null;
 }
