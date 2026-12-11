@@ -1087,7 +1087,17 @@
     "button": "Скачать для {platform}",
     "not_available": "Файла для этой платформы нет",
     "download_short": "Скачать",
-    "release_page": "Все релизы и история изменений:"
+    "release_page": "Все релизы и история изменений:",
+    "security_eyebrow": "Загрузка / 02",
+    "security_title": "Проверка безопасности",
+    "security_clean": "Ни один антивирус не отметил этот файл",
+    "security_clean_badge": "Чисто",
+    "security_flagged": "{count} антивирусов отметили этот файл",
+    "security_flagged_badge": "Опасно",
+    "security_view": "Открыть в VirusTotal",
+    "security_copy": "Копировать SHA-256",
+    "security_copied": "Скопировано",
+    "security_note": "Файлы проверяются через VirusTotal при публикации каждого релиза. Для новых, неподписанных сборок возможны ложные срабатывания, подробности в отчёте."
   },
   "heat": {
     "strip": "Уравнение теплопроводности",

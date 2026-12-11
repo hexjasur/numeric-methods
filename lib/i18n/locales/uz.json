@@ -1087,7 +1087,17 @@
     "button": "{platform} uchun yuklab olish",
     "not_available": "Bu platforma uchun fayl yo‘q",
     "download_short": "Yuklab olish",
-    "release_page": "Barcha relizlar va o‘zgarishlar tarixi:"
+    "release_page": "Barcha relizlar va o‘zgarishlar tarixi:",
+    "security_eyebrow": "Yuklab olish / 02",
+    "security_title": "Xavfsizlik tekshiruvi",
+    "security_clean": "Hech bir xavfsizlik vositasi bu faylni xavfli deb topmadi",
+    "security_clean_badge": "Toza",
+    "security_flagged": "{count} ta xavfsizlik vositasi bu faylni xavfli deb topdi",
+    "security_flagged_badge": "Xavfli",
+    "security_view": "VirusTotal'da ko'rish",
+    "security_copy": "SHA-256 nusxalash",
+    "security_copied": "Nusxalandi",
+    "security_note": "Fayllar har bir relizda VirusTotal orqali tekshiriladi. Yangi, imzolanmagan buildlarda xato signal bo'lishi mumkin, batafsil hisobotni ko'ring."
   },
   "heat": {
     "strip": "Issiqlik tenglamasi",

@@ -47,3 +47,30 @@ export async function fetchLatestRelease(signal?: AbortSignal): Promise<LatestRe
   if (!response.ok) throw new Error(`GitHub API responded with ${response.status}`);
   return (await response.json()) as LatestRelease;
 }
+
+export type SecurityEntry = {
+  name: string;
+  sha256: string;
+  detected: number;
+  total: number;
+  status: 'ok' | 'error';
+  reportUrl: string;
+  scannedAt: string;
+};
+export type SecurityReport = { version: string; generatedAt: string; files: SecurityEntry[] };
+
+function isSecurityReport(value: unknown): value is SecurityReport {
+  if (typeof value !== 'object' || value === null) return false;
+  const report = value as Record<string, unknown>;
+  return typeof report.version === 'string' && Array.isArray(report.files);
+}
+
+// security.json is attached to the release by the VirusTotal workflow. Missing or invalid means no badges.
+export async function fetchSecurityReport(release: LatestRelease, signal?: AbortSignal): Promise<SecurityReport | null> {
+  const asset = release.assets.find((item) => item.name === 'security.json');
+  if (!asset) return null;
+  const response = await fetch(asset.browser_download_url, { signal });
+  if (!response.ok) return null;
+  const data: unknown = await response.json();
+  return isSecurityReport(data) ? data : null;
+}

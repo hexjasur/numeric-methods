@@ -1087,7 +1087,17 @@
     "button": "Download for {platform}",
     "not_available": "No file for this platform",
     "download_short": "Download",
-    "release_page": "All releases and changelog:"
+    "release_page": "All releases and changelog:",
+    "security_eyebrow": "Download / 02",
+    "security_title": "Security check",
+    "security_clean": "No security vendors flagged this file",
+    "security_clean_badge": "Clean",
+    "security_flagged": "{count} security vendors flagged this file",
+    "security_flagged_badge": "Flagged",
+    "security_view": "View on VirusTotal",
+    "security_copy": "Copy SHA-256",
+    "security_copied": "Copied",
+    "security_note": "Files are scanned with VirusTotal when each release is published. New, unsigned builds can get false detections, so open the report for details."
   },
   "heat": {
     "strip": "Heat Equation",
