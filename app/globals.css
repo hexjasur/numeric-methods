@@ -271,19 +271,30 @@ html[data-winter] .splash-winter {
   display: inline;
 }
 
-/* Winter mode — soft twinkle for the holiday string lights */
-@keyframes winter-twinkle {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
+/* Winter mode — bulbs breathe and their halos pulse, each on its own timing */
+@keyframes xmas-bulb {
+  0%, 100% { opacity: 0.6; filter: brightness(0.8); }
+  50% { opacity: 1; filter: brightness(1.25); }
 }
 
-.winter-bulb {
-  animation: winter-twinkle 3.2s ease-in-out infinite;
+@keyframes xmas-halo {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.8; transform: scale(1.12); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .winter-bulb {
-    animation: none;
+.xmas-bulb {
+  animation: xmas-bulb 2.6s ease-in-out infinite;
+}
+
+.xmas-halo {
+  animation: xmas-halo 2.6s ease-in-out infinite;
+}
+
+/* Mobile sheet: the bottom deck is the main control, so drop desktop-only decoration */
+@media (max-width: 767.98px) {
+  .ps-side-panel::before,
+  .ps-side-panel::after {
+    display: none;
   }
 }
 
