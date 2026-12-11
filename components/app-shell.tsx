@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
-import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Sigma, Settings, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
+import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Search, Sigma, Settings, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
 
 interface NavItem {
   href: string;
@@ -12,6 +12,8 @@ interface NavItem {
   code?: string;
   icon: LucideIcon;
   isNew?: boolean;
+  /** Hidden in the mobile sheet because the bottom deck already links to it. */
+  mobileHidden?: boolean;
 }
 
 async function openExternalLink(url: string): Promise<void> {
@@ -39,6 +41,7 @@ export function AppShell({
 }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const winter = useWinterSeason();
   const { t } = useI18n();
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
@@ -50,11 +53,13 @@ export function AppShell({
         href: '/',
         label: t('nav.workspace'),
         icon: LayoutDashboard,
+        mobileHidden: true,
       },
       {
         href: '/about',
         label: t('nav.about'),
         icon: Info,
+        mobileHidden: true,
       },
       {
         href: '/download',
@@ -65,6 +70,7 @@ export function AppShell({
         href: '/settings',
         label: t('nav.settings'),
         icon: Settings,
+        mobileHidden: true,
       },
       {
         href: '/docs/syntax',
@@ -178,6 +184,13 @@ export function AppShell({
     }));
   }, [t]);
 
+  const visibleNavigation = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? navigation.filter((item) => item.label.toLowerCase().includes(q)) : navigation;
+  }, [navigation, query]);
+
+  const methodCount = navigation.filter((item) => item.href.startsWith('/methods/')).length;
+
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) =>
@@ -241,12 +254,20 @@ export function AppShell({
       {/* ───────── SIDEBAR ───────── */}
       <aside
         id="app-sidebar"
-        className={`ps-side-panel fixed inset-y-0 left-0 z-30 w-[272px] flex flex-col p-[26px_18px_18px] max-md:top-0 max-md:bottom-[calc(68px+var(--sab))] max-md:pt-[calc(20px+var(--sat))] max-md:pb-[18px] bg-panel border-r border-line transition-transform duration-220 ease-out overflow-hidden max-md:w-[min(300px,86vw)] max-md:shadow-[var(--shadow)] ${
-          mobileOpen ? 'max-md:translate-x-0' : 'max-md:-translate-x-full'
+        className={`ps-side-panel fixed inset-y-0 left-0 z-30 w-[272px] flex flex-col p-[26px_18px_18px] bg-panel border-r border-line transition-[transform,visibility] duration-300 ease-out overflow-hidden max-md:inset-x-0 max-md:top-auto max-md:bottom-[calc(68px+var(--sab))] max-md:h-[min(72vh,580px)] max-md:w-auto max-md:p-[10px_16px_16px] max-md:rounded-t-[24px] max-md:border-r-0 max-md:border-t max-md:border-line-2 max-md:shadow-[0_-28px_56px_-28px_rgba(0,0,0,.6)] ${
+          mobileOpen ? 'max-md:translate-y-0 max-md:visible' : 'max-md:translate-y-[110%] max-md:invisible'
         }`}
         aria-label="Asosiy navigatsiya"
       >
-        <div className="relative z-10 flex items-center justify-between p-[6px_4px_20px_18px] shrink-0">
+        <span className="hidden max-md:block mx-auto mb-3 h-1.5 w-12 rounded-full bg-line-2" aria-hidden />
+        <div className="hidden max-md:flex items-end justify-between pb-3 pl-1 shrink-0">
+          <div>
+            <span className="block font-mono text-[11px] font-semibold tracking-[.14em] uppercase text-muted">{t('nav.lab')}</span>
+            <strong className="block mt-1 text-[20px] font-[650] tracking-[-.03em]">{t('deck.methods')}</strong>
+          </div>
+          <span className="font-mono text-[12px] font-semibold text-muted">{methodCount}</span>
+        </div>
+        <div className="relative z-10 flex items-center justify-between p-[6px_4px_20px_18px] shrink-0 max-md:hidden">
           <Link
             href="/"
             className="flex items-center gap-[12px]"
@@ -279,7 +300,7 @@ export function AppShell({
 
         {/* Scrollable navigation area */}
         <div className="relative z-10 flex-1 min-h-0 -mx-[18px] px-[18px] overflow-y-auto overflow-x-hidden [scrollbar-width:thin] [scrollbar-color:var(--line-2)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-line-2/60 hover:[&::-webkit-scrollbar-thumb]:bg-line-2 [&::-webkit-scrollbar-track]:bg-transparent">
-          <div className="flex items-center gap-[10px] p-[0_12px_12px] font-mono text-[12px] font-semibold tracking-[.14em] uppercase text-muted">
+          <div className="flex items-center gap-[10px] p-[0_12px_12px] font-mono text-[12px] font-semibold tracking-[.14em] uppercase text-muted max-md:hidden">
             <span>{t('nav.lab')}</span>
             <i
               className="flex-1 h-px bg-[repeating-linear-gradient(90deg,var(--line-2)_0_4px,transparent_4px_8px)]"
@@ -287,8 +308,20 @@ export function AppShell({
             />
           </div>
 
+          <div className="relative pb-3">
+            <Search size={16} className="pointer-events-none absolute left-3.5 top-[calc(50%-6px)] -translate-y-1/2 text-muted" aria-hidden />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t('deck.search')}
+              aria-label={t('deck.search')}
+              className="w-full h-10 pl-10 pr-3 rounded-lg border border-line bg-bg-2 text-ink text-[14px] placeholder:text-muted outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
+            />
+          </div>
+
           <nav className="flex flex-col gap-[6px] w-full min-w-0">
-            {navigation.map((item) => {
+            {visibleNavigation.map((item) => {
               const active =
                 item.href === '/'
                   ? pathname === '/'
@@ -302,7 +335,7 @@ export function AppShell({
                   href={item.href}
                   prefetch={false}
                   onClick={() => setMobileOpen(false)}
-                  className={`group relative flex items-center gap-[10px] min-h-[46px] px-[12px] w-full min-w-0 overflow-hidden border border-transparent rounded-[9px] text-[14.5px] font-semibold transition-all duration-150 ${
+                  className={`${item.mobileHidden ? 'max-md:hidden ' : ''}group relative flex items-center gap-[10px] min-h-[46px] px-[12px] w-full min-w-0 overflow-hidden border border-transparent rounded-[9px] text-[14.5px] font-semibold transition-all duration-150 ${
                     active
                       ? 'bg-ink text-panel border-ink font-bold shadow-[0_10px_22px_-14px_var(--ink)] before:content-[""] before:absolute before:left-0 before:top-[10px] before:bottom-[10px] before:w-[3px] before:rounded-r-[3px] before:bg-brand'
                       : 'text-muted hover:bg-bg-2 hover:text-ink hover:border-line hover:translate-x-[2px]'
@@ -331,6 +364,10 @@ export function AppShell({
               );
             })}
           </nav>
+
+          {visibleNavigation.length === 0 && (
+            <p className="px-3 py-8 text-center text-[13.5px] text-muted">{t('deck.empty')}</p>
+          )}
 
           {/* V2 Old Version Switcher */}
           <div className="my-3 pt-3 border-t border-line/60 w-full min-w-0">
@@ -386,7 +423,7 @@ export function AppShell({
 
       {mobileOpen && (
         <button
-          className="fixed inset-0 z-25 border-0 cursor-pointer bg-[rgba(5,6,8,.55)] backdrop-blur-[2px]"
+          className="fixed inset-0 z-[29] border-0 cursor-pointer bg-[rgba(5,6,8,.55)] backdrop-blur-[2px]"
           onClick={() => setMobileOpen(false)}
           aria-label="Menyuni yopish"
         />

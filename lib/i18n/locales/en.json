@@ -1186,7 +1186,9 @@
   },
   "deck": {
     "label": "Bottom navigation",
-    "methods": "Methods"
+    "methods": "Methods",
+    "search": "Search methods…",
+    "empty": "Nothing found"
   },
   "settings": {
     "eyebrow": "Settings",

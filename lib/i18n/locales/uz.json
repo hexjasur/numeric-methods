@@ -1186,7 +1186,9 @@
   },
   "deck": {
     "label": "Pastki navigatsiya",
-    "methods": "Usullar"
+    "methods": "Usullar",
+    "search": "Usullarni qidirish…",
+    "empty": "Hech narsa topilmadi"
   },
   "settings": {
     "eyebrow": "Sozlamalar",
