@@ -73,8 +73,8 @@ export function DownloadPage() {
         )}
 
         {release && (
-          <div className="grid gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-brand/25 bg-brand-soft p-5">
+          <div className="grid min-w-0 gap-4">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[10px] border border-brand/25 bg-brand-soft p-4 sm:p-5">
               <div className="min-w-0">
                 <span className="block font-mono text-xs font-semibold uppercase tracking-[.12em] text-muted">
                   {t('download.latest_version', { version: release.tag_name })}
@@ -83,7 +83,7 @@ export function DownloadPage() {
                   {recommendedLabel ?? t('download.choose_platform')}
                 </strong>
                 {recommended && (
-                  <small className="font-mono text-xs text-muted">{recommended.name} · {formatSize(recommended.size)}</small>
+                  <small className="block break-words font-mono text-xs text-muted">{recommended.name} · {formatSize(recommended.size)}</small>
                 )}
               </div>
               {recommended ? (
@@ -108,12 +108,12 @@ export function DownloadPage() {
               )}
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
               {PLATFORMS.map((p) => {
                 const Icon = ICONS[p.id];
                 const asset = assets?.[p.id] ?? null;
                 return (
-                  <div key={p.id} className="flex items-center justify-between gap-3 rounded-[10px] border border-line bg-bg-2 p-4">
+                  <div key={p.id} className="flex min-w-0 items-center justify-between gap-3 rounded-[10px] border border-line bg-bg-2 p-4">
                     <div className="flex min-w-0 items-center gap-3">
                       <Icon size={20} className="shrink-0 text-cyan" aria-hidden="true" />
                       <div className="min-w-0">
