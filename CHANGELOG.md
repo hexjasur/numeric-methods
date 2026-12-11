@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.11.0](https://github.com/hexjasur/numeric-methods/compare/v3.10.0...v3.11.0) (2026-12-11)
+
+
+### ✨ Features
+
+* **nav:** add fixed bottom navigation deck for mobile ✨ ([ed7b5c6](https://github.com/hexjasur/numeric-methods/commit/ed7b5c6ec379db4f21f4804fc9a4acd524c50f35))
+* **nav:** mobile bottom deck and settings page ✨ ([5a4c849](https://github.com/hexjasur/numeric-methods/commit/5a4c84942d70de9fccd35b7fe105d49bb677fcf4))
+* **settings:** add reduce-motion and winter overrides with persisted store ✨ ([2198353](https://github.com/hexjasur/numeric-methods/commit/21983538203d6ac7ca9c9a4090e602cea95c531b))
+* **settings:** add settings page for theme, language and motion ✨ ([b78def1](https://github.com/hexjasur/numeric-methods/commit/b78def15d1a789d29ea871acc12902f274564fb6))
+
+
+### 🐛 Bug Fixes
+
+* **android:** native system bar insets + test APK workflow 🐛 ([68e1caa](https://github.com/hexjasur/numeric-methods/commit/68e1caaccafc47875aed2c4b011e05f1c4d87c88))
+* **android:** pad WebView by system bar insets natively 🐛 ([8eb4930](https://github.com/hexjasur/numeric-methods/commit/8eb49303b333a3b9393a9478f2afb0b45dc2920f))
+* **ci:** sanitize branch name in test APK artifact name 🐛 ([04e21e4](https://github.com/hexjasur/numeric-methods/commit/04e21e481f42db11e2c9e129d5d0a58a1ab4db83))
+* **nav:** close mobile drawer when navigating from bottom deck 🐛 ([3ba21da](https://github.com/hexjasur/numeric-methods/commit/3ba21dacce453a46eb094da3d04f48d3cf09f7a8))
+* **nav:** lift back-to-top above bottom deck and use About link 🐛 ([f4f7f2b](https://github.com/hexjasur/numeric-methods/commit/f4f7f2b72c28fd97094c8d424b5fa02eaf9c318c))
+* **release:** use plain v-prefixed tags without component name 🔧 ([6e60df0](https://github.com/hexjasur/numeric-methods/commit/6e60df001468e41d00b3d5335e5cb55c647306ef))
+
+
+### ♻️ Refactors
+
+* **android:** drop CSS safe-area fallback in favour of native insets ♻️ ([be22449](https://github.com/hexjasur/numeric-methods/commit/be2244995f747fb84e38dbf073e8d5c5d5bcea86))
+
 ## [3.10.0](https://github.com/hexjasur/numeric-methods/compare/numeric-methods-v3.9.0...numeric-methods-v3.10.0) (2026-12-10)
 
 
