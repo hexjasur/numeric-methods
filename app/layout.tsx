@@ -131,8 +131,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 try {
+  const settings = JSON.parse(localStorage.getItem("app-settings") || "{}");
+  const reduceMotion = settings.reduceMotion === true;
+  const mode = settings.winter === "on" || settings.winter === "off" ? settings.winter : "auto";
   const winterMonths = ${JSON.stringify(WINTER_MONTHS)};
-  if (winterMonths.includes(new Date().getMonth() + 1)) {
+  document.documentElement.dataset.reduceMotion = reduceMotion ? "true" : "false";
+  const winterOn = !reduceMotion && (mode === "on" || (mode === "auto" && winterMonths.includes(new Date().getMonth() + 1)));
+  if (winterOn) {
     document.documentElement.dataset.winter = "true";
   }
 } catch {}`,

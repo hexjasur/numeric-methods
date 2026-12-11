@@ -1,15 +1,20 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { isWinterSeason } from '@/lib/winter-season';
+import { getSettingsSnapshot, isWinterActive, subscribeSettings } from '@/lib/settings';
 
-const subscribe = () => () => {};
 const getServerSnapshot = () => false;
 
 /**
- * True while the winter season is active. Server and first client render
- * return false, so static HTML never disagrees with hydration.
+ * True while winter decorations should show. Follows the season unless the
+ * user overrides it in settings, and is always off when animations are reduced.
+ * Server and first client render return false, so static HTML never disagrees
+ * with hydration.
  */
 export function useWinterSeason(): boolean {
-  return useSyncExternalStore(subscribe, isWinterSeason, getServerSnapshot);
+  return useSyncExternalStore(
+    subscribeSettings,
+    () => isWinterActive(getSettingsSnapshot()),
+    getServerSnapshot,
+  );
 }
