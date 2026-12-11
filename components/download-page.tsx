@@ -10,9 +10,12 @@ import {
   assetsByPlatform,
   detectPlatform,
   fetchLatestRelease,
+  fetchSecurityReport,
   type LatestRelease,
   type PlatformId,
   type ReleaseAsset,
+  type SecurityEntry,
+  type SecurityReport,
 } from '@/lib/github-release';
 
 const ICONS: Record<PlatformId, typeof Monitor> = {
@@ -22,6 +25,87 @@ const ICONS: Record<PlatformId, typeof Monitor> = {
   linux: Terminal,
 };
 
+function ScanCard({ entry, platformLabel }: { entry: SecurityEntry; platformLabel: string }) {
+  const { t } = useI18n();
+  const [copied, setCopied] = useState(false);
+  const clean = entry.detected === 0;
+  const tone = clean ? 'text-pos' : 'text-neg';
+  const ringTone = clean ? 'stroke-pos' : 'stroke-neg';
+  const circumference = 2 * Math.PI * 22;
+  const share = entry.total > 0 ? Math.max(entry.detected / entry.total, 0.06) : 0;
+
+  async function copyHash() {
+    try {
+      await navigator.clipboard.writeText(entry.sha256);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard can be blocked; the hash stays visible
+    }
+  }
+
+  return (
+    <article className="flex min-w-0 flex-col gap-4 rounded-[10px] border border-line bg-panel p-4">
+      <header className="flex items-center justify-between gap-2">
+        <span className="font-mono text-xs font-semibold uppercase tracking-[.12em] text-muted">{platformLabel}</span>
+        <span className={`font-mono text-xs font-bold uppercase tracking-[.08em] ${tone}`}>
+          {clean ? t('download.security_clean_badge') : t('download.security_flagged_badge')}
+        </span>
+      </header>
+
+      <div className="flex items-center gap-4">
+        <div className="relative grid size-16 shrink-0 place-items-center">
+          <svg viewBox="0 0 52 52" className="absolute inset-0 size-full -rotate-90" aria-hidden="true">
+            <circle cx="26" cy="26" r="22" fill="none" strokeWidth="4" className="stroke-line" />
+            <circle
+              cx="26"
+              cy="26"
+              r="22"
+              fill="none"
+              strokeWidth="4"
+              strokeLinecap="round"
+              className={ringTone}
+              strokeDasharray={circumference}
+              strokeDashoffset={clean ? 0 : circumference * (1 - share)}
+            />
+          </svg>
+          <span className={`font-mono text-sm font-bold ${tone}`}>
+            {entry.detected}/{entry.total}
+          </span>
+        </div>
+        <div className="min-w-0">
+          <strong className="block text-[15px] leading-snug text-ink">
+            {clean ? t('download.security_clean') : t('download.security_flagged', { count: entry.detected })}
+          </strong>
+          <small className="mt-1 block truncate font-mono text-xs text-muted">{entry.name}</small>
+        </div>
+      </div>
+
+      <div className="grid min-w-0 gap-2">
+        <div className="flex min-w-0 items-center gap-2 rounded-md bg-bg-2 px-2.5 py-2">
+          <code className="block min-w-0 flex-1 truncate font-mono text-[11px] text-muted">{entry.sha256}</code>
+          <button
+            type="button"
+            onClick={copyHash}
+            className="shrink-0 font-mono text-[11px] font-semibold text-brand hover:underline"
+          >
+            {copied ? t('download.security_copied') : t('download.security_copy')}
+          </button>
+        </div>
+        <a
+          href={entry.reportUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-line-2 px-3 py-2 text-sm font-semibold text-ink hover:border-brand hover:text-brand"
+        >
+          <ExternalLink size={14} aria-hidden="true" />
+          {t('download.security_view')}
+        </a>
+      </div>
+    </article>
+  );
+}
+
 function formatSize(bytes: number): string {
   return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
 }
@@ -30,6 +114,7 @@ export function DownloadPage() {
   const { t } = useI18n();
   const [release, setRelease] = useState<LatestRelease | null>(null);
   const [failed, setFailed] = useState(false);
+  const [security, setSecurity] = useState<SecurityReport | null>(null);
   // Browser-only value; the server snapshot is null so the static HTML has no platform guess.
   const platform = useSyncExternalStore(() => () => {}, () => detectPlatform(navigator.userAgent), () => null as PlatformId | null);
 
@@ -46,6 +131,25 @@ export function DownloadPage() {
   const assets = useMemo(() => (release ? assetsByPlatform(release.assets) : null), [release]);
   const recommended: ReleaseAsset | null = platform && assets ? assets[platform] : null;
   const recommendedLabel = PLATFORMS.find((p) => p.id === platform)?.label ?? null;
+
+  // Only the Windows installer and the universal APK are scanned, so only those get a card.
+  const scanned = useMemo(() => {
+    if (!security || !assets) return [];
+    return PLATFORMS.flatMap((p) => {
+      const asset = assets[p.id];
+      const entry = security.files.find((f) => asset && f.name === asset.name && f.status === 'ok');
+      return asset && entry ? [{ label: p.label, entry }] : [];
+    });
+  }, [security, assets]);
+
+  useEffect(() => {
+    if (!release) return;
+    const controller = new AbortController();
+    fetchSecurityReport(release, controller.signal)
+      .then(setSecurity)
+      .catch(() => setSecurity(null));
+    return () => controller.abort();
+  }, [release]);
 
   return (
     <div className="relative mx-auto max-w-[1160px] px-0 sm:px-2 md:px-4 pb-12">
@@ -147,6 +251,18 @@ export function DownloadPage() {
           </div>
         )}
       </PsPanel>
+
+      {scanned.length > 0 && (
+        <PsPanel className="mt-[18px]">
+          <PsPanelHead eyebrow={t('download.security_eyebrow')} title={t('download.security_title')} idx="02" />
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
+            {scanned.map(({ label, entry }) => (
+              <ScanCard key={entry.name} entry={entry} platformLabel={label} />
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-muted">{t('download.security_note')}</p>
+        </PsPanel>
+      )}
     </div>
   );
 }

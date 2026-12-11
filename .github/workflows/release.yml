@@ -367,3 +367,47 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           gh release upload "v${{ needs.check-version.outputs.version }}" release_apks/Numeric.Methods_*.apk --repo "$GITHUB_REPOSITORY" --clobber
+
+  virustotal-scan:
+    name: VirusTotal Scan
+    needs: [check-version, publish-tauri, build-android]
+    if: needs.check-version.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Generate NM Actions token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: numeric-methods
+
+      - name: Download Windows installer and Android APK
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          mkdir -p scan
+          gh release download "v${{ needs.check-version.outputs.version }}" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*-setup.exe' --pattern '*universal.apk' --dir scan
+
+      - name: Scan files with VirusTotal
+        env:
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+        run: bun run scripts/virustotal-scan.ts "v${{ needs.check-version.outputs.version }}" scan/*-setup.exe scan/*universal.apk
+
+      - name: Upload security report
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: gh release upload "v${{ needs.check-version.outputs.version }}" security.json --repo "$GITHUB_REPOSITORY" --clobber
