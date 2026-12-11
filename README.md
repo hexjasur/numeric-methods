@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Numeric Methods v3 — frosted winter banner"/>
+</p>
+
+<p align="center">
   <img src="src-tauri/icon-sets/default/icon.png" width="130" alt="Numeric Methods Logo"/>
 </p>
 
