@@ -34,9 +34,9 @@
 
 ## 📸 截图 (Screenshots)
 
-| 仪表盘 | 热传导方程（English） | 热传导方程（O'zbekcha） |
+| 仪表盘 | 热传导方程（English） | 移动端（响应式） |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="仪表盘" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="热传导方程（English）" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="热传导方程（O'zbekcha）" width="320"/> |
+| <img src="docs/screenshots/dashboard.png" alt="仪表盘" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="热传导方程（English）" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="仪表盘（移动端）" width="150"/> <img src="docs/screenshots/mobile-heat.png" alt="热传导方程（移动端）" width="150"/> |
 
 ---
 

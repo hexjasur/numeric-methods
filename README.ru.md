@@ -34,9 +34,9 @@
 
 ## 📸 Скриншоты
 
-| Панель | Уравнение теплопроводности (English) | Уравнение теплопроводности (O'zbekcha) |
+| Панель | Уравнение теплопроводности (English) | Мобильная версия |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="Панель" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Уравнение теплопроводности (English)" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="Уравнение теплопроводности (O'zbekcha)" width="320"/> |
+| <img src="docs/screenshots/dashboard.png" alt="Панель" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Уравнение теплопроводности (English)" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="Панель (мобильная)" width="150"/> <img src="docs/screenshots/mobile-heat.png" alt="Уравнение теплопроводности (мобильная)" width="150"/> |
 
 ---
 
