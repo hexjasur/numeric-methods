@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Численные Методы v3 — зимний баннер"/>
+</p>
+
+<p align="center">
   <img src="src-tauri/icon-sets/default/icon.png" width="130" alt="Логотип Численные Методы"/>
 </p>
 
@@ -44,8 +48,8 @@
 
 | Пакет | Архитектура / Назначение | Прямая ссылка на скачивание |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Рекомендуется)* | Оптимизировано для современных 64-битных смартфонов и планшетов (arm64-v8a). Меньший размер и максимальная скорость работы. | [⬇️ Скачать ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Универсальный установщик, совместимый со всеми архитектурами процессоров Android (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Скачать Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/Numeric.Methods_3.9.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Рекомендуется)* | Оптимизировано для современных 64-битных смартфонов и планшетов (arm64-v8a). Меньший размер и максимальная скорость работы. | [⬇️ Скачать ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Универсальный установщик, совместимый со всеми архитектурами процессоров Android (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Скачать Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_universal.apk) |
 
 > 💡 **Зеркало последних релизов:** Свежие версии APK всегда доступны на [странице релизов GitHub](https://github.com/hexjasur/numeric-methods/releases/latest).
 
@@ -55,10 +59,11 @@
 
 | Платформа | Формат пакета | Ссылка на скачивание |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-бит)** | Установщик NSIS (`.exe`) | [⬇️ Скачать Windows Setup (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64-setup.exe) |
-| **Windows 10 / 11 (64-бит)** | Пакет MSI (`.msi`) | [⬇️ Скачать Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Пакет Debian (`.deb`) | [⬇️ Скачать Debian (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.deb) |
-| **Linux (Любой дистрибутив)** | Портативный AppImage (`.AppImage`) | [⬇️ Скачать AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.9.0/numeric-methods_3.9.0_amd64.AppImage) |
+| **Windows 10 / 11 (64-бит)** | Установщик NSIS (`.exe`) | [⬇️ Скачать Windows Setup (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64-setup.exe) |
+| **Windows 10 / 11 (64-бит)** | Пакет MSI (`.msi`) | [⬇️ Скачать Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Пакет Debian (`.deb`) | [⬇️ Скачать Debian (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.deb) |
+| **Linux (Fedora / RHEL)** | Пакет RPM (`.rpm`) | [⬇️ Скачать RPM (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods-3.11.0-1.x86_64.rpm) |
+| **Linux (Любой дистрибутив)** | Портативный AppImage (`.AppImage`) | [⬇️ Скачать AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.AppImage) |
 
 ---
 
