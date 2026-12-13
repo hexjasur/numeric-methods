@@ -3,19 +3,46 @@ import { isWinterSeason } from '@/lib/winter-season';
 /** `auto` follows the season, `on`/`off` override it. */
 export type WinterMode = 'auto' | 'on' | 'off';
 
+/** Three steps are enough to feel a difference without needing a free-form slider. */
+export type FontSize = 'normal' | 'large' | 'xl';
+
 export interface AppSettings {
   /** Turns off every animation, the splash screen and the winter decorations. */
   reduceMotion: boolean;
   winter: WinterMode;
+  /** Scales the body text inside the page content only (not the sidebar/navbar). */
+  contentFontSize: FontSize;
+  /** Scales KaTeX-rendered math on top of the content scale. */
+  mathFontSize: FontSize;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
   reduceMotion: false,
   winter: 'auto',
+  contentFontSize: 'normal',
+  mathFontSize: 'normal',
 };
 
 export const SETTINGS_KEY = 'app-settings';
 export const SETTINGS_EVENT = 'app-settings-change';
+
+/** Content text scale per step. Applied as CSS `zoom` on <main> only. */
+export const CONTENT_FONT_SCALE: Record<FontSize, number> = {
+  normal: 1,
+  large: 1.125,
+  xl: 1.25,
+};
+
+/** Math (KaTeX) scale per step, layered on top of the content scale. */
+export const MATH_FONT_SCALE: Record<FontSize, number> = {
+  normal: 1,
+  large: 1.2,
+  xl: 1.4,
+};
+
+function parseFontSize(value: unknown, fallback: FontSize): FontSize {
+  return value === 'normal' || value === 'large' || value === 'xl' ? value : fallback;
+}
 
 /** Parses the stored JSON, falling back to defaults for anything malformed. */
 export function parseSettings(raw: string | null): AppSettings {
@@ -28,7 +55,12 @@ export function parseSettings(raw: string | null): AppSettings {
       obj.winter === 'on' || obj.winter === 'off' || obj.winter === 'auto'
         ? obj.winter
         : DEFAULT_SETTINGS.winter;
-    return { reduceMotion: obj.reduceMotion === true, winter };
+    return {
+      reduceMotion: obj.reduceMotion === true,
+      winter,
+      contentFontSize: parseFontSize(obj.contentFontSize, DEFAULT_SETTINGS.contentFontSize),
+      mathFontSize: parseFontSize(obj.mathFontSize, DEFAULT_SETTINGS.mathFontSize),
+    };
   } catch {
     return DEFAULT_SETTINGS;
   }
@@ -51,6 +83,8 @@ export function applySettingsToDocument(settings: AppSettings): void {
   } else {
     delete root.dataset.winter;
   }
+  root.style.setProperty('--content-font-scale', String(CONTENT_FONT_SCALE[settings.contentFontSize]));
+  root.style.setProperty('--math-font-scale', String(MATH_FONT_SCALE[settings.mathFontSize]));
 }
 
 export function readRawSettings(): string | null {

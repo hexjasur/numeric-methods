@@ -28,6 +28,8 @@
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
+  --content-font-scale: 1;
+  --math-font-scale: 1;
 }
 
 :root[data-theme="dark"] {
@@ -93,6 +95,19 @@
 
 @layer utilities {
   .katex { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 8px; }
+
+  /*
+   * Settings: "Matn va formulalar o'lchami" (font size). Scoped to <main> so the
+   * sidebar and the top navbar (outside <main>, see components/app-shell.tsx) are
+   * never affected. `zoom` scales real rendered pixels, so it also works on the
+   * many components here that use fixed Tailwind arbitrary px sizes.
+   */
+  main {
+    zoom: var(--content-font-scale, 1);
+  }
+  .katex {
+    font-size: calc(1em * var(--math-font-scale, 1));
+  }
 
   /* Print Stream Base Components */
   .ps-panel {
@@ -192,6 +207,7 @@
     padding: 0 !important;
     max-width: 100% !important;
     width: 100% !important;
+    zoom: 1 !important;
   }
 
   .ps-panel {
