@@ -78,12 +78,12 @@ function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
-        checked ? 'bg-brand border-brand' : 'bg-bg-2 border-line-2'
+        checked ? 'bg-brand border-brand' : 'bg-line-2 border-line-2'
       }`}
     >
       <span
-        className={`inline-block h-5 w-5 rounded-full bg-panel shadow transition-transform ${
-          checked ? 'translate-x-[22px]' : 'translate-x-[3px]'
+        className={`inline-block h-5 w-5 rounded-full shadow transition-transform ${
+          checked ? 'translate-x-[22px] bg-brand-ink' : 'translate-x-[3px] bg-ink'
         }`}
       />
     </button>
