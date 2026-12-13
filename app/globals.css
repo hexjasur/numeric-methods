@@ -105,10 +105,6 @@
   main {
     zoom: var(--content-font-scale, 1);
   }
-  .katex {
-    font-size: calc(1em * var(--math-font-scale, 1));
-  }
-
   /* Print Stream Base Components */
   .ps-panel {
     position: relative;
@@ -332,4 +328,14 @@ html[data-reduce-motion="true"] #app-splash {
 
 html[data-reduce-motion="true"]:has(#app-splash) {
   overflow: auto !important;
+}
+
+/*
+ * Math size setting. Deliberately NOT inside @layer: KaTeX's own stylesheet
+ * (imported unlayered at the top of this file) sets `.katex { font: … 1.21em … }`,
+ * and unlayered rules beat layered ones regardless of specificity, so a layered
+ * rule was silently ignored. 1.21em is KaTeX's base size; scale it.
+ */
+.katex {
+  font-size: calc(1.21em * var(--math-font-scale, 1));
 }
