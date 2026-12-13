@@ -9,6 +9,7 @@ import { PsHero, PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/componen
 import { solveBvp, type BvpInput, type BvpResult } from '@/lib/bvp-finite-difference';
 import { DEFAULT_BVP_INTERVALS, parseBvpProblem } from '@/lib/parse-bvp-problem';
 import { useToast } from '@/components/ui/toast';
+import { exprTex, type TexTerm } from '@/lib/galerkin';
 
 const INITIAL: BvpInput = {
   p: '0', q: '0', f: '0', a: '0', b: '1', h: String(1 / DEFAULT_BVP_INTERVALS), intervals: String(DEFAULT_BVP_INTERVALS),
@@ -22,6 +23,45 @@ const EXAMPLE_PROBLEM = {
 };
 const fmt = (value: number) => Number(value.toFixed(6)).toString();
 type KnownBoundaries = { left: number; right: number; lastInteriorIndex: number };
+
+// Live LaTeX of the typed problem; empty fields fall back to the defaults used by the solver
+function fieldTerm(source: string, fallback: string): TexTerm {
+  if (!source.trim()) return { tex: fallback, atomic: true };
+  try {
+    return exprTex(source);
+  } catch {
+    return { tex: '\\text{?}', atomic: true };
+  }
+}
+
+function derivativeTerm(term: TexTerm, derivative: string): string | null {
+  if (term.tex === '0') return null;
+  const coefficient = term.tex === '1' ? '' : term.atomic ? term.tex : `\\left(${term.tex}\\right)`;
+  return `${coefficient}${derivative}`;
+}
+
+// y'' + P(x)y' + Q(x)y = f(x), with the current field values substituted live
+function problemTex(input: BvpInput): string {
+  const p = fieldTerm(input.p, '0');
+  const q = fieldTerm(input.q, '0');
+  const f = fieldTerm(input.f, '0');
+  const parts = [derivativeTerm({ tex: '1', atomic: true }, "y''"), derivativeTerm(p, "y'"), derivativeTerm(q, 'y')]
+    .filter((part): part is string => part !== null);
+  return `${parts.length ? parts.join(' + ') : '0'} = ${f.tex}`;
+}
+
+function boundaryTex(input: BvpInput): string[] {
+  const m0 = fmt(Number(input.m0) || 0);
+  const m1 = fmt(Number(input.m1) || 0);
+  const m2 = fmt(Number(input.m2) || 0);
+  const g0 = fmt(Number(input.g0) || 0);
+  const g1 = fmt(Number(input.g1) || 0);
+  const g2 = fmt(Number(input.g2) || 0);
+  return [
+    `${m0}\\,y(a) + ${m1}\\,y'(a) = ${m2}`,
+    `${g0}\\,y(b) + ${g1}\\,y'(b) = ${g2}`,
+  ];
+}
 
 function getSystemEquation(
   row: BvpResult['rows'][number],
@@ -234,6 +274,15 @@ export function BvpFiniteDifferenceMethod() {
         <aside className="min-w-0 space-y-[18px] lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
           <PsPanel>
             <PsPanelHead eyebrow={t('bvp.input_eyebrow')} title={t('bvp.input_title')} idx="01" />
+            <div className="mb-4 space-y-1 overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-2">
+              <MathDisplay tex={problemTex(input)} />
+              {boundaryTex(input).map((line, index) => (
+                <MathDisplay key={index} tex={line} />
+              ))}
+              <p className="text-center font-mono text-[11px] text-muted">
+                [{input.a}, {input.b}]
+              </p>
+            </div>
             <form onSubmit={calculate} className="space-y-4">
               <details open className="rounded-lg border border-line bg-bg-2 p-3">
                 <summary className="cursor-pointer text-sm font-semibold text-ink">{t('bvp.full_problem_label')}</summary>
