@@ -270,8 +270,8 @@ export function BvpFiniteDifferenceMethod() {
         { n: '02', t: t('bvp.map_2'), s: t('bvp.map_2_desc') },
         { n: '03', t: t('bvp.map_3'), s: t('bvp.map_3_desc') },
       ]} />
-      <div className="grid min-w-0 items-start gap-[18px] lg:grid-cols-[minmax(280px,340px)_minmax(0,1fr)]">
-        <aside className="min-w-0 space-y-[18px] lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
+      <div className="min-w-0 space-y-[18px]">
+        <aside className="mx-auto w-full min-w-0 max-w-3xl space-y-[18px]">
           <PsPanel>
             <PsPanelHead eyebrow={t('bvp.input_eyebrow')} title={t('bvp.input_title')} idx="01" />
             <div className="mb-4 space-y-1 overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-2">
