@@ -140,6 +140,10 @@ try {
   if (winterOn) {
     document.documentElement.dataset.winter = "true";
   }
+  const contentScale = ${JSON.stringify({ normal: 1, large: 1.125, xl: 1.25 })}[settings.contentFontSize] || 1;
+  const mathScale = ${JSON.stringify({ normal: 1, large: 1.2, xl: 1.4 })}[settings.mathFontSize] || 1;
+  document.documentElement.style.setProperty("--content-font-scale", String(contentScale));
+  document.documentElement.style.setProperty("--math-font-scale", String(mathScale));
 } catch {}`,
           }}
         />

@@ -7,6 +7,7 @@ import { useScrollToResult } from '@/components/ui/use-scroll-to-result';
 import { PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
 import { useToast } from '@/components/ui/toast';
 import { EMPTY_HEAT_INPUT, HEAT_PRESETS, solveHeat, type HeatInput, type HeatResult } from '@/lib/heat-equation';
+import { exprTex, type TexTerm } from '@/lib/galerkin';
 
 const fmt = (value: number): string => {
   if (!Number.isFinite(value)) return '—';
@@ -22,6 +23,37 @@ const texNum = (value: number): string => {
   }
   return Number(value.toFixed(6)).toString();
 };
+
+// Live LaTeX of the typed problem; empty fields fall back to generic symbols
+function fieldTerm(source: string, fallback: string): TexTerm {
+  if (!source.trim()) return { tex: fallback, atomic: true };
+  try {
+    return exprTex(source);
+  } catch {
+    return { tex: '\\text{?}', atomic: true };
+  }
+}
+
+// u_t = c²u_xx + f(x,t), u(x,0)=…, u(a,t)=…, u(b,t)=…, D: x∈[a,b], t∈[0,T] —
+// redrawn on every keystroke so it's clear where each typed value lands.
+function problemLines(input: HeatInput): string[] {
+  const c2 = fieldTerm(input.c2, 'c^2');
+  const f = fieldTerm(input.f, '0');
+  const u0 = fieldTerm(input.u0, '0');
+  const left = fieldTerm(input.left, '0');
+  const right = fieldTerm(input.right, '0');
+  const a = fieldTerm(input.a, 'a');
+  const b = fieldTerm(input.b, 'b');
+  const T = fieldTerm(input.T, 'T');
+  const c2Tex = c2.tex === '1' ? '' : c2.atomic ? `${c2.tex}\\,` : `\\left(${c2.tex}\\right)\\,`;
+  return [
+    `u_t = ${c2Tex}u_{xx} + ${f.tex}`,
+    `u(x,0) = ${u0.tex}`,
+    `u(${a.tex},t) = ${left.tex}`,
+    `u(${b.tex},t) = ${right.tex}`,
+    `D:\\ x\\in[${a.tex},${b.tex}],\\ t\\in[0,${T.tex}]`,
+  ];
+}
 
 function MathBlock({ tex }: { tex: string }) {
   const markup = useMemo(
@@ -378,6 +410,11 @@ export function HeatEquationMethod() {
                   </button>
                 ))}
               </div>
+            </div>
+            <div className="mb-4 space-y-1 overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-2">
+              {problemLines(input).map((line, index) => (
+                <MathBlock key={index} tex={line} />
+              ))}
             </div>
             <form onSubmit={calculate} className="space-y-5">
               <fieldset className="space-y-3">

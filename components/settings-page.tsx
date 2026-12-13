@@ -1,6 +1,7 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
+import katex from 'katex';
 import { PsHero, PsNote, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { useI18n, type Locale } from '@/components/i18n-provider';
 import { useAppSettings } from '@/components/settings/use-app-settings';
@@ -10,7 +11,7 @@ import {
   subscribeTheme,
   type ThemePreference,
 } from '@/components/theme-toggle';
-import { writeSettings, type WinterMode } from '@/lib/settings';
+import { writeSettings, type FontSize, type WinterMode } from '@/lib/settings';
 
 interface SegmentOption<T extends string> {
   value: T;
@@ -77,12 +78,12 @@ function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
-        checked ? 'bg-brand border-brand' : 'bg-bg-2 border-line-2'
+        checked ? 'bg-brand border-brand' : 'bg-line-2 border-line-2'
       }`}
     >
       <span
-        className={`inline-block h-5 w-5 rounded-full bg-panel shadow transition-transform ${
-          checked ? 'translate-x-[22px]' : 'translate-x-[3px]'
+        className={`inline-block h-5 w-5 rounded-full shadow transition-transform ${
+          checked ? 'translate-x-[22px] bg-brand-ink' : 'translate-x-[3px] bg-ink'
         }`}
       />
     </button>
@@ -106,6 +107,19 @@ function SettingRow({
       </div>
       <div className="shrink-0">{control}</div>
     </div>
+  );
+}
+
+function PreviewFormula({ tex }: { tex: string }) {
+  const markup = useMemo(
+    () => katex.renderToString(tex, { throwOnError: false, displayMode: true }),
+    [tex],
+  );
+  return (
+    <div
+      className="w-full max-w-full overflow-x-auto text-cyan [&_.katex-display]:!my-1"
+      dangerouslySetInnerHTML={{ __html: markup }}
+    />
   );
 }
 
@@ -134,6 +148,18 @@ export function SettingsPage() {
     { value: 'auto', label: t('settings.winter_auto') },
     { value: 'on', label: t('settings.winter_on') },
     { value: 'off', label: t('settings.winter_off') },
+  ];
+
+  const contentFontOptions: SegmentOption<FontSize>[] = [
+    { value: 'normal', label: t('settings.content_font_normal') },
+    { value: 'large', label: t('settings.content_font_large') },
+    { value: 'xl', label: t('settings.content_font_xl') },
+  ];
+
+  const mathFontOptions: SegmentOption<FontSize>[] = [
+    { value: 'normal', label: t('settings.math_font_normal') },
+    { value: 'large', label: t('settings.math_font_large') },
+    { value: 'xl', label: t('settings.math_font_xl') },
   ];
 
   return (
@@ -175,8 +201,46 @@ export function SettingsPage() {
         />
       </PsPanel>
 
+      <PsPanel className="mb-[18px]">
+        <PsPanelHead eyebrow={t('settings.typography_eyebrow')} title={t('settings.typography_title')} idx="02" />
+
+        <SettingRow
+          title={t('settings.content_font_label')}
+          description={t('settings.content_font_desc')}
+          control={
+            <Segmented
+              label={t('settings.content_font_label')}
+              value={settings.contentFontSize}
+              options={contentFontOptions}
+              onChange={(next) => writeSettings({ contentFontSize: next })}
+            />
+          }
+        />
+
+        <SettingRow
+          title={t('settings.math_font_label')}
+          description={t('settings.math_font_desc')}
+          control={
+            <Segmented
+              label={t('settings.math_font_label')}
+              value={settings.mathFontSize}
+              options={mathFontOptions}
+              onChange={(next) => writeSettings({ mathFontSize: next })}
+            />
+          }
+        />
+
+        <div className="mt-4 space-y-2 rounded-lg border border-line bg-bg-2 p-3">
+          <span className="block text-xs font-semibold uppercase tracking-[.08em] text-muted">
+            {t('settings.preview_label')}
+          </span>
+          <p className="text-[15px] leading-relaxed text-ink">{t('settings.preview_paragraph')}</p>
+          <PreviewFormula tex={String.raw`y'' + P(x)y' + Q(x)y = f(x)`} />
+        </div>
+      </PsPanel>
+
       <PsPanel>
-        <PsPanelHead eyebrow={t('settings.motion_eyebrow')} title={t('settings.motion_title')} idx="02" />
+        <PsPanelHead eyebrow={t('settings.motion_eyebrow')} title={t('settings.motion_title')} idx="03" />
 
         <SettingRow
           title={t('settings.reduce_label')}
