@@ -239,6 +239,8 @@ export function AppShell({
           ? t('nav.syntax')
           : pathname.startsWith('/learn')
             ? t('nav.learn')
+          : pathname.startsWith('/3d')
+            ? t('nav.surface3d')
           : pathname.startsWith('/settings')
             ? t('nav.settings')
           : pathname.startsWith('/methods/bisection')
