@@ -18,6 +18,7 @@ import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { LearningGuideJsonLd } from '@/components/seo/json-ld';
 import { getLearningGuide, learningGuides } from '@/lib/learning-guides';
+import { ProcessFlow } from '@/components/ui/process-flow';
 import { siteConfig } from '@/lib/config';
 
 interface LearningGuidePageProps {
@@ -266,7 +267,8 @@ export default async function LearningGuidePage({ params }: LearningGuidePagePro
         <h2 id="guide-steps" className="text-xl font-bold text-ink">
           Qadam-baqadam hisoblash algoritmi
         </h2>
-        <ol className="mt-4 grid gap-3">
+        <div className="mt-4 grid gap-8 md:grid-cols-[1fr_300px] md:items-start">
+        <ol className="grid gap-3">
           {guide.steps.map((step, index) => (
             <li key={index} className="flex gap-3 text-sm leading-6 text-muted">
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft font-mono text-xs font-bold text-brand">
@@ -276,6 +278,8 @@ export default async function LearningGuidePage({ params }: LearningGuidePagePro
             </li>
           ))}
         </ol>
+        <ProcessFlow steps={guide.steps} />
+        </div>
       </section>
 
       {/* Ishlangan namunaviy misol */}
