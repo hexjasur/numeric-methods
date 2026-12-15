@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
@@ -19,6 +20,14 @@ import { useI18n } from '@/components/i18n-provider';
 import { PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 
 type MethodCategory = 'all' | 'equations' | 'linear' | 'interpolation' | 'quadrature' | 'odes';
+
+const CATEGORY_ART: Record<Exclude<MethodCategory, 'all'>, string> = {
+  equations: '/illustrations/cat-equations.svg',
+  linear: '/illustrations/cat-linear.svg',
+  interpolation: '/illustrations/cat-interpolation.svg',
+  quadrature: '/illustrations/cat-quadrature.svg',
+  odes: '/illustrations/cat-odes.svg',
+};
 
 interface MethodDef {
   id: string;
@@ -284,6 +293,41 @@ export function MethodsHub() {
         title={t('dashboard.catalog_title') || 'Interaktiv sonli usullar laboratoriyasi'}
         idx="HUB"
       />
+
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+        {categories
+          .filter((cat): cat is typeof cat & { id: Exclude<MethodCategory, 'all'> } => cat.id !== 'all')
+          .map((cat) => {
+            const isActive = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(isActive ? 'all' : cat.id)}
+                aria-pressed={isActive}
+                className={`group flex flex-col gap-2 rounded-xl border p-2 text-left transition-all cursor-pointer ${
+                  isActive
+                    ? 'border-brand shadow-[0_0_0_3px_var(--brand-soft)]'
+                    : 'border-line hover:border-line-2 hover:-translate-y-0.5'
+                } bg-panel`}
+              >
+                <Image
+                  src={CATEGORY_ART[cat.id]}
+                  alt=""
+                  width={240}
+                  height={160}
+                  className="w-full h-auto rounded-lg"
+                />
+                <span className="flex items-center justify-between gap-2 px-1 pb-0.5">
+                  <span className="truncate font-mono text-[11px] font-semibold uppercase tracking-[.08em] text-ink">
+                    {cat.label}
+                  </span>
+                  <span className="font-mono text-[10px] text-muted">{cat.count}</span>
+                </span>
+              </button>
+            );
+          })}
+      </div>
 
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-6">
         {/* Category Filter Pills */}
