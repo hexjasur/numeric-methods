@@ -326,6 +326,21 @@ html[data-reduce-motion="true"] #app-splash {
   display: none !important;
 }
 
+/* Curve loader: the path draws itself while work runs. */
+@keyframes ps-draw {
+  0% { stroke-dasharray: 0 1; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  100% { stroke-dasharray: 1 1; stroke-dashoffset: -1; }
+}
+.ps-curve-draw {
+  stroke-dasharray: 1 1;
+  animation: ps-draw 1.8s ease-in-out infinite;
+}
+html[data-reduce-motion="true"] .ps-curve-draw {
+  animation: none;
+  stroke-dasharray: none;
+}
+
 html[data-reduce-motion="true"]:has(#app-splash) {
   overflow: auto !important;
 }

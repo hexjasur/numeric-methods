@@ -2,6 +2,7 @@
 
 import { useI18n } from '@/components/i18n-provider';
 import { Sparkles, Terminal } from 'lucide-react';
+import { CurveLoader } from '@/components/ui/curve-loader';
 
 interface UpdatingScreenProps {
   progress: number;
@@ -50,8 +51,10 @@ export function UpdatingScreen({ progress, statusText }: UpdatingScreenProps) {
           </span>
         </h1>
 
+        <CurveLoader className="mt-8 h-auto w-[260px] max-w-[70vw] text-[#ff6a2b]" />
+
         {/* Sleek horizontal progress bar */}
-        <div className="mt-8 mb-6 h-[3px] w-[380px] max-w-[85vw] overflow-hidden rounded-full bg-white/10 shadow-[0_0_15px_rgba(255,106,43,0.2)]">
+        <div className="mt-6 mb-6 h-[3px] w-[380px] max-w-[85vw] overflow-hidden rounded-full bg-white/10 shadow-[0_0_15px_rgba(255,106,43,0.2)]">
           <div
             className="h-full rounded-full transition-all duration-300 ease-out"
             style={{
