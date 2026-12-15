@@ -24,7 +24,8 @@
     "collocation": "Kollokatsiya usuli",
     "galerkin": "Galyorkin usuli",
     "download": "Yuklab olish",
-    "settings": "Sozlamalar"
+    "settings": "Sozlamalar",
+    "surface3d": "3D sirt"
   },
   "about": {
     "strip": "DOC-002 / HAQIDA",
@@ -134,6 +135,21 @@
     "desc": "Har bir usul uchun parametrlarni kiriting, hisoblang va har bir iteratsiyani grafikda kuzating.",
     "start": "Birinchi usulni sinab ko'rish",
     "dismiss": "Yopish"
+  },
+  "surface3d": {
+    "eyebrow": "3D · ISSIQLIK SIRTI",
+    "title": "Issiqlik tenglamasi:",
+    "titleHighlight": "3D sirt",
+    "lead": "Yechimni x va t bo'yicha uch o'lchamli sirt sifatida ko'ring. Sichqoncha bilan aylantiring, vaqt kesimini siljiting.",
+    "panel_eyebrow": "Sirt",
+    "panel_title": "Yechim sirti u(x, t)",
+    "presets": "Boshlang'ich shart",
+    "time": "Vaqt kesimi",
+    "rotate": "Avtomatik aylantirish",
+    "hint": "Sichqoncha bilan aylantiring, g'ildirak bilan yaqinlashtiring.",
+    "axes": "x — fazoviy o'q · t — vaqt o'qi · u — harorat",
+    "error": "Bu parametrlar uchun sirtni hisoblab bo'lmadi.",
+    "webgl": "Brauzeringiz 3D grafikani qo'llamaydi."
   },
   "actions": {
     "tools_badge": "EXPORT / TOOLS",

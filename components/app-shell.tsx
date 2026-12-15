@@ -4,7 +4,27 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
-import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Search, Sigma, Settings, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
+import {
+  Activity,
+  ArrowRightLeft,
+  ArrowUpRight,
+  BookOpenText,
+  Orbit,
+  Layers,
+  ExternalLink,
+  Info,
+  LayoutDashboard,
+  Search,
+  Sigma,
+  Settings,
+  Spline,
+  Split,
+  Thermometer,
+  X,
+  type LucideIcon,
+  Download,
+  Box,
+} from 'lucide-react';
 
 interface NavItem {
   href: string;
@@ -81,6 +101,11 @@ export function AppShell({
         href: '/learn',
         label: t('nav.learn'),
         icon: BookOpenText,
+      },
+      {
+        href: '/3d',
+        label: t('nav.surface3d'),
+        icon: Box,
       },
     ];
 

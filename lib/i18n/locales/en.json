@@ -24,7 +24,8 @@
     "collocation": "Collocation Method",
     "galerkin": "Galerkin Method",
     "download": "Download",
-    "settings": "Settings"
+    "settings": "Settings",
+    "surface3d": "3D surface"
   },
   "about": {
     "strip": "DOC-002 / ABOUT",
@@ -134,6 +135,21 @@
     "desc": "Enter parameters for any method, calculate, and follow every iteration on the chart.",
     "start": "Try the first method",
     "dismiss": "Dismiss"
+  },
+  "surface3d": {
+    "eyebrow": "3D · HEAT SURFACE",
+    "title": "Heat equation:",
+    "titleHighlight": "3D surface",
+    "lead": "See the solution as a three-dimensional surface over x and t. Drag to rotate and move the time slice.",
+    "panel_eyebrow": "Surface",
+    "panel_title": "Solution surface u(x, t)",
+    "presets": "Initial condition",
+    "time": "Time slice",
+    "rotate": "Auto-rotate",
+    "hint": "Drag to rotate, scroll to zoom.",
+    "axes": "x — space axis · t — time axis · u — temperature",
+    "error": "The surface could not be computed for these parameters.",
+    "webgl": "Your browser does not support 3D graphics."
   },
   "actions": {
     "tools_badge": "EXPORT / TOOLS",
