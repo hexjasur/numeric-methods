@@ -180,7 +180,7 @@ export default async function LearningGuidePage({ params }: LearningGuidePagePro
 
       {/* Yaqinlashish sharti va xatolik bahosi */}
       {(guide.convergenceTex || guide.errorEstimateTex) && (
-        <section aria-labelledby="guide-convergence" className="grid gap-6 md:grid-cols-2">
+        <section aria-labelledby="guide-convergence" className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[repeat(2,minmax(0,1fr))]">
           {guide.convergenceTex && (
             <div className="rounded-2xl border border-line bg-panel p-6">
               <h3 id="guide-convergence" className="text-base font-bold text-ink">
@@ -304,7 +304,7 @@ export default async function LearningGuidePage({ params }: LearningGuidePagePro
       </section>
 
       {/* Qo‘llanish va cheklovlar */}
-      <section className="grid gap-6 md:grid-cols-2">
+      <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[repeat(2,minmax(0,1fr))]">
         <div className="rounded-2xl border border-line bg-panel p-6">
           <div className="flex items-center gap-2 text-ok">
             <CheckCircle2 aria-hidden="true" size={18} />

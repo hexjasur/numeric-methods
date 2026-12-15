@@ -352,5 +352,13 @@ html[data-reduce-motion="true"]:has(#app-splash) {
  * rule was silently ignored. 1.21em is KaTeX's base size; scale it.
  */
 .katex {
+  position: relative; /* contains the hidden MathML copy so it cannot widen the page */
   font-size: calc(1.21em * var(--math-font-scale, 1));
+}
+
+/* Display formulas scroll inside their own box instead of widening the page on phones. */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
