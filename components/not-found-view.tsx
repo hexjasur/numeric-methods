@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import Link from 'next/link';
 import katex from 'katex';
@@ -87,7 +88,8 @@ export function NotFoundView() {
           <div className="absolute right-0 top-0 -mr-16 -mt-16 h-72 w-72 rounded-full bg-brand/5 blur-3xl pointer-events-none" />
           <div className="absolute left-1/2 bottom-0 -ml-20 -mb-20 h-64 w-64 rounded-full bg-cyan/5 blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 max-w-2xl">
+          <div className="relative z-10 flex items-center justify-between gap-8">
+          <div className="min-w-0 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-md border border-brand/20 bg-brand-soft px-3 py-1 font-mono text-xs font-bold text-brand mb-4">
               <HelpCircle size={14} />
               <span>{t('not_found.code_label')}: 404_PAGE_MISSING</span>
@@ -122,6 +124,15 @@ export function NotFoundView() {
                 <span>{t('nav.about')}</span>
               </Link>
             </div>
+          </div>
+          <Image
+            src="/illustrations/not-found.svg"
+            alt=""
+            aria-hidden
+            width={480}
+            height={240}
+            className="hidden h-auto w-[280px] shrink-0 lg:block"
+          />
           </div>
         </section>
 

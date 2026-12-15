@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { useMemo, useState, type FormEvent } from 'react';
 import { useScrollToResult } from '@/components/ui/use-scroll-to-result';
@@ -415,7 +416,19 @@ export function BvpFiniteDifferenceMethod() {
           )}
           <PsPanel>
             <PsPanelHead eyebrow={t('bvp.matrix_eyebrow')} title={t('bvp.matrix_title')} idx={result ? '03' : '02'} />
-            {!result ? <p className="py-8 text-center text-sm text-muted">{t('bvp.empty')}</p> : <>
+            {!result ? (
+              <div className="flex flex-col items-center gap-4 py-6">
+                <Image
+                  src="/illustrations/empty-results.svg"
+                  alt=""
+                  aria-hidden
+                  width={320}
+                  height={180}
+                  className="h-auto w-full max-w-[300px]"
+                />
+                <p className="text-center text-sm text-muted">{t('bvp.empty')}</p>
+              </div>
+            ) : <>
               <div className="mb-3 overflow-x-auto">
                 <MathDisplay tex={`h=\\frac{${input.b}-${input.a}}{${input.intervals}}=${fmt(result.h)}`} />
               </div>
