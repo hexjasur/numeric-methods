@@ -18,6 +18,7 @@ import {
 import katex from 'katex';
 import { useI18n } from '@/components/i18n-provider';
 import { PsPanel, PsPanelHead } from '@/components/ui/print-stream';
+import { CategoryIcon } from '@/components/ui/category-icons';
 
 type MethodCategory = 'all' | 'equations' | 'linear' | 'interpolation' | 'quadrature' | 'odes';
 
@@ -347,6 +348,7 @@ export function MethodsHub() {
                     : 'text-muted hover:text-ink hover:bg-panel'
                 }`}
               >
+                {cat.id !== 'all' && <CategoryIcon id={cat.id} />}
                 <span>{cat.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
