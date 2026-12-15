@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Missing page: broken curve">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="240" rx="14" fill="#fbfbfc"/>
+  <rect width="480" height="240" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="479" height="239" rx="13.5" stroke="#d5d9de"/>
+  <path d="M40 120H452M446 116.5L452 120L446 123.5" stroke="#3b4855" stroke-width="2"/>
+  <path d="M80 200V34M76.5 40L80 34L83.5 40" stroke="#3b4855" stroke-width="2"/>
+  <path d="M80.0 176.0 C91.7 171.7 128.3 163.3 150.0 150.0 C171.7 136.7 191.7 106.3 210.0 96.0 C228.3 85.7 251.7 89.3 260.0 88.0" stroke="#0891b2" stroke-width="3.2"/>
+  <path d="M340.0 150.0 C348.7 142.3 375.3 116.0 392.0 104.0 C408.7 92.0 432.0 82.3 440.0 78.0" stroke="#0891b2" stroke-width="3.2"/>
+  <circle cx="300" cy="120" r="22" stroke="#e8480c" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M292 112L308 128M308 112L292 128" stroke="#e8480c" stroke-width="3"/>
+</svg>

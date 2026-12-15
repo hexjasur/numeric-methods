@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Trapezoids under a curve">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="160" rx="14" fill="#fbfbfc"/>
+  <rect width="240" height="160" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="239" height="159" rx="13.5" stroke="#d5d9de"/>
+  <path d="M20 140H222M216 136.5L222 140L216 143.5" stroke="#3b4855" stroke-width="2"/>
+  <path d="M30 140V22M26.5 28L30 22L33.5 28" stroke="#3b4855" stroke-width="2"/>
+  <path d="M30.0 140L30.0 123.6L60.7 108.2L60.7 140Z" fill="#e8480c" fill-opacity=".14" stroke="#e8480c" stroke-width="1.2"/>
+  <path d="M60.7 140L60.7 108.2L91.3 85.5L91.3 140Z" fill="#e8480c" fill-opacity=".14" stroke="#e8480c" stroke-width="1.2"/>
+  <path d="M91.3 140L91.3 85.5L122.0 79.7L122.0 140Z" fill="#e8480c" fill-opacity=".14" stroke="#e8480c" stroke-width="1.2"/>
+  <path d="M122.0 140L122.0 79.7L152.7 98.9L152.7 140Z" fill="#e8480c" fill-opacity=".14" stroke="#e8480c" stroke-width="1.2"/>
+  <path d="M152.7 140L152.7 98.9L183.3 119.1L183.3 140Z" fill="#e8480c" fill-opacity=".14" stroke="#e8480c" stroke-width="1.2"/>
+  <path d="M183.3 140L183.3 119.1L214.0 127.2L214.0 140Z" fill="#e8480c" fill-opacity=".14" stroke="#e8480c" stroke-width="1.2"/>
+  <path d="M30.0 123.6 L33.1 122.7 L36.1 121.6 L39.2 120.4 L42.3 119.1 L45.3 117.6 L48.4 116.0 L51.5 114.2 L54.5 112.4 L57.6 110.3 L60.7 108.2 L63.7 106.0 L66.8 103.7 L69.9 101.3 L72.9 98.9 L76.0 96.5 L79.1 94.1 L82.1 91.8 L85.2 89.6 L88.3 87.4 L91.3 85.5 L94.4 83.7 L97.5 82.1 L100.5 80.8 L103.6 79.7 L106.7 79.0 L109.7 78.5 L112.8 78.4 L115.9 78.5 L118.9 79.0 L122.0 79.7 L125.1 80.8 L128.1 82.1 L131.2 83.7 L134.3 85.5 L137.3 87.4 L140.4 89.6 L143.5 91.8 L146.5 94.1 L149.6 96.5 L152.7 98.9 L155.7 101.3 L158.8 103.7 L161.9 106.0 L164.9 108.2 L168.0 110.3 L171.1 112.4 L174.1 114.2 L177.2 116.0 L180.3 117.6 L183.3 119.1 L186.4 120.4 L189.5 121.6 L192.5 122.7 L195.6 123.6 L198.7 124.5 L201.7 125.2 L204.8 125.8 L207.9 126.4 L210.9 126.8 L214.0 127.2" stroke="#0891b2" stroke-width="2.5"/>
+</svg>
