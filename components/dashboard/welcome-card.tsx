@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, X } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 
@@ -67,14 +66,6 @@ export function WelcomeCard() {
         </div>
       </div>
 
-      <Image
-        src="/illustrations/about-banner.svg"
-        alt=""
-        aria-hidden
-        width={960}
-        height={240}
-        className="hidden h-auto w-full rounded-lg sm:block"
-      />
 
       <button
         type="button"
