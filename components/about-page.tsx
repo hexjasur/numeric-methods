@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { ArrowUpRight, Atom, Binary, Calculator, CheckCircle2, Code2, Cpu, ExternalLink, FileCode2, Globe, Layers, LineChart, Mail, MonitorSmartphone, Palette, Send, Shapes, Sparkles, Zap, Download } from 'lucide-react';
 import Link from 'next/link';
@@ -174,6 +175,15 @@ export function AboutPage() {
         title={<>{t('about.hero_title')} <em>{t('about.hero_titleHighlight')}</em></>}
         titleHighlight=""
         lead={t('about.hero_lead')}
+      />
+
+      <Image
+        src="/illustrations/about-banner.svg"
+        alt=""
+        aria-hidden
+        width={960}
+        height={240}
+        className="mb-[18px] h-auto w-full rounded-xl"
       />
 
       {/* ── 01: MUALLIF VA KONSEPSIYA ── */}
