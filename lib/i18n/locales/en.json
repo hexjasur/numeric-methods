@@ -128,6 +128,13 @@
     "desc_collocation": "Solve second-order linear boundary value problems with basis functions and collocation points.",
     "desc_galerkin": "Solve second-order linear boundary value problems with basis functions and the Galerkin orthogonality condition."
   },
+  "welcome": {
+    "eyebrow": "Welcome",
+    "title": "Learn numerical methods step by step",
+    "desc": "Enter parameters for any method, calculate, and follow every iteration on the chart.",
+    "start": "Try the first method",
+    "dismiss": "Dismiss"
+  },
   "actions": {
     "tools_badge": "EXPORT / TOOLS",
     "tools_title": "Save & Share Results",

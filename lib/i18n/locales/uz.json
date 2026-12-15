@@ -128,6 +128,13 @@
     "desc_collocation": "Ikkinchi tartibli chiziqli chegaraviy masalani bazis funksiyalar va kollokatsiya nuqtalari orqali yeching.",
     "desc_galerkin": "Chegaraviy masalani bazis funksiyalar va Galyorkin ortogonallik sharti orqali yeching."
   },
+  "welcome": {
+    "eyebrow": "Xush kelibsiz",
+    "title": "Sonli usullarni qadamma-qadam o'rganing",
+    "desc": "Har bir usul uchun parametrlarni kiriting, hisoblang va har bir iteratsiyani grafikda kuzating.",
+    "start": "Birinchi usulni sinab ko'rish",
+    "dismiss": "Yopish"
+  },
   "actions": {
     "tools_badge": "EXPORT / TOOLS",
     "tools_title": "Natijani saqlaş va ulaşiş",
