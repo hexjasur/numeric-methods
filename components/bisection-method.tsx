@@ -52,7 +52,7 @@ export function BisectionMethod() {
     <div className="bm relative mx-auto max-w-[1160px] px-0 sm:px-2 md:px-4 pb-12">
       <PsStrip eyebrow="BSC-001" id="ROOT" name={t('bisection.strip')} />
 
-      <PsHero 
+      <PsHero art="/illustrations/methods/bisection.svg" 
         eyebrow={t('bisection.hero_eyebrow')}
         title={<>{t('bisection.hero_title')}</>}
         titleHighlight={t('bisection.hero_titleHighlight')}

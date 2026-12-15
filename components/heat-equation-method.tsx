@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { useMemo, useState, type FormEvent } from 'react';
 import katex from 'katex';
@@ -375,6 +376,14 @@ export function HeatEquationMethod() {
             {t('heat.lead')}
           </p>
         </div>
+        <Image
+          src="/illustrations/methods/heat.svg"
+          alt=""
+          aria-hidden
+          width={240}
+          height={160}
+          className="hidden h-auto w-[200px] shrink-0 self-center lg:block"
+        />
         <div className="relative shrink-0 rounded-[10px] border border-line bg-panel px-3 py-2 shadow-[var(--shadow)]">
           <span className="block font-mono text-base sm:text-lg font-semibold text-ink">
             <InlineTex tex="u_t = c^2\, u_{xx} + f(x,t)" />

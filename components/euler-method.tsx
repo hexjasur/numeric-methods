@@ -173,7 +173,7 @@ export function EulerMethod() {
     <div className="relative mx-auto max-w-[1160px] px-0 sm:px-2 md:px-4 pb-12">
       <PsStrip eyebrow="ELR-002" id="ODE" name={t('euler.strip')} />
 
-      <PsHero 
+      <PsHero art="/illustrations/methods/euler.svg" 
         eyebrow={t('euler.hero_eyebrow')}
         title={<>{t('euler.hero_title')}</>}
         titleHighlight={t('euler.hero_titleHighlight')}

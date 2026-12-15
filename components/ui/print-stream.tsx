@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 
 // Barcode strip component
 export function PsStrip({ eyebrow, id, name }: { eyebrow: string; id: string; name: string }) {
@@ -18,7 +19,8 @@ export function PsHero({
   titleHighlight,
   lead,
   conditionMain,
-  conditionSub
+  conditionSub,
+  art
 }: {
   eyebrow: React.ReactNode;
   title: React.ReactNode;
@@ -26,6 +28,8 @@ export function PsHero({
   lead: React.ReactNode;
   conditionMain?: React.ReactNode;
   conditionSub?: React.ReactNode;
+  /** Optional illustration (public path) shown beside the hero text on large screens. */
+  art?: string;
 }) {
   return (
     <section className="flex flex-wrap items-end justify-between gap-4 sm:gap-8 my-4 sm:my-8">
@@ -40,6 +44,16 @@ export function PsHero({
           {lead}
         </p>
       </div>
+      {art && (
+        <Image
+          src={art}
+          alt=""
+          aria-hidden
+          width={240}
+          height={160}
+          className="hidden h-auto w-[240px] shrink-0 self-center lg:block"
+        />
+      )}
       {conditionMain && (
         <div className="border border-line bg-panel rounded-[10px] py-2.5 px-3 sm:py-3.5 sm:px-4.5 shadow-[var(--shadow)] relative overflow-x-auto overflow-y-hidden max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden whitespace-nowrap before:content-[''] before:absolute before:inset-0 before:bg-[var(--stripe)] before:pointer-events-none mt-2 sm:mt-5">
           <span className="relative block font-mono text-base sm:text-lg md:text-xl font-semibold text-ink [&>b]:text-brand [&_.katex]:font-normal [&_.katex]:text-[0.92em]">

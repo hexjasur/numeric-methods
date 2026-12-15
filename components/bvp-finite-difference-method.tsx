@@ -265,7 +265,7 @@ export function BvpFiniteDifferenceMethod() {
   return (
     <div className="relative mx-auto max-w-[1160px] px-0 pb-12 sm:px-2 md:px-4">
       <PsStrip eyebrow="ODE / FD" id="ODE" name={t('nav.bvp')} />
-      <PsHero eyebrow={t('bvp.eyebrow')} title={t('bvp.title')} titleHighlight={t('bvp.title_highlight')} lead={t('bvp.lead')} conditionMain={<>y″ + P(x)y′ + Q(x)y = f(x)</>} conditionSub={t('bvp.boundaries')} />
+      <PsHero art="/illustrations/methods/bvp.svg" eyebrow={t('bvp.eyebrow')} title={t('bvp.title')} titleHighlight={t('bvp.title_highlight')} lead={t('bvp.lead')} conditionMain={<>y″ + P(x)y′ + Q(x)y = f(x)</>} conditionSub={t('bvp.boundaries')} />
       <PsMap eyebrow={t('bvp.map_eyebrow')} title={t('bvp.map_title')} steps={[
         { n: '01', t: t('bvp.map_1'), s: t('bvp.map_1_desc') },
         { n: '02', t: t('bvp.map_2'), s: t('bvp.map_2_desc') },

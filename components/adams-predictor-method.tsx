@@ -116,7 +116,7 @@ export function AdamsPredictorMethod() {
   return (
     <div className="relative mx-auto max-w-[1160px] px-0 sm:px-2 md:px-4 pb-12">
       <PsStrip eyebrow="ODE-003" id="ADAMS" name={t('adams.strip')} />
-      <PsHero
+      <PsHero art="/illustrations/methods/adams-predictor.svg"
         eyebrow={t('adams.eyebrow')}
         title={t('adams.title')}
         titleHighlight={t('adams.highlight')}

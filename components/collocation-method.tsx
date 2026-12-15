@@ -272,7 +272,7 @@ export function CollocationMethod() {
   return (
     <div className="relative mx-auto max-w-[1200px] px-0 pb-12 sm:px-2 md:px-4">
       <PsStrip eyebrow={t('collocation.strip')} id="ODE" name={t('nav.collocation')} />
-      <PsHero
+      <PsHero art="/illustrations/methods/collocation.svg"
         eyebrow={t('collocation.hero_eyebrow')}
         title={t('collocation.hero_title')}
         titleHighlight={t('collocation.hero_title_highlight')}
