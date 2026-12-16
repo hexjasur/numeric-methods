@@ -110,7 +110,7 @@ export function RungeKuttaMethod() {
   return (
     <div className="relative mx-auto max-w-[1160px] px-0 sm:px-2 md:px-4 pb-12">
       <PsStrip eyebrow="ODE-002" id="RK4" name={t('rk4.strip')} />
-      <PsHero
+      <PsHero art="/illustrations/methods/runge-kutta.svg"
         eyebrow={t('rk4.eyebrow')}
         title={t('rk4.title')}
         titleHighlight={t('rk4.highlight')}

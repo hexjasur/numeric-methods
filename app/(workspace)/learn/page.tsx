@@ -117,7 +117,7 @@ export default function LearningGuideIndexPage() {
           hisoblaysizmi, matritsali sistemani yechasizmi yoki Koshi masalasini diskretlashtirasizmi?
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
           <div className="rounded-xl border border-line bg-panel p-5">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand">1. Tenglama ildizlari</span>
             <h3 className="mt-1 text-base font-bold text-ink">Biseksiya va Nyuton usullari</h3>
@@ -181,7 +181,7 @@ export default function LearningGuideIndexPage() {
               </h3>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[repeat(2,minmax(0,1fr))]">
               {learningGuides
                 .filter((guide) => guide.area === area)
                 .map((guide) => (
@@ -271,7 +271,7 @@ export default function LearningGuideIndexPage() {
           quyidagi yagona, xalqaro hisoblash standartlari orqali bartaraf etgan:
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
           <div className="rounded-xl border border-line bg-panel p-5">
             <h3 className="text-sm font-bold text-ink">1. Avtomatik simvolik hosila</h3>
             <p className="mt-2 text-xs leading-relaxed text-muted">

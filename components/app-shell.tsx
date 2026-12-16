@@ -1,10 +1,32 @@
 'use client';
 
 import Image from 'next/image';
+import { SantaHat } from '@/components/winter/santa-hat';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
-import { Activity, ArrowRightLeft, ArrowUpRight, BookOpenText, Orbit, Layers, ExternalLink, Info, LayoutDashboard, Search, Sigma, Settings, Spline, Split, Thermometer, X, type LucideIcon, Download } from 'lucide-react';
+import {
+  Activity,
+  ArrowRightLeft,
+  ArrowUpRight,
+  BookOpenText,
+  Orbit,
+  Layers,
+  ExternalLink,
+  Info,
+  LayoutDashboard,
+  Search,
+  Sigma,
+  Settings,
+  Spline,
+  Split,
+  Thermometer,
+  X,
+  type LucideIcon,
+  Download,
+  Box,
+  Waves,
+} from 'lucide-react';
 
 interface NavItem {
   href: string;
@@ -81,6 +103,11 @@ export function AppShell({
         href: '/learn',
         label: t('nav.learn'),
         icon: BookOpenText,
+      },
+      {
+        href: '/3d',
+        label: t('nav.surface3d'),
+        icon: Box,
       },
     ];
 
@@ -168,6 +195,12 @@ export function AppShell({
         icon: Thermometer,
         isNew: true,
       },
+      {
+        href: '/methods/wave',
+        label: t('nav.wave'),
+        icon: Waves,
+        isNew: true,
+      },
     ];
 
     const sortedMethods = [...methodItems].sort((a, b) => {
@@ -214,6 +247,8 @@ export function AppShell({
           ? t('nav.syntax')
           : pathname.startsWith('/learn')
             ? t('nav.learn')
+          : pathname.startsWith('/3d')
+            ? t('nav.surface3d')
           : pathname.startsWith('/settings')
             ? t('nav.settings')
           : pathname.startsWith('/methods/bisection')
@@ -226,6 +261,8 @@ export function AppShell({
             ? t('nav.bvp')
           : pathname.startsWith('/methods/heat')
             ? t('nav.heat')
+          : pathname.startsWith('/methods/wave')
+            ? t('nav.wave')
           : pathname.startsWith('/methods/collocation')
             ? t('nav.collocation')
           : pathname.startsWith('/methods/galerkin')
@@ -281,8 +318,9 @@ export function AppShell({
               )}
             </span>
             <span className="flex flex-col leading-none">
-              <strong className="text-[15px] font-bold tracking-[.16em]">
+              <strong className="relative self-start text-[15px] font-bold tracking-[.16em]">
                 {t('app.title')}
+                {winter && <SantaHat className="-top-[10px] left-[8px] -rotate-[12deg]" />}
               </strong>
               <small className="mt-[7px] font-mono text-[11.5px] font-semibold tracking-[.08em] text-muted">
                 {t('app.subtitle')}

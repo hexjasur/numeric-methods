@@ -560,7 +560,7 @@ export function GalerkinMethod() {
 
   return (
     <>
-      <PsHero
+      <PsHero art="/illustrations/methods/galerkin.svg"
         eyebrow={t('galerkin.eyebrow')}
         title={t('galerkin.title')}
         titleHighlight={t('galerkin.title_highlight')}

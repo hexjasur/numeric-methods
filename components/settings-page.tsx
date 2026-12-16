@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { useMemo, useSyncExternalStore } from 'react';
 import katex from 'katex';
@@ -203,6 +204,7 @@ export function SettingsPage() {
 
       <PsPanel className="mb-[18px]">
         <PsPanelHead eyebrow={t('settings.typography_eyebrow')} title={t('settings.typography_title')} idx="02" />
+          <Image src="/illustrations/settings-typography.svg" alt="" aria-hidden width={480} height={150} className="mb-4 h-auto w-full max-w-[420px] rounded-lg" />
 
         <SettingRow
           title={t('settings.content_font_label')}

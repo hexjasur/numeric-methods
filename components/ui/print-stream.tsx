@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 
 // Barcode strip component
 export function PsStrip({ eyebrow, id, name }: { eyebrow: string; id: string; name: string }) {
@@ -12,13 +13,30 @@ export function PsStrip({ eyebrow, id, name }: { eyebrow: string; id: string; na
 }
 
 // Hero Section
+/** Framed method illustration. Shown only on wide screens so it never crowds the text. */
+export function PsArt({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <figure className={`hidden xl:block m-0 w-[240px] shrink-0 justify-self-end rounded-xl border border-line bg-panel p-2 shadow-[var(--shadow)] ${className}`}>
+      <Image
+        src={src}
+        alt=""
+        aria-hidden
+        width={240}
+        height={160}
+        className="block h-auto w-full rounded-lg"
+      />
+    </figure>
+  );
+}
+
 export function PsHero({
   eyebrow,
   title,
   titleHighlight,
   lead,
   conditionMain,
-  conditionSub
+  conditionSub,
+  art
 }: {
   eyebrow: React.ReactNode;
   title: React.ReactNode;
@@ -26,9 +44,11 @@ export function PsHero({
   lead: React.ReactNode;
   conditionMain?: React.ReactNode;
   conditionSub?: React.ReactNode;
+  /** Optional illustration (public path) shown beside the hero text on large screens. */
+  art?: string;
 }) {
   return (
-    <section className="flex flex-wrap items-end justify-between gap-4 sm:gap-8 my-4 sm:my-8">
+    <section className={`my-4 sm:my-8 grid gap-4 sm:gap-8 items-center ${art ? "xl:grid-cols-[minmax(0,1fr)_auto]" : ""}`}>
       <div className="min-w-0 max-w-full">
         <span className="block font-mono text-[11px] sm:text-xs font-semibold tracking-[.12em] sm:tracking-[.14em] uppercase text-muted leading-[1.2]">
           {eyebrow}
@@ -40,6 +60,7 @@ export function PsHero({
           {lead}
         </p>
       </div>
+      {art && <PsArt src={art} />}
       {conditionMain && (
         <div className="border border-line bg-panel rounded-[10px] py-2.5 px-3 sm:py-3.5 sm:px-4.5 shadow-[var(--shadow)] relative overflow-x-auto overflow-y-hidden max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden whitespace-nowrap before:content-[''] before:absolute before:inset-0 before:bg-[var(--stripe)] before:pointer-events-none mt-2 sm:mt-5">
           <span className="relative block font-mono text-base sm:text-lg md:text-xl font-semibold text-ink [&>b]:text-brand [&_.katex]:font-normal [&_.katex]:text-[0.92em]">

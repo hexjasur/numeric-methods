@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Interpolating curve through points">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="160" rx="14" fill="#fbfbfc"/>
+  <rect width="240" height="160" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="239" height="159" rx="13.5" stroke="#d5d9de"/>
+  <path d="M20 140H222M216 136.5L222 140L216 143.5" stroke="#3b4855" stroke-width="2"/>
+  <path d="M30 140V22M26.5 28L30 22L33.5 28" stroke="#3b4855" stroke-width="2"/>
+  <path d="M42.0 112.0 C47.3 105.7 63.0 76.7 74.0 74.0 C85.0 71.3 96.7 99.7 108.0 96.0 C119.3 92.3 130.3 54.7 142.0 52.0 C153.7 49.3 167.3 78.7 178.0 80.0 C188.7 81.3 201.3 63.3 206.0 60.0" stroke="#0891b2" stroke-width="5" opacity=".25"/>
+  <path d="M42.0 112.0 C47.3 105.7 63.0 76.7 74.0 74.0 C85.0 71.3 96.7 99.7 108.0 96.0 C119.3 92.3 130.3 54.7 142.0 52.0 C153.7 49.3 167.3 78.7 178.0 80.0 C188.7 81.3 201.3 63.3 206.0 60.0" stroke="#0891b2" stroke-width="2.5"/>
+  <circle cx="42" cy="112" r="4.5" fill="#fbfbfc" stroke="#e8480c" stroke-width="2.2"/>
+  <circle cx="74" cy="74" r="4.5" fill="#fbfbfc" stroke="#e8480c" stroke-width="2.2"/>
+  <circle cx="108" cy="96" r="4.5" fill="#fbfbfc" stroke="#e8480c" stroke-width="2.2"/>
+  <circle cx="142" cy="52" r="4.5" fill="#fbfbfc" stroke="#e8480c" stroke-width="2.2"/>
+  <circle cx="178" cy="80" r="4.5" fill="#fbfbfc" stroke="#e8480c" stroke-width="2.2"/>
+  <circle cx="206" cy="60" r="4.5" fill="#fbfbfc" stroke="#e8480c" stroke-width="2.2"/>
+</svg>

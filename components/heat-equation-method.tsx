@@ -4,7 +4,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import katex from 'katex';
 import { useI18n } from '@/components/i18n-provider';
 import { useScrollToResult } from '@/components/ui/use-scroll-to-result';
-import { PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
+import { PsArt, PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
 import { useToast } from '@/components/ui/toast';
 import { EMPTY_HEAT_INPUT, HEAT_PRESETS, solveHeat, type HeatInput, type HeatResult } from '@/lib/heat-equation';
 import { exprTex, type TexTerm } from '@/lib/galerkin';
@@ -53,6 +53,11 @@ function problemLines(input: HeatInput): string[] {
     `u(${b.tex},t) = ${right.tex}`,
     `D:\\ x\\in[${a.tex},${b.tex}],\\ t\\in[0,${T.tex}]`,
   ];
+}
+
+/** The whole problem as one brace-enclosed system, lines flush left. */
+function problemSystemTex(input: HeatInput): string {
+  return `\\left\\{\\begin{array}{l}${problemLines(input).join(' \\\\[0.35em] ')}\\end{array}\\right.`;
 }
 
 function MathBlock({ tex }: { tex: string }) {
@@ -375,6 +380,7 @@ export function HeatEquationMethod() {
             {t('heat.lead')}
           </p>
         </div>
+        <PsArt src="/illustrations/methods/heat.svg" />
         <div className="relative shrink-0 rounded-[10px] border border-line bg-panel px-3 py-2 shadow-[var(--shadow)]">
           <span className="block font-mono text-base sm:text-lg font-semibold text-ink">
             <InlineTex tex="u_t = c^2\, u_{xx} + f(x,t)" />
@@ -411,10 +417,8 @@ export function HeatEquationMethod() {
                 ))}
               </div>
             </div>
-            <div className="mb-4 space-y-1 overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-2">
-              {problemLines(input).map((line, index) => (
-                <MathBlock key={index} tex={line} />
-              ))}
+            <div className="mb-4 overflow-x-auto rounded-lg border border-line bg-bg-2 px-4 py-4 text-center">
+              <MathBlock tex={problemSystemTex(input)} />
             </div>
             <form onSubmit={calculate} className="space-y-5">
               <fieldset className="space-y-3">

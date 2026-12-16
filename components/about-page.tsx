@@ -176,6 +176,7 @@ export function AboutPage() {
         lead={t('about.hero_lead')}
       />
 
+
       {/* ── 01: MUALLIF VA KONSEPSIYA ── */}
       <PsPanel className="mb-[18px]">
         <PsPanelHead eyebrow={t('about.author_eyebrow')} title={t('about.author_title')} idx="01" />

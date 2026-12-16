@@ -302,7 +302,7 @@ export function SweepMethod() {
       <SharedNoteBanner note={sharedNote.note} onDismiss={sharedNote.dismiss} />
       <ShareExampleModal open={shareOpen} onClose={closeShare} />
 
-      <PsHero
+      <PsHero art="/illustrations/methods/sweep.svg"
         eyebrow={t('sweep.hero_eyebrow')}
         title={t('sweep.hero_title')}
         titleHighlight={t('sweep.hero_titleHighlight')}

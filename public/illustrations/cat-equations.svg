@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Root bracketing on a curve">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="160" rx="14" fill="#fbfbfc"/>
+  <rect width="240" height="160" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="239" height="159" rx="13.5" stroke="#d5d9de"/>
+  <path d="M20 110H222M216 106.5L222 110L216 113.5" stroke="#3b4855" stroke-width="2"/>
+  <path d="M56 140V22M52.5 28L56 22L59.5 28" stroke="#3b4855" stroke-width="2"/>
+  <path d="M96 124V96M132 124V96" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <path d="M34.0 46.0 C40.0 48.0 59.7 41.3 70.0 58.0 C80.3 74.7 85.7 137.3 96.0 146.0 C106.3 154.7 120.7 121.7 132.0 110.0 C143.3 98.3 151.7 82.7 164.0 76.0 C176.3 69.3 199.0 71.0 206.0 70.0" stroke="#0891b2" stroke-width="5" opacity=".25"/>
+  <path d="M34.0 46.0 C40.0 48.0 59.7 41.3 70.0 58.0 C80.3 74.7 85.7 137.3 96.0 146.0 C106.3 154.7 120.7 121.7 132.0 110.0 C143.3 98.3 151.7 82.7 164.0 76.0 C176.3 69.3 199.0 71.0 206.0 70.0" stroke="#0891b2" stroke-width="2.5"/>
+  <circle cx="132" cy="110" r="5.5" fill="#e8480c" stroke="#fbfbfc" stroke-width="2"/>
+  <text x="92" y="136" font-family="monospace" font-size="10" fill="#5d646e">a</text>
+  <text x="128" y="136" font-family="monospace" font-size="10" fill="#5d646e">b</text>
+</svg>

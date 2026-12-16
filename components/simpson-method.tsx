@@ -88,7 +88,7 @@ export function SimpsonMethod() {
     <div className="smp relative mx-auto max-w-[1160px] px-0 sm:px-2 md:px-4 pb-12">
       <PsStrip eyebrow="SMP-004" id="INTEGRAL" name={t('simpson.strip')} />
 
-      <PsHero
+      <PsHero art="/illustrations/methods/simpson.svg"
         eyebrow={t('simpson.hero_eyebrow')}
         title={<>{t('simpson.hero_title')}</>}
         titleHighlight={t('simpson.hero_titleHighlight')}

@@ -9,6 +9,7 @@ import {
   PsPanelHead,
 } from '@/components/ui/print-stream';
 import { useI18n } from '@/components/i18n-provider';
+import { WelcomeCard } from '@/components/dashboard/welcome-card';
 import { MethodsHub } from '@/components/dashboard/methods-hub';
 
 export function DashboardView() {
@@ -23,6 +24,8 @@ export function DashboardView() {
   return (
     <div className="relative max-w-290 mx-auto px-4 pb-12">
       <PsStrip eyebrow="DSH-000" id="MAIN" name={t('dashboard.strip')} />
+
+      <WelcomeCard />
 
       <PsHero
         eyebrow={t('dashboard.hero_eyebrow')}

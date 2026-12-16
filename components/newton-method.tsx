@@ -80,7 +80,7 @@ export function NewtonMethod() {
     <div className="relative mx-auto max-w-[1160px] px-0 sm:px-2 md:px-4 pb-12">
       <PsStrip eyebrow="NWT-001" id="ROOT" name={t('nav.newton')} />
 
-      <PsHero
+      <PsHero art="/illustrations/methods/newton.svg"
         eyebrow={t('newton.hero_eyebrow')}
         title={t('newton.hero_title')}
         titleHighlight={t('newton.hero_titleHighlight')}
