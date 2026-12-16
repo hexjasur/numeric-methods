@@ -93,11 +93,12 @@ type Translate = ReturnType<typeof useI18n>['t'];
 // u(x) profile of one time layer: numerical (solid) and exact (dashed) when available.
 function WaveProfile({ result, t }: { result: WaveResult; t: Translate }) {
   const [layer, setLayer] = useState(result.m);
+  const [scheme, setScheme] = useState<'explicit' | 'implicit'>('explicit');
   const j = Math.min(layer, result.m);
   const W = 640;
   const H = 300;
   const pad = { l: 56, r: 20, t: 18, b: 40 };
-  const numeric = result.layers[j];
+  const numeric = scheme === 'implicit' ? result.implicit[j] : result.layers[j];
   const exactRow = result.exact ? result.exact[j] : null;
   const values = [...numeric, ...(exactRow ?? [])].filter((v) => Number.isFinite(v));
   let yMin = Math.min(...values, 0);
@@ -122,7 +123,20 @@ function WaveProfile({ result, t }: { result: WaveResult; t: Translate }) {
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[.1em] text-muted">
           {t('wave.chart_title')} · t = {fmt(result.ts[j])}
         </span>
-        <div className="flex items-center gap-4 text-[11px] text-muted">
+        <div className="flex flex-wrap items-center gap-4 text-[11px] text-muted">
+          <div className="inline-flex overflow-hidden rounded-md border border-line" role="group" aria-label={t('wave.scheme_label')}>
+            {(['explicit', 'implicit'] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={scheme === key}
+                onClick={() => setScheme(key)}
+                className={`px-2.5 py-1 text-[11px] font-semibold ${scheme === key ? 'bg-brand-soft text-brand-ink' : 'bg-panel text-muted hover:text-ink'}`}
+              >
+                {key === 'explicit' ? t('wave.scheme_explicit') : t('wave.scheme_implicit')}
+              </button>
+            ))}
+          </div>
           <span className="inline-flex items-center gap-1.5"><span className="inline-block h-0.5 w-5 bg-brand" />{t('wave.chart_numeric')}</span>
           {exactRow && (
             <span className="inline-flex items-center gap-1.5">
@@ -438,9 +452,16 @@ export function WaveEquationMethod() {
               <PsPanel>
                 <PsPanelHead eyebrow={t('wave.step2_eyebrow')} title={t('wave.step2_title')} idx="02" />
                 <p className="mb-3 text-sm leading-relaxed text-muted">{t('wave.step2_desc')}</p>
+                <h4 className="mb-2 mt-1 text-sm font-semibold text-ink">{t('wave.explicit_title')}</h4>
                 <div className="overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-3">
                   <MathBlock tex={`u_i^{j+1} = 2u_i^{j} - u_i^{j-1} + \\sigma^2\\left(u_{i+1}^{j} - 2u_i^{j} + u_{i-1}^{j}\\right) + \\tau^2 f(x_i,t_j)`} />
                 </div>
+                <h4 className="mb-2 mt-5 text-sm font-semibold text-ink">{t('wave.implicit_title')}</h4>
+                <p className="mb-2 text-sm leading-relaxed text-muted">{t('wave.implicit_desc')}</p>
+                <div className="overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-3">
+                  <MathBlock tex={`-\\tfrac{\\sigma^2}{4}\\,u_{i-1}^{j+1} + \\left(1+\\tfrac{\\sigma^2}{2}\\right)u_i^{j+1} - \\tfrac{\\sigma^2}{4}\\,u_{i+1}^{j+1} = 2u_i^{j} - u_i^{j-1} + \\tfrac{\\sigma^2}{2}\\left(u_{i+1}^{j} - 2u_i^{j} + u_{i-1}^{j}\\right) + \\tfrac{\\sigma^2}{4}\\left(u_{i+1}^{j-1} - 2u_i^{j-1} + u_{i-1}^{j-1}\\right) + \\tau^2 f(x_i,t_j)`} />
+                </div>
+                <p className="mb-0 mt-2 text-xs leading-relaxed text-muted">{t('wave.implicit_note')}</p>
                 <p className="mb-2 mt-5 text-sm leading-relaxed text-muted">{t('wave.init_desc')}</p>
                 <div className="overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-3">
                   <MathBlock tex={`u_i^{0} = \\varphi_1(x_i), \\qquad u_i^{1} = u_i^{0} + \\tau\\,\\varphi_2(x_i)`} />
@@ -483,16 +504,29 @@ export function WaveEquationMethod() {
                 <div className="mb-4">
                   <WaveProfile result={result} t={t} />
                 </div>
-                <LayerTable xs={result.xs} ts={result.ts} layers={result.layers} title={t('wave.all_title')} />
+                {result.exact ? (
+                  <div className="space-y-4">
+                    <LayerTable xs={result.xs} ts={result.ts} layers={result.layers} title={t('wave.explicit_table_title')} />
+                    <LayerTable xs={result.xs} ts={result.ts} layers={result.implicit} title={t('wave.implicit_table_title')} />
+                    <LayerTable xs={result.xs} ts={result.ts} layers={result.exact} title={t('wave.exact_title')} />
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <LayerTable xs={result.xs} ts={result.ts} layers={result.layers} title={t('wave.explicit_table_title')} />
+                    <LayerTable xs={result.xs} ts={result.ts} layers={result.implicit} title={t('wave.implicit_table_title')} />
+                  </div>
+                )}
               </PsPanel>
 
-              {result.exact && result.errorFinal !== null && result.errorAll !== null && (
+              {result.exact && result.errorFinal !== null && result.errorAll !== null && result.implicitErrorFinal !== null && result.implicitErrorAll !== null && (
                 <PsPanel>
                   <PsPanelHead eyebrow={t('wave.step5_eyebrow')} title={t('wave.step5_title')} idx="05" />
                   <p className="mb-4 text-sm leading-relaxed text-muted">{t('wave.step5_desc')}</p>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <StatBox label={t('wave.err_final')} tex={`\\max_i\\left|u_i^{m}-u(x_i,T)\\right| = ${texNum(result.errorFinal)}`} />
-                    <StatBox label={t('wave.err_all')} tex={`\\max_{i,j}\\left|u_i^{j}-u(x_i,t_j)\\right| = ${texNum(result.errorAll)}`} />
+                    <StatBox label={`${t('wave.explicit_title')} · ${t('wave.err_final')}`} tex={`\\max_i\\left|u_i^{m}-u(x_i,T)\\right| = ${texNum(result.errorFinal)}`} />
+                    <StatBox label={`${t('wave.explicit_title')} · ${t('wave.err_all')}`} tex={`\\max_{i,j}\\left|u_i^{j}-u(x_i,t_j)\\right| = ${texNum(result.errorAll)}`} />
+                    <StatBox label={`${t('wave.implicit_title')} · ${t('wave.err_final')}`} tex={`\\max_i\\left|u_i^{m}-u(x_i,T)\\right| = ${texNum(result.implicitErrorFinal)}`} />
+                    <StatBox label={`${t('wave.implicit_title')} · ${t('wave.err_all')}`} tex={`\\max_{i,j}\\left|u_i^{j}-u(x_i,t_j)\\right| = ${texNum(result.implicitErrorAll)}`} />
                   </div>
                 </PsPanel>
               )}

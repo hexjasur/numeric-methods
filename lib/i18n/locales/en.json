@@ -1337,6 +1337,17 @@
     "chart_title": "u(x) profile",
     "chart_numeric": "numerical",
     "chart_exact": "exact",
-    "chart_time": "Time layer"
+    "chart_time": "Time layer",
+    "numeric_title": "Approximate (numerical) solution: uᵢʲ",
+    "exact_title": "Exact solution: u(xᵢ, tⱼ)",
+    "scheme_label": "Scheme selection",
+    "scheme_explicit": "Explicit",
+    "scheme_implicit": "Implicit",
+    "explicit_title": "Explicit scheme",
+    "implicit_title": "Implicit scheme (θ = 1/4)",
+    "implicit_desc": "In the implicit scheme the new layer is unknown: on each layer a tridiagonal linear system is solved. With θ = 1/4 the scheme is second-order accurate and stable for any σ.",
+    "implicit_note": "The left-hand matrix on each time layer is tridiagonal and is solved with the Thomas algorithm. Boundary values move to the right-hand side.",
+    "explicit_table_title": "Explicit scheme — numerical solution",
+    "implicit_table_title": "Implicit scheme — numerical solution"
   }
 }
