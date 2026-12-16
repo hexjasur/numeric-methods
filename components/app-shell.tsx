@@ -320,7 +320,7 @@ export function AppShell({
             <span className="flex flex-col leading-none">
               <strong className="relative self-start text-[15px] font-bold tracking-[.16em]">
                 {t('app.title')}
-                {winter && <SantaHat className="-top-[10px] left-1/2 -translate-x-1/2 -rotate-[12deg]" />}
+                {winter && <SantaHat className="-top-[10px] left-[8px] -rotate-[12deg]" />}
               </strong>
               <small className="mt-[7px] font-mono text-[11.5px] font-semibold tracking-[.08em] text-muted">
                 {t('app.subtitle')}
