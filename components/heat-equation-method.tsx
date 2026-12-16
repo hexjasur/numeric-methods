@@ -35,7 +35,7 @@ function fieldTerm(source: string, fallback: string): TexTerm {
 }
 
 // u_t = c²u_xx + f(x,t), u(x,0)=…, u(a,t)=…, u(b,t)=…, D: x∈[a,b], t∈[0,T] —
-// redrawn on every keystroke so it‘s clear where each typed value lands.
+// redrawn on every keystroke so it's clear where each typed value lands.
 function problemLines(input: HeatInput): string[] {
   const c2 = fieldTerm(input.c2, 'c^2');
   const f = fieldTerm(input.f, '0');
