@@ -1265,19 +1265,11 @@
     "winter_note": "Animatsiyalar öçirilgan, şuning uçun bezaklar körsatilmaydi."
   },
   "wave": {
-<<<<<<< HEAD
-    "strip": "To‘lqin tenglamasi",
-    "eyebrow": "Giperbolik tenglama · to‘r usuli",
-    "title": "To‘lqin tenglamasi:",
-    "titleHighlight": "ochiq va oshkormas sxema",
-    "lead": "Xususiy hosilali giperbolik tipdagi tenglamani chekli ayirmalar bilan yeching: ikkita boshlang‘ich va ikkita chegaraviy shart, har bir qatlam ketma-ket hisoblanadi.",
-=======
     "strip": "Tölqin tenglamasi",
     "eyebrow": "Giperbolik tenglama · tör usuli",
     "title": "Tölqin tenglamasi:",
-    "titleHighlight": "oçiq sxema",
+    "titleHighlight": "oçiq va oşkormas sxema",
     "lead": "Xususiy hosilali giperbolik tipdagi tenglamani çekli ayirmalar bilan yeçing: ikkita boşlanğiç va ikkita çegaraviy şart, har bir qatlam ketma-ket hisoblanadi.",
->>>>>>> feat/uz-alphabet-turkic-letters
     "map_eyebrow": "Usul xaritasi",
     "map_title": "3 ta asosiy qadam",
     "map_1_t": "Boşlanğiç qatlamlar",
