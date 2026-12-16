@@ -62,7 +62,7 @@ function MathBlock({ tex }: { tex: string }) {
   );
   return (
     <div
-      className="w-full max-w-full overflow-x-auto text-ink [&_.katex-display]:!my-1 [&_.katex-display]:!w-max [&_.katex-display]:!min-w-full"
+      className="w-full max-w-full overflow-x-auto text-ink [&_.katex-display]:!my-1 [&_.katex-display]:!w-max [&_.katex-display]:!min-w-full [&_.katex-display]:!text-left [&_.katex-display>.katex]:!text-left [&_.katex-display>.katex]:!block"
       dangerouslySetInnerHTML={{ __html: markup }}
     />
   );
@@ -412,7 +412,7 @@ export function HeatEquationMethod() {
                 ))}
               </div>
             </div>
-            <div className="mb-4 space-y-1 overflow-x-auto rounded-lg border border-line bg-bg-2 px-3 py-2">
+            <div className="mb-4 space-y-1 overflow-x-auto rounded-r-md border-l-[3px] border-cyan bg-cyan-soft py-2.5 pl-4 pr-3 text-left">
               {problemLines(input).map((line, index) => (
                 <MathBlock key={index} tex={line} />
               ))}
