@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { SantaHat } from '@/components/winter/santa-hat';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
@@ -317,8 +318,9 @@ export function AppShell({
               )}
             </span>
             <span className="flex flex-col leading-none">
-              <strong className="text-[15px] font-bold tracking-[.16em]">
+              <strong className="relative self-start text-[15px] font-bold tracking-[.16em]">
                 {t('app.title')}
+                {winter && <SantaHat className="-top-[10px] left-1/2 -translate-x-1/2 -rotate-[12deg]" />}
               </strong>
               <small className="mt-[7px] font-mono text-[11.5px] font-semibold tracking-[.08em] text-muted">
                 {t('app.subtitle')}
