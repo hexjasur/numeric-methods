@@ -152,7 +152,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
   const startUpdate = useCallback(async () => {
     if (!updateInfo) return;
 
-    // Mark as snoozed so subsequent page refreshes don‘t immediately pop up modal
+    // Mark as snoozed so subsequent page refreshes don't immediately pop up modal
     try {
       sessionStorage.setItem(SNOOZE_KEY, updateInfo.latestVersion);
     } catch {}

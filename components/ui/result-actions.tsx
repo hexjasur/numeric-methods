@@ -185,7 +185,7 @@ export function ResultActions({
 
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
-      // Add timestamp so repeated downloads don‘t overwrite each other
+      // Add timestamp so repeated downloads don't overwrite each other
       link.download = withTimestamp(imageFileName);
       link.href = dataUrl;
       document.body.appendChild(link);
