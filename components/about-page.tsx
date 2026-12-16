@@ -4,6 +4,7 @@ import { ArrowUpRight, Atom, Binary, Calculator, CheckCircle2, Code2, Cpu, Exter
 import Link from 'next/link';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { useI18n } from '@/components/i18n-provider';
+import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
 
 async function openExternalLink(url: string): Promise<void> {
@@ -16,6 +17,7 @@ async function openExternalLink(url: string): Promise<void> {
 }
 
 export function AboutPage() {
+  const isTauri = useIsTauri();
   const { t } = useI18n();
 
   const features = [
@@ -390,13 +392,15 @@ export function AboutPage() {
             <span>{t('about.btn_start_lab')}</span>
             <ArrowUpRight size={14} />
           </Link>
-          <Link
-            href="/download"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand/40 bg-brand-soft text-brand font-semibold text-xs transition-all hover:bg-brand/15"
-          >
-            <Download size={14} aria-hidden="true" />
-            <span>{t('about.download_btn')}</span>
-          </Link>
+          {!isTauri && (
+            <Link
+              href="/download"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand/40 bg-brand-soft text-brand font-semibold text-xs transition-all hover:bg-brand/15"
+            >
+              <Download size={14} aria-hidden="true" />
+              <span>{t('about.download_btn')}</span>
+            </Link>
+          )}
         </div>
       </PsPanel>
     </div>

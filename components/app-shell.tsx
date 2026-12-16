@@ -53,6 +53,7 @@ import { useI18n } from '@/components/i18n-provider';
 import { UpdaterHost } from '@/components/updater/updater-host';
 import { UpdateProvider } from '@/components/updater/update-context';
 import { useWinterSeason } from '@/components/winter/use-winter-season';
+import { useIsTauri } from '@/lib/use-is-tauri';
 import { UpdateCheckButton } from '@/components/updater/update-check-button';
 import { BackToTop } from '@/components/back-to-top';
 import { BottomDeck } from '@/components/bottom-deck';
@@ -65,6 +66,7 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState('');
   const winter = useWinterSeason();
+  const isTauri = useIsTauri();
   const { t } = useI18n();
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
 
@@ -219,8 +221,9 @@ export function AppShell({
 
   const visibleNavigation = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? navigation.filter((item) => item.label.toLowerCase().includes(q)) : navigation;
-  }, [navigation, query]);
+    const base = isTauri ? navigation.filter((item) => item.href !== '/download') : navigation;
+    return q ? base.filter((item) => item.label.toLowerCase().includes(q)) : base;
+  }, [navigation, query, isTauri]);
 
   const methodCount = navigation.filter((item) => item.href.startsWith('/methods/')).length;
 

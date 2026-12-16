@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Download, ExternalLink, Monitor, Smartphone, Apple, Terminal } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
+import { useIsTauri } from '@/lib/use-is-tauri';
+import { useRouter } from 'next/navigation';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import {
   PLATFORMS,
@@ -110,7 +112,7 @@ function formatSize(bytes: number): string {
   return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
 }
 
-export function DownloadPage() {
+function DownloadPageContent() {
   const { t } = useI18n();
   const [release, setRelease] = useState<LatestRelease | null>(null);
   const [failed, setFailed] = useState(false);
@@ -266,4 +268,15 @@ export function DownloadPage() {
       )}
     </div>
   );
+}
+
+// Store/download page is for the website only; the installed app must not offer re-download.
+export function DownloadPage() {
+  const isTauri = useIsTauri();
+  const router = useRouter();
+  useEffect(() => {
+    if (isTauri) router.replace('/');
+  }, [isTauri, router]);
+  if (isTauri) return null;
+  return <DownloadPageContent />;
 }
