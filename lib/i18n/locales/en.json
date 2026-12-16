@@ -1268,7 +1268,7 @@
     "strip": "Wave equation",
     "eyebrow": "Hyperbolic equation · grid method",
     "title": "Wave equation:",
-    "titleHighlight": "explicit scheme",
+    "titleHighlight": "explicit and implicit schemes",
     "lead": "Solve the hyperbolic PDE with finite differences: two initial and two boundary conditions, with each time layer computed in order.",
     "map_eyebrow": "Method map",
     "map_title": "3 core steps",
