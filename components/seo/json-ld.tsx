@@ -40,17 +40,17 @@ export function RootJsonLd() {
       url: siteConfig.author.url,
     },
     featureList: [
-      "Biseksiya usuli (Teng ikkiga böliş orqali ildiz topiş)",
-      'Nyuton usuli (Urinmalar orqali tenglamalar yeçiş)',
-      'Eyler usuli (Oddiy differensial tenglamalarni yeçiş)',
-      'Runge-Kutta 4-tartibli usuli (Yuqori aniqlikdagi ODU yeçiş)',
-      'Lagranj interpolyatsiya köphadi',
-      'Nyuton interpolyatsiya köphadi (bölingan ayirmalar)',
+      "Biseksiya usuli (Teng ikkiga bo‘lish orqali ildiz topish)",
+      'Nyuton usuli (Urinmalar orqali tenglamalar yechish)',
+      'Eyler usuli (Oddiy differensial tenglamalarni yechish)',
+      'Runge-Kutta 4-tartibli usuli (Yuqori aniqlikdagi ODU yechish)',
+      'Lagranj interpolyatsiya ko‘phadi',
+      'Nyuton interpolyatsiya ko‘phadi (bo‘lingan ayirmalar)',
       'Simpson parabolalar formulasi bilan integrallash',
       'Trapetsiyalar usuli bilan integrallash',
-      'Töğri törtburçaklar usuli bilan integrallaş',
-      'Progonka usuli (Uç diagonalli matritsalarni yeçiş)',
-      'Kollokatsiya usuli (Chegaraviy masalalar uçun)',
+      'To‘g‘ri to‘rtburchaklar usuli bilan integrallash',
+      'Progonka usuli (Uch diagonalli matritsalarni yechish)',
+      'Kollokatsiya usuli (Chegaraviy masalalar uchun)',
     ],
   };
 
@@ -145,7 +145,7 @@ export function LearningGuideJsonLd({ guide }: { guide: LearningGuide }) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Qöllanmalar',
+        name: 'Qo‘llanmalar',
         item: `${siteConfig.url}/learn`,
       },
       {

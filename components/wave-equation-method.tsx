@@ -305,7 +305,7 @@ export function WaveEquationMethod() {
 
   return (
     <div className="relative mx-auto max-w-[1160px] px-0 pb-12 sm:px-2 md:px-4">
-      <PsStrip eyebrow="PDE / HYPERBOLIC" id="PDE" name={t('wave.strip')} />
+      <PsStrip eyebrow={t('wave.type_tag')} id="PDE" name={t('wave.strip')} />
 
       <section className="my-2 sm:my-4">
         <span className="block font-mono text-[11px] font-semibold uppercase tracking-[.12em] text-muted sm:text-xs">

@@ -4,14 +4,14 @@ import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: "Töğri törtburçaklar usuli | Метод прямоугольников | Rectangles Rule",
-  description: "Aniq integrallarni çap va öng töğri törtburçaklar usuli bilan qadam-baqam hisoblaş. Bölaklaş oraliqlari soni n, integral yiğindilari, xatolik bahosi va interaktiv grafik.",
+  title: "To‘g‘ri to‘rtburchaklar usuli | Метод прямоугольников | Rectangles Rule",
+  description: "Aniq integrallarni chap va o‘ng to‘g‘ri to‘rtburchaklar usuli bilan qadam-baqam hisoblash. Bo‘laklash oraliqlari soni n, integral yig‘indilari, xatolik bahosi va interaktiv grafik.",
   keywords: [
-    'togri tortburçaklar usuli',
-    'sonli integrallaş',
-    'çap tortburçaklar usuli',
-    'ong tortburçaklar usuli',
-    'aniq integral hisoblaş',
+    'togri tortburchaklar usuli',
+    'sonli integrallash',
+    'chap tortburchaklar usuli',
+    'ong tortburchaklar usuli',
+    'aniq integral hisoblash',
     'riemann yigindilari',
     'метод прямоугольников',
     'численное интегрирование онлайн',
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
     canonical: '/methods/rectangles',
   },
   openGraph: {
-    title: "Töğri törtburçaklar usuli | Метод прямоугольников",
-    description: "Aniq integrallarni töğri törtburçaklar usuli yordamida online hisoblang va geometrik yuzalarni köring.",
+    title: "To‘g‘ri to‘rtburchaklar usuli | Метод прямоугольников",
+    description: "Aniq integrallarni to‘g‘ri to‘rtburchaklar usuli yordamida online hisoblang va geometrik yuzalarni ko‘ring.",
     url: `${siteConfig.url}/methods/rectangles`,
-    images: [{ url: '/images/og/rectangles.png', width: 1200, height: 630, alt: "To'g'ri to'rtburchaklar usuli" }],
+    images: [{ url: '/images/og/rectangles.png', width: 1200, height: 630, alt: "To‘g‘ri to‘rtburchaklar usuli" }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Töğri törtburçaklar usuli | Метод прямоугольников",
-    description: "Aniq integrallarni töğri törtburçaklar usuli yordamida online hisoblang va geometrik yuzalarni köring.",
+    title: "To‘g‘ri to‘rtburchaklar usuli | Метод прямоугольников",
+    description: "Aniq integrallarni to‘g‘ri to‘rtburchaklar usuli yordamida online hisoblang va geometrik yuzalarni ko‘ring.",
     images: ['/images/og/rectangles.png'],
   },
 };
@@ -42,9 +42,9 @@ export default function RectanglesPage() {
   return (
     <>
       <MethodJsonLd
-        name="To'g'ri to'rtburchaklar usuli (Chap va O'ng)"
+        name="To‘g‘ri to‘rtburchaklar usuli (Chap va O‘ng)"
         alternateName="Метод прямоугольников / Rectangles Rule"
-        description="Egri çiziqli trapetsiya yuzini töğri törtburçaklar yiğindisi sifatida sonli hisoblang."
+        description="Egri chiziqli trapetsiya yuzini to‘g‘ri to‘rtburchaklar yig‘indisi sifatida sonli hisoblang."
         path="/methods/rectangles"
         formula="I \approx h \sum f(x_i)"
       />

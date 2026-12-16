@@ -5,12 +5,12 @@ import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Trapetsiyalar usuli | Метод трапеций | Trapezoidal Rule',
-  description: "Aniq integralni trapetsiyalar formulasi yordamida qadam-baqam sonli hisoblaş. Har bir tugun nuqtasi, oraliq trapetsiya yuzalari, yakuniy yiğindi va interaktiv grafik.",
+  description: "Aniq integralni trapetsiyalar formulasi yordamida qadam-baqam sonli hisoblash. Har bir tugun nuqtasi, oraliq trapetsiya yuzalari, yakuniy yig‘indi va interaktiv grafik.",
   keywords: [
     'trapetsiyalar usuli',
     'trapetsiya formulasi',
-    'aniq integral hisoblaş',
-    'sonli integrallaş trapetsiya',
+    'aniq integral hisoblash',
+    'sonli integrallash trapetsiya',
     'oraliq yuzalari',
     'метод трапеций',
     'формула трапеций онлайн',
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Trapetsiyalar usuli | Метод трапеций | Trapezoidal Rule',
-    description: "Aniq integrallarni trapetsiyalar usulida sonli hisoblang va qadam-baqam natijalarni köring.",
+    description: "Aniq integrallarni trapetsiyalar usulida sonli hisoblang va qadam-baqam natijalarni ko‘ring.",
     url: `${siteConfig.url}/methods/trapezoid`,
     images: [{ url: '/images/og/trapezoid.png', width: 1200, height: 630, alt: 'Trapetsiyalar usuli' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Trapetsiyalar usuli | Метод трапеций | Trapezoidal Rule',
-    description: "Aniq integrallarni trapetsiyalar usulida sonli hisoblang va qadam-baqam natijalarni köring.",
+    description: "Aniq integrallarni trapetsiyalar usulida sonli hisoblang va qadam-baqam natijalarni ko‘ring.",
     images: ['/images/og/trapezoid.png'],
   },
 };
@@ -43,7 +43,7 @@ export default function TrapezoidPage() {
       <MethodJsonLd
         name="Trapetsiyalar usuli"
         alternateName="Метод трапеций / Trapezoidal Rule"
-        description="Egri çiziqli trapetsiyani töğri çiziqli trapetsiyalarga bölib, integral qiymatini hisoblang."
+        description="Egri chiziqli trapetsiyani to‘g‘ri chiziqli trapetsiyalarga bo‘lib, integral qiymatini hisoblang."
         path="/methods/trapezoid"
         formula="I \approx h [\frac{y_0 + y_n}{2} + \sum_{i=1}^{n-1} y_i]"
       />

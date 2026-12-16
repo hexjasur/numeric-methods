@@ -378,6 +378,18 @@ export const ALL_OG_CONFIGS: MethodOgConfig[] = [
     badge: 'FINITE DIFFERENCE PDE',
     accent: 'cyan',
   },
+  {
+    slug: 'wave',
+    methodId: 'METHOD // 023',
+    category: 'PDE // HYPERBOLIC',
+    titleLines: ['Wave', 'Equation'],
+    subtitleUz: 'To‘lqin tenglamasi',
+    descriptionLines: ['Ochiq va oshkormas sxemalar, boshlang‘ich tezlik', 'va CFL barqarorlik sharti (to‘r usuli).'],
+    formulaLatex: 'u_{tt} = c^2\\, u_{xx} + f(x,t)',
+    conditionLatex: '\\sigma = \\frac{c\\tau}{h} \\le 1',
+    badge: 'FINITE DIFFERENCE PDE',
+    accent: 'brand',
+  },
 ];
 
 async function main() {

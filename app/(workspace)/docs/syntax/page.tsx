@@ -4,10 +4,10 @@ import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Matematik sintaksis va formulalar | Синтаксис формул | Math Syntax',
-  description: "Funksiya va tenglamalarni kiritiş böyiça töliq yöriqnoma: trigonometrik (sin, cos, tg), logarifmik (log, ln), darajalar (^), özgarmaslar (pi, e) va Math.js operatorlari sintaksisi.",
+  description: "Funksiya va tenglamalarni kiritish bo‘yicha to‘liq yo‘riqnoma: trigonometrik (sin, cos, tg), logarifmik (log, ln), darajalar (^), o‘zgarmaslar (pi, e) va Math.js operatorlari sintaksisi.",
   keywords: [
     'matematik formulalar sintaksisi',
-    'formulalarni togri kiritiş',
+    'formulalarni togri kiritish',
     'funksiyalar qollanmasi',
     'mathjs sintaksis',
     'darajalar va ildizlar',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Matematik formulalar sintaksisi | Sonli Usullar',
-    description: 'Formulalar, trigonometriya, darajalar va özgarmaslarni kiritiş böyiça batafsil qöllanma.',
+    description: 'Formulalar, trigonometriya, darajalar va o‘zgarmaslarni kiritish bo‘yicha batafsil qo‘llanma.',
     url: `${siteConfig.url}/docs/syntax`,
     images: [{ url: '/images/og-thumbail-1280x640.png', width: 1280, height: 640 }],
   },

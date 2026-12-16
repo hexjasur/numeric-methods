@@ -20,13 +20,13 @@
     "newtonInterpolation": "Newton Interpolation",
     "adamsPredictor": "Adams Predictor Method",
     "bvp": "Finite Difference BVP",
-    "heat": "Heat Equation (parabolic)",
+    "heat": "Heat equation (grid method)",
     "collocation": "Collocation Method",
     "galerkin": "Galerkin Method",
     "download": "Download",
     "settings": "Settings",
     "surface3d": "3D surface",
-    "wave": "Wave equation (hyperbolic)"
+    "wave": "Wave equation (grid method)"
   },
   "about": {
     "strip": "DOC-002 / ABOUT",
@@ -126,10 +126,10 @@
     "desc_newtonInterpolation": "Build the Newton polynomial from divided differences, compare finite differences, and evaluate P(x*) step by step.",
     "desc_adamsPredictor": "Solve an initial value problem with RK4 startup steps and the third-order Adams predictor formula.",
     "desc_bvp": "Solve second-order linear boundary value problems with finite differences and a step-by-step Thomas algorithm trace.",
-    "desc_heat": "Solve the parabolic heat equation with explicit and implicit finite difference schemes, with stability check and tridiagonal sweep trace.",
+    "desc_heat": "Solve the heat equation with the grid method: explicit and implicit finite difference schemes, stability check and Thomas algorithm.",
     "desc_collocation": "Solve second-order linear boundary value problems with basis functions and collocation points.",
     "desc_galerkin": "Solve second-order linear boundary value problems with basis functions and the Galerkin orthogonality condition.",
-    "desc_wave": "Solve the wave equation with an explicit finite difference scheme: initial velocity, CFL stability check and layer-by-layer computation."
+    "desc_wave": "Solve the wave equation with the grid method: explicit and implicit schemes, initial velocity, CFL stability check."
   },
   "welcome": {
     "eyebrow": "Welcome",
@@ -1125,7 +1125,7 @@
     "security_note": "Files are scanned with VirusTotal when each release is published. New, unsigned builds can get false detections, so open the report for details."
   },
   "heat": {
-    "strip": "Heat Equation",
+    "strip": "Heat equation",
     "eyebrow": "Parabolic PDE · Finite Difference",
     "title": "Heat equation:",
     "titleHighlight": "explicit & implicit schemes",
@@ -1217,7 +1217,8 @@
     "warn_unstable": "Explicit scheme is unstable (r = {r} > 0.5). Stability requires τ ≤ {limit}.",
     "warn_corner_gap": "Initial and boundary conditions mismatch at the corner points.",
     "warn_large_grid": "Grid has over 400 nodes, so the diagram is hidden.",
-    "err_unknown": "Unknown error"
+    "err_unknown": "Unknown error",
+    "type_tag": "PDE · PARABOLIC"
   },
   "deck": {
     "label": "Bottom navigation",
@@ -1264,7 +1265,7 @@
     "winter_note": "Animations are off, so the decorations are hidden."
   },
   "wave": {
-    "strip": "Wave equation (hyperbolic)",
+    "strip": "Wave equation",
     "eyebrow": "Hyperbolic equation · grid method",
     "title": "Wave equation:",
     "titleHighlight": "explicit scheme",
@@ -1348,6 +1349,7 @@
     "implicit_desc": "In the implicit scheme the new layer is unknown: on each layer a tridiagonal linear system is solved. With θ = 1/4 the scheme is second-order accurate and stable for any σ.",
     "implicit_note": "The left-hand matrix on each time layer is tridiagonal and is solved with the Thomas algorithm. Boundary values move to the right-hand side.",
     "explicit_table_title": "Explicit scheme — numerical solution",
-    "implicit_table_title": "Implicit scheme — numerical solution"
+    "implicit_table_title": "Implicit scheme — numerical solution",
+    "type_tag": "PDE · HYPERBOLIC"
   }
 }

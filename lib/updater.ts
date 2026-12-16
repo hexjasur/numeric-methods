@@ -57,7 +57,7 @@ export async function checkForAppUpdates(): Promise<UpdateInfo | null> {
   const isTauriDesktop = isTauri && !isAndroid;
 
   try {
-    // Desktop installs must use Tauri's signed updater manifest, not a browser installer download.
+    // Desktop installs must use Tauri‘s signed updater manifest, not a browser installer download.
     if (isTauriDesktop) {
       const { check } = await import('@tauri-apps/plugin-updater');
       const update = await check();

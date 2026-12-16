@@ -485,7 +485,7 @@ export function AdamsPredictorMethod() {
                               </div>
                             </div>
 
-                            {/* O'sish va keyingi nuqta */}
+                            {/* O‘sish va keyingi nuqta */}
                             <div className="p-2.5 rounded bg-bg-2 border border-line space-y-1.5">
                               <div className="overflow-x-auto text-xs">
                                 <MathKatex
@@ -527,7 +527,7 @@ export function AdamsPredictorMethod() {
                               </div>
                             </div>
 
-                            {/* Formula bo'yicha hisoblash */}
+                            {/* Formula bo‘yicha hisoblash */}
                             <div className="p-2.5 rounded bg-bg-2 border border-line space-y-1.5 text-xs">
                               <div className="overflow-x-auto">
                                 <MathKatex

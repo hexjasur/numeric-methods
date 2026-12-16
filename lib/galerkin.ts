@@ -136,7 +136,7 @@ function cleanTex(tex: string): string {
     // mathjs renders single-letter names that collide with a unit abbreviation
     // (b, g, h, l, m, s, t, T, …) upright, e.g. \mathrm{t}. Every symbol here is a
     // plain math variable, so keep it italic like the rest — the braces stay so a
-    // preceding command (\cdot\mathrm{t} -> \cdot{t}) doesn't swallow the letter.
+    // preceding command (\cdot\mathrm{t} -> \cdot{t}) doesn‘t swallow the letter.
     .replace(/\\mathrm(\{[a-zA-Z]\})/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();

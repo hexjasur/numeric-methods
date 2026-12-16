@@ -3,27 +3,49 @@ import { WaveEquationMethod } from '@/components/wave-equation-method';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 
+const TITLE = 'To‘lqin tenglamasi (giperbolik) — to‘r usuli | Sonli usullar';
+
 export const metadata: Metadata = {
-  title: 'Wave Equation Solver | Волновое уравнение | To‘lqin tenglamasi',
+  title: TITLE,
   description:
-    'Solve the 1D hyperbolic wave equation with an explicit finite difference scheme: initial displacement and velocity, CFL stability check, layer-by-layer computation.',
+    'To‘lqin tenglamasini to‘r usulida yeching: ochiq va oshkormas chekli ayirmalar sxemalari, boshlang‘ich tezlik, CFL barqarorlik tekshiruvi va qatlam-qatlam hisob. Волновое уравнение методом сеток: явная и неявная схемы, условие Куранта. Wave equation by the grid method: explicit and implicit schemes, CFL check.',
   keywords: [
-    'wave equation solver',
-    'hyperbolic PDE finite difference',
-    'explicit scheme wave equation',
-    'CFL condition wave equation',
-    'волновое уравнение',
-    'метод сеток гиперболическое уравнение',
+    // Uzbek
     'to‘lqin tenglamasi',
+    'giperbolik tenglama',
     'giperbolik tipdagi tenglama',
     'to‘r usuli',
+    'ochiq sxema',
+    'oshkormas sxema',
+    'chekli ayirmalar usuli',
+    'CFL sharti',
+    'sonli usullar',
+    // Russian
+    'волновое уравнение',
+    'метод сеток гиперболическое уравнение',
+    'явная и неявная разностная схема',
+    'условие куранта',
+    // English
+    'wave equation solver',
+    'hyperbolic PDE finite difference',
+    'explicit and implicit scheme wave equation',
+    'CFL condition wave equation',
   ],
   alternates: { canonical: '/methods/wave' },
   openGraph: {
-    title: 'Wave Equation Solver | Волновое уравнение | To‘lqin tenglamasi',
-    description: 'Hyperbolic PDE solver with a computational grid, explicit scheme and CFL check.',
+    title: TITLE,
+    description:
+      'Giperbolik xususiy hosilali tenglama: to‘r usulida ochiq va oshkormas sxemalar, CFL tekshiruvi. Гиперболическое уравнение методом сеток.',
     url: `${siteConfig.url}/methods/wave`,
-    images: [{ url: '/images/og/heat.png', width: 1200, height: 630, alt: 'Wave equation — explicit scheme' }],
+    locale: 'uz_UZ',
+    alternateLocale: ['ru_RU', 'en_US'],
+    images: [{ url: '/images/og/wave.png', width: 1200, height: 630, alt: 'To‘lqin tenglamasi — ochiq va oshkormas sxema' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: 'To‘lqin tenglamasi: to‘r usulida ochiq va oshkormas sxemalar, CFL tekshiruvi.',
+    images: ['/images/og/wave.png'],
   },
 };
 
@@ -32,8 +54,8 @@ export default function WavePage() {
     <>
       <MethodJsonLd
         name="Wave Equation Finite Difference Solver"
-        alternateName="Волновое уравнение (метод сеток) | To‘lqin tenglamasi (ochiq sxema)"
-        description="Step-by-step explicit finite difference solution of the 1D hyperbolic wave equation with a CFL stability check."
+        alternateName="To‘lqin tenglamasi (to‘r usuli) | Волновое уравнение (метод сеток) | Wave equation (grid method)"
+        description="Step-by-step explicit and implicit finite difference solution of the 1D hyperbolic wave equation with a CFL stability check (Uzbek, Russian, English)."
         path="/methods/wave"
         formula="u_{tt} = c^2 u_{xx} + f(x,t)"
       />

@@ -61,7 +61,7 @@ export function calculateSimpson(
     throw new Error(t('errors.smp_max'));
   }
 
-  // Simpson's 1/3 rule requires an even number of subintervals
+  // Simpson‘s 1/3 rule requires an even number of subintervals
   if (n % 2 !== 0) {
     n += 1;
   }

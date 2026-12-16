@@ -151,7 +151,7 @@ export function RectangleMethod() {
 
           {result ? <>
             <ResultActions
-              summaryText={`Töğri törtburçaklar usuli: f(x) = ${expression}, [a, b] = [${a}, ${b}], n = ${result.n} -> Örta I_M ≈ ${formatTrimmed(result.meanIntegral, 10)}, Çap I_L ≈ ${formatTrimmed(result.leftIntegral, 10)}, Öng I_R ≈ ${formatTrimmed(result.rightIntegral, 10)}`}
+              summaryText={`To‘g‘ri to‘rtburchaklar usuli: f(x) = ${expression}, [a, b] = [${a}, ${b}], n = ${result.n} -> O‘rta I_M ≈ ${formatTrimmed(result.meanIntegral, 10)}, Chap I_L ≈ ${formatTrimmed(result.leftIntegral, 10)}, O‘ng I_R ≈ ${formatTrimmed(result.rightIntegral, 10)}`}
               csvData={result.points.map((p) => ({
                 i: p.index,
                 x_i: formatTrimmed(p.x),

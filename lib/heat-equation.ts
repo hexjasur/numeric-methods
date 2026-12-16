@@ -76,7 +76,7 @@ function parseNumber(value: string, label: string): number {
 function compileFn(expression: string, label: string): Fn2 {
   if (!expression.trim()) throw new Error(`${label}: ifodani kiriting`);
   const compiled = compileMath(expression);
-  if (!compiled) throw new Error(`${label}: noto'g'ri ifoda — ${expression}`);
+  if (!compiled) throw new Error(`${label}: noto‘g‘ri ifoda — ${expression}`);
   return (x, t) => {
     const value = Number(compiled.evaluate({ x, t }));
     if (!Number.isFinite(value)) throw new Error(`${label}: (x=${x}, t=${t}) nuqtada aniqlanmagan`);

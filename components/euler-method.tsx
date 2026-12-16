@@ -130,7 +130,7 @@ export function EulerMethod() {
         error:
           cause instanceof Error
             ? cause.message
-            : "Parametrlarni tekşirib qayta urinib köring.",
+            : "Parametrlarni tekshirib qayta urinib ko‘ring.",
       };
     }
   }, [calculationInputs, t]);
@@ -476,7 +476,7 @@ export function EulerMethod() {
                       />
                     </div>
                     <div className="p-3 rounded-md border border-line bg-panel flex flex-col justify-center min-w-0 overflow-x-auto">
-                      <span className="text-muted block text-xs mb-1.5">Boşlanğiç şart (Koşi):</span>
+                      <span className="text-muted block text-xs mb-1.5">Boshlang‘ich shart (Koshi):</span>
                       <MathKatex
                         tex={String.raw`x_0 = ${formatNum(Number(calculationInputs.x0))}, \quad y(x_0) = y_0 = ${formatNum(Number(calculationInputs.y0))}`}
                         className="text-sm font-semibold text-ink"
@@ -569,7 +569,7 @@ export function EulerMethod() {
                               />
                             </div>
                             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 p-2 rounded bg-panel/60 border border-line/40 min-w-0 overflow-x-auto">
-                              <span className="text-xs text-muted font-mono shrink-0 sm:min-w-[70px]">Başorat:</span>
+                              <span className="text-xs text-muted font-mono shrink-0 sm:min-w-[70px]">Bashorat:</span>
                               <MathKatex
                                 tex={String.raw`\bar{y}_{${step.i + 1}} = y_{${step.i}} + h \cdot k_1 = ${formatNum(step.yImproved)} + ${formatNum(step.h)} \cdot (${formatNum(step.k1)}) = ${formatNum(step.yPred)}`}
                               />

@@ -2,8 +2,8 @@ export const siteConfig = {
   name: 'Sonli Usullar',
   shortName: 'SonliUsullar',
   alternateNames: ['Numeric Methods', 'Численные методы', 'sonli-usullar.uz'],
-  title: 'Sonli Usullar — Özbekça onlayn qöllanma va kalkulyator',
-  description: "Sonli usullarni özbek tilida örganing va hisoblang: tenglama ildizlari, sonli integrallar, differensial tenglamalar va interpolyatsiya uçun qadam-baqadam misollar hamda bepul online kalkulyatorlar.",
+  title: 'Sonli Usullar — O‘zbekcha onlayn qo‘llanma va kalkulyator',
+  description: "Sonli usullarni o‘zbek tilida o‘rganing va hisoblang: tenglama ildizlari, sonli integrallar, differensial tenglamalar va interpolyatsiya uchun qadam-baqadam misollar hamda bepul online kalkulyatorlar.",
   url: 'https://www.sonli-usullar.uz',
   ogImage: 'https://www.sonli-usullar.uz/images/og-thumbail-1280x640.png',
   locale: 'uz_UZ',
@@ -15,10 +15,10 @@ export const siteConfig = {
   creator: 'Jasurbek Haydarov',
   publisher: 'Jasurbek Haydarov',
   keywords: [
-    // Özbekça
+    // O‘zbekcha
     'sonli usullar',
     'sonli usullar online',
-    'sonli usullar qöllanmasi',
+    'sonli usullar qo‘llanmasi',
     'sonli usullar misollar bilan',
     'sonli usullar kalkulyatori',
     'matematik hisoblash',
@@ -34,19 +34,19 @@ export const siteConfig = {
     'togri tortburchaklar usuli',
     'lagranj interpolyatsiyasi',
     'nyuton interpolyatsiyasi',
-    'nyutonning bölingan ayirmalari',
+    'nyutonning bo‘lingan ayirmalari',
     'progonka usuli',
     'kollokatsiya usuli',
     'kollokatsiya nuqtalari',
     'quvib otish usuli',
     'issiqlik tenglamasi',
     'ochiq va oshkormas sxema',
-    "to'r usuli",
+    "to‘r usuli",
     'tenglama ildizini topish',
-    'differensial tenglamalar yeçiş',
+    'differensial tenglamalar yechish',
     'sonli integrallash',
     'matematika dasturlari',
-    // Rusça
+    // Ruscha
     'численные методы',
     'численные методы онлайн',
     'калькулятор численных методов',
@@ -72,7 +72,7 @@ export const siteConfig = {
     'метод сеток',
     'решение дифференциальных уравнений онлайн',
     'численное интегрирование',
-    // Inglizça
+    // Inglizcha
     'numerical methods',
     'numerical methods online',
     'numerical analysis',

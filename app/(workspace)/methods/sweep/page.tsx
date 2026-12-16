@@ -4,16 +4,16 @@ import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: "Progonka usuli (Quvib ötiş) | Метод прогонки | Thomas Algorithm",
-  description: "Uç diagonalli çiziqli algebraik tenglamalar sistemasini (SLAU) Progonka (Tomas algoritmi / TDMA) usuli bilan yeçiş. Töğri yuriş (u, v) va teskari yuriş koeffitsientlari, qadam-baqam yeçim va qoldiq tekşiruvi.",
+  title: "Progonka usuli (Quvib o‘tish) | Метод прогонки | Thomas Algorithm",
+  description: "Uch diagonalli chiziqli algebraik tenglamalar sistemasini (SLAU) Progonka (Tomas algoritmi / TDMA) usuli bilan yechish. To‘g‘ri yurish (u, v) va teskari yurish koeffitsientlari, qadam-baqam yechim va qoldiq tekshiruvi.",
   keywords: [
     'progonka usuli',
-    'quvib otiş usuli',
-    'uç diagonalli matritsa',
+    'quvib otish usuli',
+    'uch diagonalli matritsa',
     'tomas algoritmi',
-    'çiziqli algebraik tenglamalar sistemasi',
-    'slau yeçiş',
-    'togri va teskari yuriş',
+    'chiziqli algebraik tenglamalar sistemasi',
+    'slau yechish',
+    'togri va teskari yurish',
     'метод прогонки',
     'трехдиагональная матрица онлайн',
     'алгоритм томаса',
@@ -28,15 +28,15 @@ export const metadata: Metadata = {
     canonical: '/methods/sweep',
   },
   openGraph: {
-    title: "Progonka usuli (Quvib ötiş) | Метод прогонки | Thomas Algorithm",
-    description: "Uç diagonalli matritsalarni Progonka usulida töğri va teskari yuriş bosqiçlari bilan yeçing.",
+    title: "Progonka usuli (Quvib o‘tish) | Метод прогонки | Thomas Algorithm",
+    description: "Uch diagonalli matritsalarni Progonka usulida to‘g‘ri va teskari yurish bosqichlari bilan yeching.",
     url: `${siteConfig.url}/methods/sweep`,
     images: [{ url: '/images/og/sweep.png', width: 1200, height: 630, alt: 'Progonka usuli' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Progonka usuli (Quvib ötiş) | Метод прогонки | Thomas Algorithm",
-    description: "Uç diagonalli matritsalarni Progonka usulida töğri va teskari yuriş bosqiçlari bilan yeçing.",
+    title: "Progonka usuli (Quvib o‘tish) | Метод прогонки | Thomas Algorithm",
+    description: "Uch diagonalli matritsalarni Progonka usulida to‘g‘ri va teskari yurish bosqichlari bilan yeching.",
     images: ['/images/og/sweep.png'],
   },
 };
@@ -47,7 +47,7 @@ export default function SweepPage() {
       <MethodJsonLd
         name="Progonka usuli (Tomas algoritmi / TDMA)"
         alternateName="Метод прогонки (трехдиагональная матрица) / Thomas Algorithm"
-        description="Uç diagonalli tenglamalar sistemasini O(n) çiziqli murakkablikda töğri va teskari yuriş orqali yeçing."
+        description="Uch diagonalli tenglamalar sistemasini O(n) chiziqli murakkablikda to‘g‘ri va teskari yurish orqali yeching."
         path="/methods/sweep"
         formula="x_i = u_{i+1} x_{i+1} + v_{i+1}"
       />

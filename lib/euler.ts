@@ -141,7 +141,7 @@ export function findExactSolution(
           hasExact: true,
           fn: (x: number) => p * x + q + K * Math.exp(A * (x - x0)),
           tex: `y(x) = ${fullTex}`,
-          description: `1-tartibli çiziqli ODT (${odeLatex}) analitik yeçildi: C = ${kStr}.`,
+          description: `1-tartibli chiziqli ODT (${odeLatex}) analitik yechildi: C = ${kStr}.`,
         };
       } else {
         // A === 0 -> y' = B*x + C
@@ -199,7 +199,7 @@ export function findExactSolution(
               hasExact: true,
               fn: (x: number) => particular(x) + K * Math.exp(A * (x - x0)),
               tex: `y(x) = ${solutionTex}`,
-              description: 'Birinçi tartibli çiziqli ODT kvadratik x-köphad bilan analitik yeçildi.',
+              description: 'Birinchi tartibli chiziqli ODT kvadratik x-ko‘phad bilan analitik yechildi.',
             };
           }
         }

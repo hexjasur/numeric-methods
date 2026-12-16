@@ -38,7 +38,7 @@ export async function generateMetadata({
   const guide = getLearningGuide(slug);
 
   if (!guide) {
-    return { title: 'Qöllanma topilmadi' };
+    return { title: 'Qo‘llanma topilmadi' };
   }
 
   const canonical = `/learn/${guide.slug}`;
@@ -242,7 +242,7 @@ export default async function LearningGuidePage({ params }: LearningGuidePagePro
               </h3>
               <div className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                 <div className="rounded-lg border border-line bg-bg-2 p-3">
-                  <span className="block text-xs font-bold text-muted">Adabiyotlardagi an’anaviy holat:</span>
+                  <span className="block text-xs font-bold text-muted">Adabiyotlardagi an‘anaviy holat:</span>
                   <p className="mt-1 text-xs leading-relaxed text-ink-2">
                     {conv.textbookStandard}
                   </p>

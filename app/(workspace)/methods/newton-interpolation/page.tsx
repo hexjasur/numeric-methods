@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   description: pageDescription,
   keywords: [
     'Nyuton interpolyatsiyasi',
-    'bölingan ayirmalar',
-    'Nyuton interpolyatsion köphadi',
-    'çekli ayirmalar usuli',
+    'bo‘lingan ayirmalar',
+    'Nyuton interpolyatsion ko‘phadi',
+    'chekli ayirmalar usuli',
     'интерполяция Ньютона',
     'разделённые разности онлайн',
     'Newton interpolation calculator',
