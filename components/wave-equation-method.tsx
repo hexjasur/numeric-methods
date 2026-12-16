@@ -293,19 +293,14 @@ export function WaveEquationMethod() {
     <div className="relative mx-auto max-w-[1160px] px-0 pb-12 sm:px-2 md:px-4">
       <PsStrip eyebrow="PDE / HYPERBOLIC" id="PDE" name={t('wave.strip')} />
 
-      <section className="my-2 grid gap-6 sm:my-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:items-start">
-        <div className="min-w-0">
-          <span className="block font-mono text-[11px] font-semibold uppercase tracking-[.12em] text-muted sm:text-xs">
-            {t('wave.eyebrow')}
-          </span>
-          <h1 className="my-2.5 text-[clamp(26px,5vw,56px)] font-bold leading-[1.05] tracking-[-.04em] break-words">
-            {t('wave.title')} <em className="not-italic text-cyan">{t('wave.titleHighlight')}</em>
-          </h1>
-          <p className="m-0 text-[14px] leading-relaxed text-muted sm:text-[16px]">{t('wave.lead')}</p>
-        </div>
-        <div className="min-w-0 overflow-x-auto rounded-lg border border-line bg-bg-2 px-4 py-4 text-center">
-          <MathBlock tex={systemTex} />
-        </div>
+      <section className="my-2 sm:my-4">
+        <span className="block font-mono text-[11px] font-semibold uppercase tracking-[.12em] text-muted sm:text-xs">
+          {t('wave.eyebrow')}
+        </span>
+        <h1 className="my-2.5 text-[clamp(26px,5vw,56px)] font-bold leading-[1.05] tracking-[-.04em] break-words">
+          {t('wave.title')} <em className="not-italic text-cyan">{t('wave.titleHighlight')}</em>
+        </h1>
+        <p className="m-0 max-w-[620px] text-[14px] leading-relaxed text-muted sm:text-[16px]">{t('wave.lead')}</p>
       </section>
 
       <PsMap
@@ -320,6 +315,96 @@ export function WaveEquationMethod() {
 
       <div className="min-w-0 space-y-[18px]">
 
+        <aside className="mx-auto w-full min-w-0 max-w-3xl space-y-[18px]">
+          <PsPanel>
+            <PsPanelHead eyebrow={t('wave.input_eyebrow')} title={t('wave.input_title')} idx="01" />
+            <div className="mb-4 overflow-x-auto rounded-lg border border-line bg-bg-2 px-4 py-4 text-center">
+              <MathBlock tex={systemTex} />
+            </div>
+            <div className="mb-4 space-y-2">
+              <span className="block text-xs font-semibold text-ink">{t('wave.presets_label')}</span>
+              <div className="flex flex-wrap gap-2">
+                {WAVE_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => loadPreset(preset.id)}
+                    className="rounded-md border border-line bg-bg-2 px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-brand"
+                  >
+                    {preset.id === 'notebook' ? t('wave.preset_notebook') : t('wave.preset_standing')}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <form onSubmit={calculate} className="space-y-5">
+              <fieldset className="space-y-3">
+                <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted">{t('wave.legend_domain')}</legend>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {domainFields.map(({ key, label, where, example }) => (
+                    <label key={key} className="block min-w-0">
+                      <span className="mb-1 flex items-baseline justify-between gap-2 text-xs font-semibold text-ink">
+                        <span className="font-mono text-sm">{label}</span>
+                        <span className="font-mono text-[11px] font-normal text-muted">{t('wave.example_prefix', { example })}</span>
+                      </span>
+                      <input
+                        name={key}
+                        type="text"
+                        inputMode="decimal"
+                        value={input[key]}
+                        onChange={(event) => update(key, event.target.value)}
+                        placeholder={example}
+                        autoComplete="off"
+                        spellCheck={false}
+                        className="w-full rounded-md border border-line bg-bg-2 px-2.5 py-2 font-mono text-sm text-ink outline-none focus:border-brand"
+                      />
+                      <span className="mt-1 block text-[11px] leading-snug text-muted">{where}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="space-y-3">
+                <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted">{t('wave.legend_equation')}</legend>
+                {equationFields.map(({ key, label, where, example }) => (
+                  <label key={key} className="block min-w-0">
+                    <span className="mb-1 flex items-baseline justify-between gap-2 text-xs font-semibold text-ink">
+                      <span className="font-mono text-sm">{label}</span>
+                      <span className="font-mono text-[11px] font-normal text-muted">{t('wave.example_prefix', { example })}</span>
+                    </span>
+                    <input
+                      name={key}
+                      type="text"
+                      value={input[key]}
+                      onChange={(event) => update(key, event.target.value)}
+                      placeholder={example}
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="w-full rounded-md border border-line bg-bg-2 px-2.5 py-2 font-mono text-sm text-ink outline-none focus:border-brand"
+                    />
+                    <span className="mt-1 block text-[11px] leading-snug text-muted">{where}</span>
+                  </label>
+                ))}
+              </fieldset>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                <button
+                  type="submit"
+                  className="rounded-md bg-brand px-4 py-2 text-sm font-bold text-brand-ink hover:opacity-90"
+                >
+                  {t('wave.calculate')}
+                </button>
+                <button
+                  type="button"
+                  onClick={clearInputs}
+                  className="rounded-md border border-line bg-bg-2 px-4 py-2 text-sm font-semibold text-ink hover:border-brand"
+                >
+                  {t('wave.clear')}
+                </button>
+              </div>
+            </form>
+          </PsPanel>
+        </aside>
         <div ref={resultRef} className="min-w-0 scroll-mt-24 space-y-[18px]">
           {!result && (
             <PsPanel>
@@ -416,93 +501,6 @@ export function WaveEquationMethod() {
             </>
           )}
         </div>
-        <aside className="mx-auto w-full min-w-0 max-w-3xl space-y-[18px]">
-          <PsPanel>
-            <PsPanelHead eyebrow={t('wave.input_eyebrow')} title={t('wave.input_title')} idx="01" />
-            <div className="mb-4 space-y-2">
-              <span className="block text-xs font-semibold text-ink">{t('wave.presets_label')}</span>
-              <div className="flex flex-wrap gap-2">
-                {WAVE_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => loadPreset(preset.id)}
-                    className="rounded-md border border-line bg-bg-2 px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-brand"
-                  >
-                    {preset.id === 'notebook' ? t('wave.preset_notebook') : t('wave.preset_standing')}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <form onSubmit={calculate} className="space-y-5">
-              <fieldset className="space-y-3">
-                <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted">{t('wave.legend_domain')}</legend>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {domainFields.map(({ key, label, where, example }) => (
-                    <label key={key} className="block min-w-0">
-                      <span className="mb-1 flex items-baseline justify-between gap-2 text-xs font-semibold text-ink">
-                        <span className="font-mono text-sm">{label}</span>
-                        <span className="font-mono text-[11px] font-normal text-muted">{t('wave.example_prefix', { example })}</span>
-                      </span>
-                      <input
-                        name={key}
-                        type="text"
-                        inputMode="decimal"
-                        value={input[key]}
-                        onChange={(event) => update(key, event.target.value)}
-                        placeholder={example}
-                        autoComplete="off"
-                        spellCheck={false}
-                        className="w-full rounded-md border border-line bg-bg-2 px-2.5 py-2 font-mono text-sm text-ink outline-none focus:border-brand"
-                      />
-                      <span className="mt-1 block text-[11px] leading-snug text-muted">{where}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="space-y-3">
-                <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted">{t('wave.legend_equation')}</legend>
-                {equationFields.map(({ key, label, where, example }) => (
-                  <label key={key} className="block min-w-0">
-                    <span className="mb-1 flex items-baseline justify-between gap-2 text-xs font-semibold text-ink">
-                      <span className="font-mono text-sm">{label}</span>
-                      <span className="font-mono text-[11px] font-normal text-muted">{t('wave.example_prefix', { example })}</span>
-                    </span>
-                    <input
-                      name={key}
-                      type="text"
-                      value={input[key]}
-                      onChange={(event) => update(key, event.target.value)}
-                      placeholder={example}
-                      autoComplete="off"
-                      spellCheck={false}
-                      className="w-full rounded-md border border-line bg-bg-2 px-2.5 py-2 font-mono text-sm text-ink outline-none focus:border-brand"
-                    />
-                    <span className="mt-1 block text-[11px] leading-snug text-muted">{where}</span>
-                  </label>
-                ))}
-              </fieldset>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                <button
-                  type="submit"
-                  className="rounded-md bg-brand px-4 py-2 text-sm font-bold text-brand-ink hover:opacity-90"
-                >
-                  {t('wave.calculate')}
-                </button>
-                <button
-                  type="button"
-                  onClick={clearInputs}
-                  className="rounded-md border border-line bg-bg-2 px-4 py-2 text-sm font-semibold text-ink hover:border-brand"
-                >
-                  {t('wave.clear')}
-                </button>
-              </div>
-            </form>
-          </PsPanel>
-        </aside>
       </div>
     </div>
   );
