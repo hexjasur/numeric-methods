@@ -42,16 +42,22 @@ export interface WaveResult {
   sigma: number; // Courant number c·τ/h
   xs: number[];
   ts: number[];
-  layers: number[][]; // rows = time layers j = 0..m, cols = x_i
+  layers: number[][]; // explicit scheme; rows = time layers j = 0..m, cols = x_i
+  implicit: number[][]; // implicit scheme (θ = 1/4), same layout
   exact: number[][] | null;
   stable: boolean;
   cornerGaps: { left: number; right: number };
   firstStep: WaveStepRow[];
   errorFinal: number | null;
   errorAll: number | null;
+  implicitErrorFinal: number | null;
+  implicitErrorAll: number | null;
 }
 
 type Fn2 = (x: number, t: number) => number;
+
+// Implicit scheme weight θ = 1/4 (Newmark-type, unconditionally stable).
+const THETA = 0.25;
 
 function parseNumber(value: string, label: string): number {
   const parsed = Number(value);
@@ -135,25 +141,45 @@ export function solveWave(input: WaveInput): WaveResult {
     layers.push(next);
   }
 
+  // Implicit (closed) scheme with θ = 1/4 (second order, unconditionally stable):
+  // u^{j+1} − 2u^j + u^{j−1} = σ²θ·Δu^{j+1} + σ²(1−2θ)·Δu^j + σ²θ·Δu^{j−1} + τ²·f^j
+  // ⇒ −σ²θ·u_{i−1}^{j+1} + (1+2σ²θ)·u_i^{j+1} − σ²θ·u_{i+1}^{j+1} = RHS_i
+  const implicitLayers: number[][] = [layer0, layer1];
+  const diag = 1 + 2 * sigma2 * THETA;
+  const off = -sigma2 * THETA;
+  for (let j = 1; j < m; j += 1) {
+    const prev = implicitLayers[j - 1];
+    const cur = implicitLayers[j];
+    const next = new Array<number>(n + 1);
+    const tNext = ts[j + 1];
+    next[0] = psi1(a, tNext);
+    next[n] = psi2(b, tNext);
+    const size = n - 1;
+    const rhs = new Array<number>(size);
+    for (let i = 1; i < n; i += 1) {
+      const lapCur = cur[i + 1] - 2 * cur[i] + cur[i - 1];
+      const lapPrev = prev[i + 1] - 2 * prev[i] + prev[i - 1];
+      let d =
+        2 * cur[i] -
+        prev[i] +
+        sigma2 * (1 - 2 * THETA) * lapCur +
+        sigma2 * THETA * lapPrev +
+        tau2 * f(xs[i], ts[j]);
+      if (i === 1) d -= off * next[0];
+      if (i === n - 1) d -= off * next[n];
+      rhs[i - 1] = d;
+    }
+    const sol = solveTridiagonal(off, diag, off, rhs);
+    for (let i = 1; i < n; i += 1) next[i] = sol[i - 1];
+    implicitLayers.push(next);
+  }
+
   const exact = exactFn
     ? layers.map((_, j) => xs.map((x) => exactFn(x, ts[j])))
     : null;
 
-  let errorFinal: number | null = null;
-  let errorAll: number | null = null;
-  if (exact) {
-    let maxFinal = 0;
-    let maxAll = 0;
-    layers.forEach((layer, j) => {
-      layer.forEach((value, i) => {
-        const diff = Math.abs(value - exact[j][i]);
-        if (diff > maxAll) maxAll = diff;
-        if (j === m && diff > maxFinal) maxFinal = diff;
-      });
-    });
-    errorFinal = maxFinal;
-    errorAll = maxAll;
-  }
+  const explicitErr = measureError(layers, exact, m);
+  const implicitErr = measureError(implicitLayers, exact, m);
 
   return {
     c,
@@ -168,6 +194,7 @@ export function solveWave(input: WaveInput): WaveResult {
     xs,
     ts,
     layers,
+    implicit: implicitLayers,
     exact,
     stable: sigma <= 1 + 1e-12,
     cornerGaps: {
@@ -175,9 +202,47 @@ export function solveWave(input: WaveInput): WaveResult {
       right: phi1(b, 0) - psi2(b, 0),
     },
     firstStep,
-    errorFinal,
-    errorAll,
+    errorFinal: explicitErr.final,
+    errorAll: explicitErr.all,
+    implicitErrorFinal: implicitErr.final,
+    implicitErrorAll: implicitErr.all,
   };
+}
+
+// Thomas algorithm for a(sub) · x_{i−1} + b · x_i + c(sup) · x_{i+1} = d_i (constant coefficients).
+function solveTridiagonal(sub: number, diagonal: number, sup: number, d: number[]): number[] {
+  const size = d.length;
+  const cp = new Array<number>(size);
+  const dp = new Array<number>(size);
+  cp[0] = sup / diagonal;
+  dp[0] = d[0] / diagonal;
+  for (let k = 1; k < size; k += 1) {
+    const denom = diagonal - sub * cp[k - 1];
+    cp[k] = sup / denom;
+    dp[k] = (d[k] - sub * dp[k - 1]) / denom;
+  }
+  const x = new Array<number>(size);
+  x[size - 1] = dp[size - 1];
+  for (let k = size - 2; k >= 0; k -= 1) x[k] = dp[k] - cp[k] * x[k + 1];
+  return x;
+}
+
+function measureError(
+  layers: number[][],
+  exact: number[][] | null,
+  m: number,
+): { final: number | null; all: number | null } {
+  if (!exact) return { final: null, all: null };
+  let maxFinal = 0;
+  let maxAll = 0;
+  layers.forEach((layer, j) => {
+    layer.forEach((value, i) => {
+      const diff = Math.abs(value - exact[j][i]);
+      if (diff > maxAll) maxAll = diff;
+      if (j === m && diff > maxFinal) maxFinal = diff;
+    });
+  });
+  return { final: maxFinal, all: maxAll };
 }
 
 export const EMPTY_WAVE_INPUT: WaveInput = {

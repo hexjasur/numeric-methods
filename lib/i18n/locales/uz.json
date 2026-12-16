@@ -1339,6 +1339,15 @@
     "chart_exact": "aniq yechim",
     "chart_time": "Vaqt qatlami",
     "numeric_title": "Taqribiy (sonli) yechim: uᵢʲ",
-    "exact_title": "Aniq yechim: u(xᵢ, tⱼ)"
+    "exact_title": "Aniq yechim: u(xᵢ, tⱼ)",
+    "scheme_label": "Sxema tanlash",
+    "scheme_explicit": "Oshkor",
+    "scheme_implicit": "Oshkormas",
+    "explicit_title": "Oshkor sxema",
+    "implicit_title": "Oshkormas sxema (θ = 1/4)",
+    "implicit_desc": "Oshkormas sxemada yangi qatlam noma’lum bo‘lib, har qatlamda tridiagonal chiziqli sistema yechiladi. θ = 1/4 tanlanganda sxema ikkinchi tartibli aniqlikka ega va σ ning istalgan qiymatida barqaror.",
+    "implicit_note": "Har bir vaqt qatlamida chap tomondagi matritsa uch diagonalli; Tomas usuli bilan yechiladi. Chegaraviy shartlar o‘ng tomonga qo‘shiladi.",
+    "explicit_table_title": "Oshkor sxema — sonli yechim",
+    "implicit_table_title": "Oshkormas sxema — sonli yechim"
   }
 }
