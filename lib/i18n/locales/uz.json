@@ -1337,6 +1337,8 @@
     "chart_title": "u(x) profili",
     "chart_numeric": "sonli yechim",
     "chart_exact": "aniq yechim",
-    "chart_time": "Vaqt qatlami"
+    "chart_time": "Vaqt qatlami",
+    "numeric_title": "Taqribiy (sonli) yechim: uᵢʲ",
+    "exact_title": "Aniq yechim: u(xᵢ, tⱼ)"
   }
 }

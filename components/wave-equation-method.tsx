@@ -483,7 +483,14 @@ export function WaveEquationMethod() {
                 <div className="mb-4">
                   <WaveProfile result={result} t={t} />
                 </div>
-                <LayerTable xs={result.xs} ts={result.ts} layers={result.layers} title={t('wave.all_title')} />
+                {result.exact ? (
+                  <div className="space-y-4">
+                    <LayerTable xs={result.xs} ts={result.ts} layers={result.layers} title={t('wave.numeric_title')} />
+                    <LayerTable xs={result.xs} ts={result.ts} layers={result.exact} title={t('wave.exact_title')} />
+                  </div>
+                ) : (
+                  <LayerTable xs={result.xs} ts={result.ts} layers={result.layers} title={t('wave.all_title')} />
+                )}
               </PsPanel>
 
               {result.exact && result.errorFinal !== null && result.errorAll !== null && (

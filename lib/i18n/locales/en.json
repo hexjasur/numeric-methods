@@ -1337,6 +1337,8 @@
     "chart_title": "u(x) profile",
     "chart_numeric": "numerical",
     "chart_exact": "exact",
-    "chart_time": "Time layer"
+    "chart_time": "Time layer",
+    "numeric_title": "Approximate (numerical) solution: uᵢʲ",
+    "exact_title": "Exact solution: u(xᵢ, tⱼ)"
   }
 }
