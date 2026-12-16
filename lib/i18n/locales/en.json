@@ -1333,6 +1333,10 @@
     "note_first_order": "Note: layer 1 from u_t(x,0) is first-order accurate. For higher accuracy add τ²/2·(c²φ₁″ + f).",
     "warn_unstable": "σ = {sigma} > 1: the CFL condition is violated",
     "warn_corner_gap": "The initial and boundary conditions do not match at a corner",
-    "err_unknown": "Unknown error"
+    "err_unknown": "Unknown error",
+    "chart_title": "u(x) profile",
+    "chart_numeric": "numerical",
+    "chart_exact": "exact",
+    "chart_time": "Time layer"
   }
 }

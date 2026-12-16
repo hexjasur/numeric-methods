@@ -88,6 +88,88 @@ function StatBox({ label, tex, hint }: { label: string; tex: string; hint?: stri
   );
 }
 
+type Translate = ReturnType<typeof useI18n>['t'];
+
+// u(x) profile of one time layer: numerical (solid) and exact (dashed) when available.
+function WaveProfile({ result, t }: { result: WaveResult; t: Translate }) {
+  const [layer, setLayer] = useState(result.m);
+  const j = Math.min(layer, result.m);
+  const W = 640;
+  const H = 300;
+  const pad = { l: 56, r: 20, t: 18, b: 40 };
+  const numeric = result.layers[j];
+  const exactRow = result.exact ? result.exact[j] : null;
+  const values = [...numeric, ...(exactRow ?? [])].filter((v) => Number.isFinite(v));
+  let yMin = Math.min(...values, 0);
+  let yMax = Math.max(...values, 0);
+  if (yMax - yMin < 1e-9) { yMax += 1; yMin -= 1; }
+  const span = yMax - yMin;
+  yMin -= span * 0.08;
+  yMax += span * 0.08;
+  const xMin = result.a;
+  const xMax = result.b;
+  const px = (x: number) => pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r);
+  const py = (y: number) => pad.t + ((yMax - y) / (yMax - yMin)) * (H - pad.t - pad.b);
+  const path = (row: number[]) =>
+    row.map((y, i) => `${i === 0 ? 'M' : 'L'}${px(result.xs[i]).toFixed(2)},${py(y).toFixed(2)}`).join(' ');
+  const zeroY = py(0);
+  const ticksY = Array.from({ length: 5 }, (_, k) => yMin + ((yMax - yMin) * k) / 4);
+  const ticksX = Array.from({ length: 5 }, (_, k) => xMin + ((xMax - xMin) * k) / 4);
+
+  return (
+    <div className="rounded-lg border border-line bg-bg-2 p-3">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[.1em] text-muted">
+          {t('wave.chart_title')} · t = {fmt(result.ts[j])}
+        </span>
+        <div className="flex items-center gap-4 text-[11px] text-muted">
+          <span className="inline-flex items-center gap-1.5"><span className="inline-block h-0.5 w-5 bg-brand" />{t('wave.chart_numeric')}</span>
+          {exactRow && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block w-5 border-t-2 border-dashed border-cyan" />{t('wave.chart_exact')}
+            </span>
+          )}
+        </div>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={t('wave.chart_title')}>
+        {ticksY.map((y, k) => (
+          <g key={`y${k}`}>
+            <line x1={pad.l} x2={W - pad.r} y1={py(y)} y2={py(y)} className="stroke-line" strokeWidth={1} />
+            <text x={pad.l - 8} y={py(y) + 4} textAnchor="end" className="fill-muted" fontSize={11}>{fmt(y)}</text>
+          </g>
+        ))}
+        {ticksX.map((x, k) => (
+          <text key={`x${k}`} x={px(x)} y={H - pad.b + 18} textAnchor="middle" className="fill-muted" fontSize={11}>{fmt(x)}</text>
+        ))}
+        <line x1={pad.l} x2={W - pad.r} y1={zeroY} y2={zeroY} className="stroke-muted" strokeWidth={1} opacity={0.5} />
+        <line x1={pad.l} x2={pad.l} y1={pad.t} y2={H - pad.b} className="stroke-muted" strokeWidth={1} />
+        <path d={path(numeric)} fill="none" className="stroke-brand" strokeWidth={4} opacity={0.55} />
+        {numeric.map((y, i) => (
+          <circle key={i} cx={px(result.xs[i])} cy={py(y)} r={3} className="fill-brand" />
+        ))}
+        {exactRow && (
+          <path d={path(exactRow)} fill="none" className="stroke-cyan" strokeWidth={2} strokeDasharray="6 5" opacity={0.95} />
+        )}
+        <text x={W / 2} y={H - 4} textAnchor="middle" className="fill-muted" fontSize={12}>x</text>
+      </svg>
+      <label className="mt-3 flex items-center gap-3 text-xs text-muted">
+        <span className="shrink-0 font-mono">{t('wave.chart_time')}</span>
+        <input
+          type="range"
+          min={0}
+          max={result.m}
+          step={1}
+          value={j}
+          onChange={(event) => setLayer(Number(event.target.value))}
+          className="w-full accent-[var(--brand)]"
+          aria-label={t('wave.chart_time')}
+        />
+        <span className="w-20 shrink-0 text-right font-mono tabular-nums text-ink">j = {j}</span>
+      </label>
+    </div>
+  );
+}
+
 function Badge({ ok, okText, badText }: { ok: boolean; okText: string; badText: string }) {
   const cls = ok
     ? 'border-cyan/40 bg-cyan-soft text-cyan'
@@ -400,6 +482,9 @@ export function WaveEquationMethod() {
               <PsPanel>
                 <PsPanelHead eyebrow={t('wave.step4_eyebrow')} title={t('wave.step4_title')} idx="04" />
                 <p className="mb-4 text-sm leading-relaxed text-muted">{t('wave.step4_desc')}</p>
+                <div className="mb-4">
+                  <WaveProfile result={result} t={t} />
+                </div>
                 <LayerTable xs={result.xs} ts={result.ts} layers={result.layers} title={t('wave.all_title')} />
               </PsPanel>
 

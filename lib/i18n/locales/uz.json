@@ -1333,6 +1333,10 @@
     "note_first_order": "Eslatma: 1-qatlam u_t(x,0) shartidan birinchi tartibli aniqlikda olinadi. Aniqlikni oshirish uchun τ²/2·(c²φ₁″ + f) qo‘shiladi.",
     "warn_unstable": "σ = {sigma} > 1: CFL sharti buzilgan",
     "warn_corner_gap": "Burchakdagi boshlang‘ich va chegaraviy shartlar mos emas",
-    "err_unknown": "Noma’lum xato"
+    "err_unknown": "Noma’lum xato",
+    "chart_title": "u(x) profili",
+    "chart_numeric": "sonli yechim",
+    "chart_exact": "aniq yechim",
+    "chart_time": "Vaqt qatlami"
   }
 }
