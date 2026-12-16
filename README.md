@@ -34,9 +34,9 @@
 
 ## 📸 Screenshots
 
-| Dashboard | Heat Equation (English) | Heat Equation (Uzbek) |
+| Dashboard | Heat Equation (English) | Mobile (responsive) |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Heat Equation (English)" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="Heat Equation (Uzbek)" width="320"/> |
+| <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Heat Equation (English)" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="Dashboard (mobile)" width="150"/> <img src="docs/screenshots/mobile-heat.png" alt="Heat Equation (mobile)" width="150"/> |
 
 ---
 

@@ -35,9 +35,9 @@
 
 ## 📸 Skrinshotlar
 
-| Boshqaruv paneli | Issiqlik tenglamasi (English) | Issiqlik tenglamasi (O'zbekcha) |
+| Boshqaruv paneli | Issiqlik tenglamasi (English) | Mobil (responsive) |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="Boshqaruv paneli" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Issiqlik tenglamasi (English)" width="320"/> | <img src="docs/screenshots/heat-uz.png" alt="Issiqlik tenglamasi (O'zbekcha)" width="320"/> |
+| <img src="docs/screenshots/dashboard.png" alt="Boshqaruv paneli" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Issiqlik tenglamasi (English)" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="Boshqaruv paneli (mobil)" width="150"/> <img src="docs/screenshots/mobile-heat.png" alt="Issiqlik tenglamasi (mobil)" width="150"/> |
 
 ---
 
