@@ -24,6 +24,7 @@ import {
   type LucideIcon,
   Download,
   Box,
+  Waves,
 } from 'lucide-react';
 
 interface NavItem {
@@ -193,6 +194,12 @@ export function AppShell({
         icon: Thermometer,
         isNew: true,
       },
+      {
+        href: '/methods/wave',
+        label: t('nav.wave'),
+        icon: Waves,
+        isNew: true,
+      },
     ];
 
     const sortedMethods = [...methodItems].sort((a, b) => {
@@ -253,6 +260,8 @@ export function AppShell({
             ? t('nav.bvp')
           : pathname.startsWith('/methods/heat')
             ? t('nav.heat')
+          : pathname.startsWith('/methods/wave')
+            ? t('nav.wave')
           : pathname.startsWith('/methods/collocation')
             ? t('nav.collocation')
           : pathname.startsWith('/methods/galerkin')

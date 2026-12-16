@@ -12,6 +12,7 @@ import {
   Sigma,
   Spline,
   Thermometer,
+  Waves,
   Split,
   type LucideIcon,
 } from 'lucide-react';
@@ -238,6 +239,19 @@ const METHODS: MethodDef[] = [
     formulaTex: 'u_t = c^2 u_{xx} + f(x,t)',
     orderTex: 'O(\\tau + h^2)',
     icon: Thermometer,
+    accentClass: 'text-cyan bg-cyan-soft border-cyan/25',
+  },
+  {
+    id: 'wave',
+    code: '14 / PDE',
+    category: 'odes',
+    categoryKey: 'dashboard.cat_odes',
+    titleKey: 'nav.wave',
+    descKey: 'dashboard.desc_wave',
+    href: '/methods/wave',
+    formulaTex: 'u_{tt} = c^2 u_{xx} + f(x,t)',
+    orderTex: 'O(\\tau^2 + h^2)',
+    icon: Waves,
     accentClass: 'text-cyan bg-cyan-soft border-cyan/25',
   },
 ];
