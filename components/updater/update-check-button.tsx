@@ -1,13 +1,14 @@
 'use client';
 
 import { useI18n } from '@/components/i18n-provider';
+import { isNativeShell } from '@/lib/platform';
 import { useAppUpdate } from './update-context';
 import { RotateCw } from 'lucide-react';
 
 export function UpdateCheckButton() {
   const { t } = useI18n();
   const { isChecking, checkForUpdates } = useAppUpdate();
-  const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+  const isTauri = isNativeShell();
 
   const handleClick = () => {
     if (isTauri) {
