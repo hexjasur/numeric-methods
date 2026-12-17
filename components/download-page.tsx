@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Download, ExternalLink, Monitor, Smartphone, Apple, Terminal } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
-import { useIsTauri } from '@/lib/use-is-tauri';
+import { useIsNative } from '@/lib/platform/use-is-native';
 import { useRouter } from 'next/navigation';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import {
@@ -272,7 +272,7 @@ function DownloadPageContent() {
 
 // Store/download page is for the website only; the installed app must not offer re-download.
 export function DownloadPage() {
-  const isTauri = useIsTauri();
+  const isTauri = useIsNative();
   const router = useRouter();
   useEffect(() => {
     if (isTauri) router.replace('/');

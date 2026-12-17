@@ -38,14 +38,6 @@ interface NavItem {
   mobileHidden?: boolean;
 }
 
-async function openExternalLink(url: string): Promise<void> {
-  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
-    const { openUrl } = await import('@tauri-apps/plugin-opener');
-    await openUrl(url);
-    return;
-  }
-  window.open(url, '_blank', 'noopener,noreferrer');
-}
 import logo from '@/public/logo.webp';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LangToggle } from '@/components/lang-toggle';
@@ -53,7 +45,8 @@ import { useI18n } from '@/components/i18n-provider';
 import { UpdaterHost } from '@/components/updater/updater-host';
 import { UpdateProvider } from '@/components/updater/update-context';
 import { useWinterSeason } from '@/components/winter/use-winter-season';
-import { useIsTauri } from '@/lib/use-is-tauri';
+import { useIsNative } from '@/lib/platform/use-is-native';
+import { isNativeShell, openExternal } from '@/lib/platform';
 import { UpdateCheckButton } from '@/components/updater/update-check-button';
 import { BackToTop } from '@/components/back-to-top';
 import { BottomDeck } from '@/components/bottom-deck';
@@ -66,7 +59,7 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState('');
   const winter = useWinterSeason();
-  const isTauri = useIsTauri();
+  const isTauri = useIsNative();
   const { t } = useI18n();
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
 
@@ -417,9 +410,9 @@ export function AppShell({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(event) => {
-                if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+                if (isNativeShell()) {
                   event.preventDefault();
-                  void openExternalLink('https://v2.sonli-usullar.uz');
+                  void openExternal('https://v2.sonli-usullar.uz');
                 }
               }}
               className="group flex items-center justify-between min-h-[42px] px-3 rounded-lg border border-line bg-bg-2/50 text-muted hover:text-ink hover:border-brand/40 hover:bg-brand-soft/40 transition-all text-[13px] font-semibold w-full min-w-0 overflow-hidden"
@@ -495,9 +488,9 @@ export function AppShell({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(event) => {
-                if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+                if (isNativeShell()) {
                   event.preventDefault();
-                  void openExternalLink('https://v2.sonli-usullar.uz');
+                  void openExternal('https://v2.sonli-usullar.uz');
                 }
               }}
               className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg border border-line bg-panel text-muted hover:text-ink hover:border-brand/40 hover:bg-brand-soft/40 font-mono text-[12px] font-semibold transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)]"

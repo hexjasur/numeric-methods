@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useI18n } from '@/components/i18n-provider';
 import { checkForAppUpdates, type UpdateInfo } from '@/lib/updater';
+import { isNativeShell, openExternal } from '@/lib/platform';
 import packageJson from '@/package.json';
 
 interface UpdateContextType {
@@ -128,7 +129,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
   }, [checkForUpdates]);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !('__TAURI_INTERNALS__' in window)) {
+    if (!isNativeShell()) {
       return;
     }
 
@@ -215,14 +216,13 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    if (updateInfo.isAndroid && '__TAURI_INTERNALS__' in window) {
+    if (updateInfo.isAndroid && isNativeShell()) {
       if (!updateInfo.downloadUrl) {
         showToast(t('updater.android_download_failed'));
         return;
       }
 
       try {
-        const { openUrl } = await import('@tauri-apps/plugin-opener');
         const downloadUrl = new URL(updateInfo.downloadUrl);
         if (
           downloadUrl.protocol !== 'https:' ||
@@ -230,7 +230,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
         ) {
           throw new Error('Unexpected APK download URL host.');
         }
-        await openUrl(downloadUrl.toString());
+        await openExternal(downloadUrl.toString());
         showToast(t('updater.android_download_opened'));
       } catch (error) {
         console.error('Could not open the Android APK download:', error);
