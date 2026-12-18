@@ -29,7 +29,6 @@ import {
 } from '@/lib/runge-kutta';
 import { ResultActions } from '@/components/ui/result-actions';
 import { ODEParameterForm } from '@/components/ode-parameter-form';
-import { RK4StepWalkthrough } from '@/components/runge-kutta/step-walkthrough';
 
 const initialInputs = {
   expression: 'x^2 + y',
@@ -43,8 +42,6 @@ const formula = katex.renderToString(
   { throwOnError: false, displayMode: true },
 );
 const number = (value: number) => value.toFixed(6);
-
-const SLOPE_LABELS = { k0: 'k₀', k1: 'k₁', k2: 'k₂', k3: 'k₃' } as const;
 
 function MathFormula({ html }: { html: string }) {
   return (
@@ -146,20 +143,6 @@ export function RungeKuttaMethod() {
                 {t('rk4.formulas')}
               </p>
               <MathFormula html={formula} />
-              <ul className="mt-3 space-y-1.5 text-xs text-ink-2">
-                {(['k0', 'k1', 'k2', 'k3'] as const).map((label) => (
-                  <li key={label}>
-                    <span className="font-mono font-semibold text-brand">
-                      {SLOPE_LABELS[label]}
-                    </span>{' '}
-                    — {t(`rk4.hint_${label}`)}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 rounded-lg border border-cyan/20 bg-cyan-soft px-3 py-2.5 text-xs text-ink-2">
-                <p className="font-bold text-ink">{t('rk4.why_div_title')}</p>
-                <p className="mt-1 leading-relaxed">{t('rk4.why_div_body')}</p>
-              </div>
             </div>
           </PsPanel>
         </div>
@@ -296,25 +279,11 @@ export function RungeKuttaMethod() {
             </div>
           </PsPanel>
 
-          {rows.length > 0 && (
-            <PsPanel>
-              <PsPanelHead
-                eyebrow="CALCULATION / STEP BY STEP"
-                title={t('rk4.walk_title')}
-                idx="04"
-              />
-              <RK4StepWalkthrough
-                rows={rows}
-                expression={calculationInputs.expression}
-              />
-            </PsPanel>
-          )}
-
           <PsPanel>
             <PsPanelHead
               eyebrow="RESULTS / STEP TABLE"
               title={t('rk4.table_title')}
-              idx="05"
+              idx="04"
             />
             {rows.length > 0 ? (
               <div className="overflow-x-auto">

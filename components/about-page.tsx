@@ -4,12 +4,20 @@ import { ArrowUpRight, Atom, Binary, Calculator, CheckCircle2, Code2, Cpu, Exter
 import Link from 'next/link';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { useI18n } from '@/components/i18n-provider';
-import { useIsNative } from '@/lib/platform/use-is-native';
-import { isNativeShell, openExternal } from '@/lib/platform';
+import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
 
+async function openExternalLink(url: string): Promise<void> {
+  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+    const { openUrl } = await import('@tauri-apps/plugin-opener');
+    await openUrl(url);
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
 export function AboutPage() {
-  const isTauri = useIsNative();
+  const isTauri = useIsTauri();
   const { t } = useI18n();
 
   const features = [
@@ -216,9 +224,9 @@ export function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(event) => {
-                  if (isNativeShell()) {
+                  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
                     event.preventDefault();
-                    void openExternal('https://t.me/KanYonA');
+                    void openExternalLink('https://t.me/KanYonA');
                   }
                 }}
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-all"
@@ -243,9 +251,9 @@ export function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(event) => {
-                  if (isNativeShell()) {
+                  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
                     event.preventDefault();
-                    void openExternal('https://github.com/hexjasur');
+                    void openExternalLink('https://github.com/hexjasur');
                   }
                 }}
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-all"
@@ -355,9 +363,9 @@ export function AboutPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(event) => {
-                      if (isNativeShell()) {
+                      if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
                         event.preventDefault();
-                        void openExternal(h.link);
+                        void openExternalLink(h.link);
                       }
                     }}
                     className="inline-flex items-center gap-1 font-mono text-xs text-cyan hover:underline"

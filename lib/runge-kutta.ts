@@ -1,28 +1,13 @@
 import { compileMath } from '@/lib/math';
 
-/** One slope evaluation inside a step: where f was evaluated and what it returned. */
-export interface RK4Stage {
-  label: 'k0' | 'k1' | 'k2' | 'k3';
-  /** Argument x at which f was evaluated. */
-  x: number;
-  /** Argument y at which f was evaluated. */
-  y: number;
-  /** Value of f(x, y) at this stage. The increment is k = h * slope. */
-  slope: number;
-}
-
 export interface RK4Result {
   step: number;
   x: number;
   y: number;
-  /** Actual step size used for this row (the last step may be shorter than h). */
-  h: number;
   k0: number;
   k1: number;
   k2: number;
   k3: number;
-  /** Four stages that produced k0..k3. Empty on the final row, where no step is taken. */
-  stages: RK4Stage[];
 }
 
 export interface RK4Options {
@@ -66,26 +51,12 @@ export function calculateRK4(expression: string, { x0, y0, xEnd, h }: RK4Options
     let k1 = 0;
     let k2 = 0;
     let k3 = 0;
-    const stages: RK4Stage[] = [];
 
     if (i < stepCount && stepSize > 0) {
-      const xMid = x + stepSize / 2;
-
-      const s0 = evaluate(x, y);
-      k0 = stepSize * s0;
-      stages.push({ label: 'k0', x, y, slope: s0 });
-
-      const s1 = evaluate(xMid, y + k0 / 2);
-      k1 = stepSize * s1;
-      stages.push({ label: 'k1', x: xMid, y: y + k0 / 2, slope: s1 });
-
-      const s2 = evaluate(xMid, y + k1 / 2);
-      k2 = stepSize * s2;
-      stages.push({ label: 'k2', x: xMid, y: y + k1 / 2, slope: s2 });
-
-      const s3 = evaluate(x + stepSize, y + k2);
-      k3 = stepSize * s3;
-      stages.push({ label: 'k3', x: x + stepSize, y: y + k2, slope: s3 });
+      k0 = stepSize * evaluate(x, y);
+      k1 = stepSize * evaluate(x + stepSize / 2, y + k0 / 2);
+      k2 = stepSize * evaluate(x + stepSize / 2, y + k1 / 2);
+      k3 = stepSize * evaluate(x + stepSize, y + k2);
     }
 
     if (![y, k0, k1, k2, k3].every(Number.isFinite)) {
@@ -96,12 +67,10 @@ export function calculateRK4(expression: string, { x0, y0, xEnd, h }: RK4Options
       step: i,
       x: Number(x.toFixed(8)),
       y: Number(y.toFixed(10)),
-      h: Number(stepSize.toFixed(10)),
       k0: Number(k0.toFixed(10)),
       k1: Number(k1.toFixed(10)),
       k2: Number(k2.toFixed(10)),
       k3: Number(k3.toFixed(10)),
-      stages,
     });
 
     if (i < stepCount) {
