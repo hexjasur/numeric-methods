@@ -1,5 +1,4 @@
 import packageJson from '@/package.json';
-import { isAndroidUserAgent, isNativeShell, isWindowsUserAgent } from '@/lib/platform';
 
 export interface GitHubAsset {
   name: string;
@@ -52,9 +51,9 @@ export async function checkForAppUpdates(): Promise<UpdateInfo | null> {
   const currentVersion = packageJson.version;
 
   // Platform detection
-  const isAndroid = isAndroidUserAgent();
-  const isWindows = isWindowsUserAgent();
-  const isTauri = isNativeShell();
+  const isAndroid = typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
+  const isWindows = typeof navigator !== 'undefined' && /windows/i.test(navigator.userAgent);
+  const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
   const isTauriDesktop = isTauri && !isAndroid;
 
   try {

@@ -92,30 +92,9 @@ jobs:
         run: echo "name=$(printf '%s' "$BRANCH" | tr -c 'A-Za-z0-9._-' '-')" >> "$GITHUB_OUTPUT"
 
       - name: Upload APK
-        id: upload
         uses: actions/upload-artifact@v4
         with:
           name: numeric-methods-test-${{ steps.safe.outputs.name }}-${{ github.run_number }}
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
           retention-days: 14
-
-      - name: Publish download link in run summary
-        env:
-          BRANCH: ${{ inputs.branch }}
-          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
-          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          {
-            echo "## Test APK is ready"
-            echo ""
-            echo "- Branch: \`$BRANCH\`"
-            echo "- Download (sign in to GitHub required): $ARTIFACT_URL"
-            echo "- Artifact ID: \`$ARTIFACT_ID\`"
-            echo "- Run: $RUN_URL"
-            echo ""
-            echo "The APK is inside the artifact zip. Retention: 14 days."
-          } >> "$GITHUB_STEP_SUMMARY"
-          echo "::notice title=Test APK::$ARTIFACT_URL"
-

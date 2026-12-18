@@ -2,12 +2,15 @@
 
 import React from 'react';
 
-import { isNativeShell, openExternal } from '@/lib/platform';
-
 async function openReleaseLink(url: string): Promise<void> {
   const parsed = new URL(url);
   if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com') return;
-  await openExternal(parsed.toString());
+  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+    const { openUrl } = await import('@tauri-apps/plugin-opener');
+    await openUrl(parsed.toString());
+    return;
+  }
+  window.open(parsed.toString(), '_blank', 'noopener,noreferrer');
 }
 
 interface MarkdownViewerProps {
@@ -50,7 +53,7 @@ export function MarkdownViewer({ content }: MarkdownViewerProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => {
-              if (isNativeShell()) {
+              if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
                 event.preventDefault();
                 void openReleaseLink(url);
               }

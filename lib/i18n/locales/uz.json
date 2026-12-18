@@ -817,21 +817,7 @@
     "exact_value": "aniq",
     "exact_description": "Kiritilgan birinçi tartibli differensial tenglama va boşlanğiç şartdan analitik çiqarildi.",
     "exact_col": "y aniq",
-    "error_col": "|xatolik|",
-    "hint_k0": "boshlang'ich nuqtadagi qiyalik × h",
-    "hint_k1": "o'rta nuqtadagi qiyalik; y ni k₀/2 ga siljitib olinadi, × h",
-    "hint_k2": "o'rta nuqtadagi qiyalik; y ni k₁/2 ga siljitib olinadi, × h",
-    "hint_k3": "oxirgi nuqtadagi qiyalik; y ni k₂ ga siljitib olinadi, × h",
-    "why_div_title": "Nega 6 ga bo'linadi?",
-    "why_div_body": "k₁ va k₂ ikki marta hisobga kiradi, k₀ va k₃ bir marta. Og'irliklar 1 + 2 + 2 + 1 = 6 ga teng. Shuning uchun (k₀ + 2k₁ + 2k₂ + k₃) / 6 — to'rtta qiyalikning o'rtacha qiymati. Bu kasr emas, oddiy o'rtacha: og'irliklar 1/6, 2/6, 2/6, 1/6 va ularning yig'indisi 1.",
-    "walk_title": "Qadamma-qadam hisob",
-    "walk_intro": "Quyida jadvaldagi har bir qator qanday hisoblanganini ko'rasiz. Qadam raqami i jadvaldagi i ustuniga mos keladi.",
-    "walk_step_title": "i = {i}:  x = {x},  y = {y}",
-    "walk_update_title": "Keyingi qadam",
-    "walk_copy": "Daftarga nusxa olish",
-    "walk_copied": "Nusxa olindi",
-    "walk_last": "Oxirgi qator: yakuniy nuqta. Undan keyin qadam olinmaydi.",
-    "walk_more": "Ekranda birinchi 100 qadam ko'rsatilgan, qolgan {count} tasi nusxa olishda kiradi."
+    "error_col": "|xatolik|"
   },
   "not_found": {
     "eyebrow": "ERR // 404 - SAHIFA TOPILMADI",

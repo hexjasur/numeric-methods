@@ -817,21 +817,7 @@
     "exact_value": "exact",
     "exact_description": "Symbolically derived from the entered first-order differential equation and initial condition.",
     "exact_col": "y exact",
-    "error_col": "|error|",
-    "hint_k0": "slope at the starting point × h",
-    "hint_k1": "slope at the midpoint; y is moved by k₀/2 first, × h",
-    "hint_k2": "slope at the midpoint; y is moved by k₁/2 first, × h",
-    "hint_k3": "slope at the end point; y is moved by k₂ first, × h",
-    "why_div_title": "Why divide by 6?",
-    "why_div_body": "k₁ and k₂ count twice, k₀ and k₃ once. The weights 1 + 2 + 2 + 1 add up to 6. So (k₀ + 2k₁ + 2k₂ + k₃) / 6 is a weighted average of four slopes. It is a plain average, not a fraction you need to simplify: the weights 1/6, 2/6, 2/6, 1/6 sum to 1.",
-    "walk_title": "Step-by-step calculation",
-    "walk_intro": "Each row of the table is worked out below. The step number i matches the i column in the table.",
-    "walk_step_title": "i = {i}:  x = {x},  y = {y}",
-    "walk_update_title": "Next step",
-    "walk_copy": "Copy for notebook",
-    "walk_copied": "Copied",
-    "walk_last": "Last row: the final point. No further step is taken.",
-    "walk_more": "The first 100 steps are shown on screen. The remaining {count} are included when you copy."
+    "error_col": "|error|"
   },
   "not_found": {
     "eyebrow": "ERR // 404 - PAGE NOT FOUND",
