@@ -248,16 +248,16 @@ function DownloadPageContent() {
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2.5 text-xs">
                         <span
                           className={`inline-flex items-center gap-1.5 font-mono font-semibold ${
-                            entry.malicious > 0 ? 'text-neg' : 'text-pos'
+                            entry.detected > 0 ? 'text-neg' : 'text-pos'
                           }`}
                         >
                           <span
                             className={`inline-block h-2 w-2 rounded-full ${
-                              entry.malicious > 0 ? 'bg-neg' : 'bg-pos'
+                              entry.detected > 0 ? 'bg-neg' : 'bg-pos'
                             }`}
                           />
-                          {entry.malicious}/{entry.total} ·{' '}
-                          {entry.malicious > 0 ? t('download.scan_flagged') : t('download.scan_clean')}
+                          {entry.detected}/{entry.total} ·{' '}
+                          {entry.detected > 0 ? t('download.scan_flagged') : t('download.scan_clean')}
                         </span>
                         <div className="flex items-center gap-3">
                           <button
