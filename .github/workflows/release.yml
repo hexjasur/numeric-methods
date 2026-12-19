@@ -418,6 +418,8 @@ jobs:
         run: |
           report="$RUNNER_TEMP/security.json"
           cp security.json "$report"
+          # Untracked copy would block checkout of security-reports, which tracks the same file.
+          rm -f security.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           gh auth setup-git
