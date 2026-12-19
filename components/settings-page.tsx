@@ -140,7 +140,7 @@ export function SettingsPage() {
   ];
 
   const localeOptions: SegmentOption<Locale>[] = [
-    { value: 'uz', label: 'O‘ZB' },
+    { value: 'uz', label: 'ÖZB' },
     { value: 'ru', label: 'RUS' },
     { value: 'en', label: 'ENG' },
   ];

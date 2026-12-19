@@ -136,6 +136,15 @@ chore(deps): bump modern-screenshot to 4.7.0 ➕
 refactor(plot): extract QuadraturePlot into shared integration component ♻️
 ```
 
+## Uzbek Alphabet (Law No. OʻRQ-1184)
+
+All Uzbek-language UI copy, labels, and documentation must follow Uzbekistan's updated Latin-based Uzbek alphabet (signed into law on October 21, 2026, Law No. OʻRQ-1184):
+
+- `Oʻ oʻ` → `Ö ö` (e.g. `Oʻzbekiston` → `Özbekiston`, `ÖZB`)
+- `Gʻ gʻ` → `Ğ ğ` (e.g. `bogʻ` → `boğ`, `togʻ` → `toğ`)
+- `Sh sh` → `Ş ş` (e.g. `shahar` → `şahar`, `Toshkent` → `Toşkent`)
+- `Ch ch` → `Ç ç` (e.g. `choy` → `çoy`, `Chorvoq` → `Çorvoq`)
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ### Pull request descriptions

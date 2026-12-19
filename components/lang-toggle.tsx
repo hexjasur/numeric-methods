@@ -20,7 +20,7 @@ export function LangToggle() {
   }, []);
 
   const options: { value: Locale; label: string }[] = [
-    { value: 'uz', label: 'O‘ZB' },
+    { value: 'uz', label: 'ÖZB' },
     { value: 'ru', label: 'RUS' },
     { value: 'en', label: 'ENG' },
   ];
