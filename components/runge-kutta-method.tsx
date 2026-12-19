@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useScrollToResult } from '@/components/ui/use-scroll-to-result';
 import katex from 'katex';
-import { Activity } from 'lucide-react';
+import { Activity, BookOpen, ChevronDown } from 'lucide-react';
 import {
   CartesianGrid,
   Legend,
@@ -119,8 +119,8 @@ export function RungeKuttaMethod() {
         conditionSub={t('rk4.condition')}
       />
 
-      <div className="grid grid-cols-1 items-start gap-4.5 lg:grid-cols-[minmax(280px,.7fr)_minmax(0,1.3fr)]">
-        <div className="min-w-0 lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
+      <div className="min-w-0 space-y-[18px]">
+        <aside className="mx-auto w-full min-w-0 max-w-3xl space-y-[18px]">
           <PsPanel>
             <PsPanelHead
               eyebrow="INPUT / PARAMETERS"
@@ -145,9 +145,9 @@ export function RungeKuttaMethod() {
               <MathFormula html={formula} />
             </div>
           </PsPanel>
-        </div>
+        </aside>
 
-        <div ref={resultRef} className="scroll-mt-24 space-y-[18px]">
+        <div ref={resultRef} className="min-w-0 scroll-mt-24 space-y-[18px]">
           <PsPanel>
             <PsPanelHead
               eyebrow="ANALYTIC / EXACT"
@@ -375,6 +375,89 @@ export function RungeKuttaMethod() {
               </p>
             )}
           </PsPanel>
+
+          {rows.length > 1 && (
+            <PsPanel>
+              <PsPanelHead
+                eyebrow="STEP-BY-STEP / DERIVATION"
+                title="Qadamma-qadam yechim va izohlar"
+                idx="05"
+              />
+              <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-cyan/25 bg-cyan-soft px-3.5 py-2.5 text-xs leading-relaxed text-ink-2">
+                <BookOpen size={15} className="mt-0.5 shrink-0 text-cyan" aria-hidden="true" />
+                <p>
+                  Har bir qadamda funksiya qiyaligi to‘rt nuqtada baholanadi:{' '}
+                  <strong className="font-mono text-ink">k₀</strong> — boshlanishda,{' '}
+                  <strong className="font-mono text-ink">k₁</strong> va{' '}
+                  <strong className="font-mono text-ink">k₂</strong> — oraliq o‘rtasida,{' '}
+                  <strong className="font-mono text-ink">k₃</strong> — qadam oxirida.
+                  So‘ngra ular <strong className="font-mono text-ink">1 : 2 : 2 : 1</strong>{' '}
+                  vaznlar bilan o‘rtachalanib, keyingi <strong className="font-mono text-ink">yᵢ₊₁</strong> qiymati topiladi.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {rows.slice(0, Math.min(rows.length - 1, 20)).map((row, idx) => {
+                  const next = rows[idx + 1];
+                  const hStep = Number((next.x - row.x).toFixed(8));
+                  const xMid = Number((row.x + hStep / 2).toFixed(6));
+                  const yMid0 = Number((row.y + row.k0 / 2).toFixed(6));
+                  const yMid1 = Number((row.y + row.k1 / 2).toFixed(6));
+                  const xEndStep = Number((row.x + hStep).toFixed(6));
+                  const yEndStep = Number((row.y + row.k2).toFixed(6));
+                  const weightedSum = Number(
+                    ((row.k0 + 2 * row.k1 + 2 * row.k2 + row.k3) / 6).toFixed(6),
+                  );
+
+                  const stepTex = String.raw`\begin{aligned}
+k_0 &= ${hStep} \cdot f(${row.x.toFixed(4)},\, ${row.y.toFixed(6)}) = ${row.k0.toFixed(6)} \\
+k_1 &= ${hStep} \cdot f(${xMid},\, ${yMid0}) = ${row.k1.toFixed(6)} \\
+k_2 &= ${hStep} \cdot f(${xMid},\, ${yMid1}) = ${row.k2.toFixed(6)} \\
+k_3 &= ${hStep} \cdot f(${xEndStep},\, ${yEndStep}) = ${row.k3.toFixed(6)} \\
+y_{${idx + 1}} &= ${row.y.toFixed(6)} + \frac{${row.k0.toFixed(6)} + 2(${row.k1.toFixed(6)}) + 2(${row.k2.toFixed(6)}) + ${row.k3.toFixed(6)}}{6} = ${row.y.toFixed(6)} + ${weightedSum} = \mathbf{${next.y.toFixed(6)}}
+\end{aligned}`;
+
+                  return (
+                    <details
+                      key={row.step}
+                      open={idx === 0}
+                      className="group rounded-xl border border-line bg-bg-2/60 transition-colors open:border-brand/35 open:bg-bg-2"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex h-6 items-center rounded-md border border-brand/30 bg-brand-soft px-2 font-mono text-xs font-bold text-brand">
+                            Qadam {idx + 1}
+                          </span>
+                          <span className="font-mono text-xs text-muted">
+                            x_{idx} = {row.x.toFixed(4)} → x_{idx + 1} = {next.x.toFixed(4)}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-mono text-xs font-semibold text-cyan">
+                            y_{idx + 1} ≈ {next.y.toFixed(6)}
+                          </span>
+                          <ChevronDown
+                            size={16}
+                            className="shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </summary>
+                      <div className="border-t border-line px-4 py-3">
+                        <MathFormula html={safeMathMarkup(stepTex)} />
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+
+              {rows.length - 1 > 20 && (
+                <p className="mt-3 text-center text-xs text-muted">
+                  Dastlabki 20 ta qadam ko‘rsatilmoqda (jami {rows.length - 1} ta qadam).
+                </p>
+              )}
+            </PsPanel>
+          )}
         </div>
       </div>
     </div>

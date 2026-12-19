@@ -299,6 +299,51 @@ export function BisectionMethod() {
               </article>
             ))}
           </PsPanel>
+
+          {result && result.steps.length > 0 && (
+            <PsPanel>
+              <PsPanelHead eyebrow="RESULTS / STEP TABLE" title={t('bisection.table_title')} idx="04" />
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                  <thead className="bg-bg-2 text-xs uppercase tracking-wide text-muted">
+                    <tr>
+                      {['n', 'a', 'b', 'c = (a+b)/2', 'f(a)', 'f(b)', 'f(c)', '|b - a|'].map((heading) => (
+                        <th key={heading} className="border-b border-line px-3 py-3 font-semibold">
+                          {heading}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.steps.map((step) => (
+                      <tr
+                        key={step.iteration}
+                        className={`border-b border-line last:border-0 hover:bg-bg-2/70 ${
+                          step.done ? 'bg-brand-soft/40 font-semibold' : ''
+                        }`}
+                      >
+                        <td className="px-3 py-2.5 font-mono text-muted">{step.iteration}</td>
+                        <td className="px-3 py-2.5 font-mono">{formatFixed(step.a)}</td>
+                        <td className="px-3 py-2.5 font-mono">{formatFixed(step.b)}</td>
+                        <td className="px-3 py-2.5 font-mono font-semibold text-brand">{formatFixed(step.c)}</td>
+                        <td className={`px-3 py-2.5 font-mono text-xs ${sign(step.fa)}`}>{formatFixed(step.fa)}</td>
+                        <td className={`px-3 py-2.5 font-mono text-xs ${sign(step.fb)}`}>{formatFixed(step.fb)}</td>
+                        <td className={`px-3 py-2.5 font-mono text-xs ${sign(step.fc)}`}>{formatFixed(step.fc, 8)}</td>
+                        <td className="px-3 py-2.5 font-mono text-xs text-muted">{formatFixed(Math.abs(step.b - step.a))}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 rounded-lg border border-cyan/20 bg-cyan-soft px-3 py-2 text-sm text-ink-2">
+                {t('bisection.final_root')}:{' '}
+                <strong className="font-mono text-brand">x ≈ {formatFixed(result.root, 8)}</strong>
+                <span className="ml-2 font-mono text-xs text-muted">
+                  ({result.steps.length} {t('bisection.iterations_label')})
+                </span>
+              </p>
+            </PsPanel>
+          )}
         </div>
       </div>
 

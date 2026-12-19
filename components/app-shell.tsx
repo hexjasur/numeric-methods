@@ -110,6 +110,7 @@ export function AppShell({
         href: '/3d',
         label: t('nav.surface3d'),
         icon: Box,
+        isTest: true,
       },
     ];
 
@@ -390,9 +391,14 @@ export function AppShell({
                   />
                   <span className="flex-1 min-w-0 truncate pr-1">{item.label}</span>
                   <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                    {item.isTest && (
+                      <span className="font-mono text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-cyan/15 text-cyan border border-cyan/30 shrink-0 tracking-wider uppercase">
+                        test
+                      </span>
+                    )}
                     {item.isNew && (
                       <span className="font-mono text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-brand/15 text-brand border border-brand/30 shrink-0 tracking-wider">
-                        NEW
+                        S2
                       </span>
                     )}
                     <em

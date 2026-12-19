@@ -173,8 +173,12 @@ export function AboutPage() {
 
       <PsHero
         eyebrow={t('about.hero_eyebrow')}
-        title={<>{t('about.hero_title')} <em>{t('about.hero_titleHighlight')}</em></>}
-        titleHighlight=""
+        title={t('about.hero_title')}
+        titleHighlight={
+          <span className="bg-gradient-to-r from-brand via-cyan to-brand bg-clip-text text-transparent underline decoration-brand/40 decoration-2 underline-offset-4">
+            {t('about.hero_titleHighlight')}
+          </span>
+        }
         lead={t('about.hero_lead')}
       />
 

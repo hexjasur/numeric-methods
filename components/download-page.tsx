@@ -219,26 +219,65 @@ function DownloadPageContent() {
               {PLATFORMS.map((p) => {
                 const Icon = ICONS[p.id];
                 const asset = assets?.[p.id] ?? null;
+                const scanItem = scanned.find((s) => s.label === p.label);
+                const entry = scanItem?.entry ?? null;
                 return (
-                  <div key={p.id} className="flex min-w-0 items-center justify-between gap-3 rounded-[10px] border border-line bg-bg-2 p-4">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <Icon size={20} className="shrink-0 text-cyan" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <b className="block text-sm text-ink">{p.label}</b>
-                        <small className="block truncate font-mono text-xs text-muted">
-                          {asset ? asset.name : t('download.not_available')}
-                        </small>
+                  <div key={p.id} className="flex min-w-0 flex-col justify-between rounded-[10px] border border-line bg-bg-2 p-4">
+                    <div className="flex min-w-0 items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <Icon size={20} className="shrink-0 text-cyan" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <b className="block text-sm text-ink">{p.label}</b>
+                          <small className="block truncate font-mono text-xs text-muted">
+                            {asset ? asset.name : t('download.not_available')}
+                          </small>
+                        </div>
                       </div>
+                      {asset && (
+                        <a
+                          href={asset.browser_download_url}
+                          download
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-line-2 px-3 py-1.5 text-sm font-semibold text-ink hover:border-brand hover:text-brand"
+                        >
+                          <Download size={14} aria-hidden="true" />
+                          {t('download.download_short')}
+                        </a>
+                      )}
                     </div>
-                    {asset && (
-                      <a
-                        href={asset.browser_download_url}
-                        download
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-line-2 px-3 py-1.5 text-sm font-semibold text-ink hover:border-brand hover:text-brand"
-                      >
-                        <Download size={14} aria-hidden="true" />
-                        {t('download.download_short')}
-                      </a>
+                    {entry && (
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2.5 text-xs">
+                        <span
+                          className={`inline-flex items-center gap-1.5 font-mono font-semibold ${
+                            entry.malicious > 0 ? 'text-neg' : 'text-pos'
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-2 w-2 rounded-full ${
+                              entry.malicious > 0 ? 'bg-neg' : 'bg-pos'
+                            }`}
+                          />
+                          {entry.malicious}/{entry.total} ·{' '}
+                          {entry.malicious > 0 ? t('download.scan_flagged') : t('download.scan_clean')}
+                        </span>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => navigator.clipboard.writeText(entry.sha256)}
+                            title={entry.sha256}
+                            className="font-mono text-[11px] font-semibold text-brand hover:underline cursor-pointer"
+                          >
+                            {t('download.copy_sha256')}
+                          </button>
+                          <a
+                            href={entry.reportUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-semibold text-cyan hover:underline"
+                          >
+                            VirusTotal ↗
+                          </a>
+                        </div>
+                      </div>
                     )}
                   </div>
                 );
@@ -254,18 +293,6 @@ function DownloadPageContent() {
           </div>
         )}
       </PsPanel>
-
-      {scanned.length > 0 && (
-        <PsPanel className="mt-[18px]">
-          <PsPanelHead eyebrow={t('download.security_eyebrow')} title={t('download.security_title')} idx="02" />
-          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
-            {scanned.map(({ label, entry }) => (
-              <ScanCard key={entry.name} entry={entry} platformLabel={label} />
-            ))}
-          </div>
-          <p className="mt-4 text-xs leading-relaxed text-muted">{t('download.security_note')}</p>
-        </PsPanel>
-      )}
     </div>
   );
 }
