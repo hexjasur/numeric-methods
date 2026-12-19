@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.12.1](https://github.com/hexjasur/numeric-methods/compare/v3.12.0...v3.12.1) (2026-12-19)
+
+
+### 🐛 Bug Fixes
+
+* **ci:** clear untracked security.json before switching to security-reports 🔧 ([ef87064](https://github.com/hexjasur/numeric-methods/commit/ef870643c8b402065439429d6c59f740d4bdce42))
+
 ## [3.12.0](https://github.com/hexjasur/numeric-methods/compare/v3.11.0...v3.12.0) (2026-12-19)
 
 
