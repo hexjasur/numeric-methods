@@ -34,6 +34,8 @@ interface NavItem {
   code?: string;
   icon: LucideIcon;
   isNew?: boolean;
+  /** Marks an experimental page with a "test" badge. */
+  isTest?: boolean;
   /** Hidden in the mobile sheet because the bottom deck already links to it. */
   mobileHidden?: boolean;
 }
