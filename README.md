@@ -9,7 +9,7 @@
 <h1 align="center">Numeric Methods <sup>v3</sup></h1>
 
 <p align="center">
-  <strong>A modern cross-platform application for interactive and step-by-step exploration of numerical methods.</strong>
+  <strong>A modern cross-platform application for interactive and step-by-step exploration of numerical methods in applied mathematics.</strong>
 </p>
 
 <p align="center">
@@ -77,7 +77,7 @@ Instant access without installation:
 
 ## 🧮 Implemented Numerical Methods
 
-The application includes 11 fundamental computational algorithms divided into 6 academic categories:
+The application includes 11 fundamental applied-mathematics algorithms divided into 6 academic categories:
 
 ### 1. Algebraic & Transcendental Equations
 - **Bisection Method (Interval Halving):** Finding roots by iteratively halving an interval $[a, b]$ where $f(a) \cdot f(b) < 0$. Convergence rate: $O(\log_2(1/\varepsilon))$.
