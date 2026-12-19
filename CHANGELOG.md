@@ -7,6 +7,72 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.12.0](https://github.com/hexjasur/numeric-methods/compare/v3.11.0...v3.12.0) (2026-12-19)
+
+
+### ✨ Features
+
+* **3d:** add interactive 3D heat-equation surface page ✨ ([1ad0ea9](https://github.com/hexjasur/numeric-methods/commit/1ad0ea912cc631c4807178659a6dd0de5eeb50fc))
+* **about:** add curves banner to the About page 🎨 ([121e9b0](https://github.com/hexjasur/numeric-methods/commit/121e9b01234c05034f866af244265f6dfeeed7ca))
+* **assets:** add Print Stream SVG illustrations ✨ ([e8a3eb3](https://github.com/hexjasur/numeric-methods/commit/e8a3eb390e6c8e3c3c466f52d892a11faa611ae3))
+* **banner:** animate winter banner + refresh README release links ([949b6dc](https://github.com/hexjasur/numeric-methods/commit/949b6dc10484f662ed03131851e9da4ed71115bc))
+* **banner:** animate winter README banner with snow and frosted glass ✨ ([5ef9c65](https://github.com/hexjasur/numeric-methods/commit/5ef9c658721d65f726ae7042fa335a01d45454bb))
+* **bvp:** add live LaTeX preview to finite-difference parameter form ✨ ([e454188](https://github.com/hexjasur/numeric-methods/commit/e45418851c59e619ff5292fa2988ca3af7b9388a))
+* **dashboard:** add dismissible welcome card for first visits ✨ ([3218ae5](https://github.com/hexjasur/numeric-methods/commit/3218ae526564b495edd115f916d8b178259d6e7d))
+* **download:** show VirusTotal scan results for Windows and Android ✨ ([3707110](https://github.com/hexjasur/numeric-methods/commit/3707110d963e1b648718b18a1c7861300814eeb5))
+* **download:** VirusTotal scan results for Windows and Android ✨ ([bdeae5b](https://github.com/hexjasur/numeric-methods/commit/bdeae5b26f2b7de9f2998e191a8575c10ce6baa3))
+* **heat:** add real-time problem-statement preview to grid method ✨ ([192a6e5](https://github.com/hexjasur/numeric-methods/commit/192a6e5e782f3457025371ac8c2e27f8064cecc7))
+* **hub:** add category icons to filter pills 🎨 ([e5031ec](https://github.com/hexjasur/numeric-methods/commit/e5031eceffc5a5c1eefa83298c2aba2dba304011))
+* **hub:** show category illustrations as filter cards 🎨 ([d42565b](https://github.com/hexjasur/numeric-methods/commit/d42565ba02a4d3e144c2c28bc2cbcafdecf77c9f))
+* **i18n:** switch Uzbek to new Latin alphabet, label wave and heat as grid method ✨ ([a07aadb](https://github.com/hexjasur/numeric-methods/commit/a07aadb02a49a273e7347585923ba85ff8610868))
+* **learn:** add algorithm flowchart beside each guide's steps 🎨 ([85a2b95](https://github.com/hexjasur/numeric-methods/commit/85a2b95e9365eb4b30ef54e4b23eaeacb0be675b))
+* **methods:** add per-method SVG illustrations to page headers ✨ ([db8deab](https://github.com/hexjasur/numeric-methods/commit/db8deab3232e50792a0e5e6cffca96e18c5696ec))
+* **rk4:** show step-by-step calculation before the step table ✨ ([f04faca](https://github.com/hexjasur/numeric-methods/commit/f04faca85f4cecc76800be063e769e68cd640994))
+* **settings,bvp,heat:** font scaling + live math previews ([731af88](https://github.com/hexjasur/numeric-methods/commit/731af882613717ce4bd9eec2f65af4188bbf2280))
+* **settings:** add content and math font-size controls with live preview ✨ ([2516da5](https://github.com/hexjasur/numeric-methods/commit/2516da51c5bd642e369bf533a3e301bc81cd6639))
+* **settings:** add text and formula size scale illustration 🎨 ([5f41463](https://github.com/hexjasur/numeric-methods/commit/5f41463290c5aa8197ef2dab26a5723cdc2582e0))
+* **ui:** improve RK4 step-by-step UI, bisection table, and download cards ✨ ([b26dfb0](https://github.com/hexjasur/numeric-methods/commit/b26dfb063406c2feb0331439a8e934436da83b03))
+* **updater:** add drawing-curve loader to the update screen ✨ ([1252f47](https://github.com/hexjasur/numeric-methods/commit/1252f4763c4088b25d74b20ed19bff23c4671fb6))
+* **wave:** add hyperbolic wave equation method page 🌊 ([d953b28](https://github.com/hexjasur/numeric-methods/commit/d953b28649d398cfc34e2e6dca2d62f3af35672e))
+* **wave:** add implicit scheme alongside explicit ✨ ([35f853c](https://github.com/hexjasur/numeric-methods/commit/35f853cb9c0ff0b14a3607bde92f3d454bfcae5b))
+* **wave:** plot u(x) profile with a time-layer slider ([1653756](https://github.com/hexjasur/numeric-methods/commit/165375687d57ec2a0d641f49ee1f6d43de1837e5))
+* **wave:** show numerical and exact solutions as separate tables ([18ee4a3](https://github.com/hexjasur/numeric-methods/commit/18ee4a3a33d5346c8592b8bf4ae398069d74e649))
+* **winter:** add Santa hat on the SONLI brand in winter season 🎅 ([d6c56c6](https://github.com/hexjasur/numeric-methods/commit/d6c56c6d6a7f8dba41067fbba715fbe7c285ed97))
+
+
+### 🐛 Bug Fixes
+
+* **app:** hide download in Tauri builds and outline Santa hat for light mode 🐛 ([3c109ec](https://github.com/hexjasur/numeric-methods/commit/3c109ec3fe62b9a519f47e6658a7333f7637b118))
+* **download:** read detected count from SecurityEntry 🐛 ([f6ff96e](https://github.com/hexjasur/numeric-methods/commit/f6ff96e7438998e4b03df388f8735ca2827fe2a8))
+* **download:** scan only the Android APK 🐛 ([dc98733](https://github.com/hexjasur/numeric-methods/commit/dc98733840c64f2cc7bec0cadb66db9cf9a5a3e3))
+* **download:** serve VirusTotal report with CORS 🐛 ([1c4f83d](https://github.com/hexjasur/numeric-methods/commit/1c4f83d550e164ab031f765969c4752d51362eab))
+* **galerkin:** keep single-letter math symbols italic 🐛 ([fb14d67](https://github.com/hexjasur/numeric-methods/commit/fb14d674d60a838a9f30f3a446c325d88739d870))
+* **heat:** align live problem preview to the left rail ([a1db2a7](https://github.com/hexjasur/numeric-methods/commit/a1db2a781badab156b5f8ac5fee994835fe445e0))
+* **heat:** show the problem as a braced system ([a7c3259](https://github.com/hexjasur/numeric-methods/commit/a7c3259bc68e33cf26e590401c3a4b523f800958))
+* **i18n:** resolve conflict markers in Uzbek locale and apply letters to wave title 🐛 ([699f8f2](https://github.com/hexjasur/numeric-methods/commit/699f8f2a75b0c06db772c115c6c7bbfd66f30e87))
+* **i18n:** restore ASCII apostrophes in English words 🐛 ([0ad046d](https://github.com/hexjasur/numeric-methods/commit/0ad046dc5533c38dfd6ab981e1297fe67f1ff316))
+* **i18n:** restore ASCII apostrophes in English words 🐛 ([db6863f](https://github.com/hexjasur/numeric-methods/commit/db6863fa2089bc3b98b2eacbae228d9e2dca937c))
+* **i18n:** Turkic-style Uzbek letters and both schemes in wave title 🐛 ([7a863e9](https://github.com/hexjasur/numeric-methods/commit/7a863e9aac8db51795a8050d23862dfd44da826d))
+* **i18n:** use Ö, Ğ, Ş, Ç letters in Uzbek UI text 🌐 ([e83f447](https://github.com/hexjasur/numeric-methods/commit/e83f447dc3dc7d2e7f51ca9b0dff2a44fd869adc))
+* **learn:** remove mobile horizontal overflow in guides ([99a88d8](https://github.com/hexjasur/numeric-methods/commit/99a88d8a1e88c5b6d6d7e8e73e918d1ac11a8fb4))
+* **nav:** add isTest flag to NavItem for the 3D test badge 🐛 ([a3333f5](https://github.com/hexjasur/numeric-methods/commit/a3333f5c44c624c0bad304a2cc93e672ddccce2a))
+* **nav:** show the 3D page title in the header 🐛 ([517845e](https://github.com/hexjasur/numeric-methods/commit/517845e4ea2f303464d347761badab321f0a756b))
+* **nav:** stop bottom deck from widening the page on phones ([c907e52](https://github.com/hexjasur/numeric-methods/commit/c907e528d163b9680b8f02b5eb5a1ee646687366))
+* **settings:** apply math font size to KaTeX expressions 🐛 ([49ba6b2](https://github.com/hexjasur/numeric-methods/commit/49ba6b2763c3161daefa87f15626b7846839a66e))
+* **settings:** make motion switch visible in dark mode 🎨 ([15139f6](https://github.com/hexjasur/numeric-methods/commit/15139f618878027d481ceeb2ad192815bc8044b8))
+* **ui:** frame method illustrations consistently in hero ([8633c3e](https://github.com/hexjasur/numeric-methods/commit/8633c3e41291ad5c1972f6d03d6026f51fbab6c3))
+* **wave:** move parameter panel below the results ([a02864b](https://github.com/hexjasur/numeric-methods/commit/a02864b0eac780cec4e6bc8bec491698b2fe771a))
+* **wave:** name both explicit and implicit schemes in the page title ✨ ([9e6ba8e](https://github.com/hexjasur/numeric-methods/commit/9e6ba8e4f084fbd6932b42349be55d2d24ec5f2e))
+* **wave:** restore input panel position and show live problem at its top ([1b07159](https://github.com/hexjasur/numeric-methods/commit/1b0715934ed2d8b7f1096426f5e370607adb6a88))
+* **wave:** use Ö, Ğ, Ş, Ç letters in the Uzbek wave title ✨ ([b2f80f4](https://github.com/hexjasur/numeric-methods/commit/b2f80f4b629eb03677673ccbe621527b9b98a70b))
+* **winter:** place Santa hat over the O in SONLI ([c40c306](https://github.com/hexjasur/numeric-methods/commit/c40c306eeb98f6958ea06ce4c17ce7e6bb30d6da))
+
+
+### ♻️ Refactors
+
+* **platform:** route web and Tauri differences through lib/platform ♻️ ([8c80a61](https://github.com/hexjasur/numeric-methods/commit/8c80a618ca5069c2f0d2cf52d849ce17840887b9))
+* **ui:** remove about banner illustration ([1619ba1](https://github.com/hexjasur/numeric-methods/commit/1619ba18ae85cfeb72b20a0995a2d97d1da56c05))
+
 ## [3.11.0](https://github.com/hexjasur/numeric-methods/compare/v3.10.0...v3.11.0) (2026-12-11)
 
 
