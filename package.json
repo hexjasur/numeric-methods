@@ -28,7 +28,6 @@
     "@tauri-apps/plugin-opener": "^2.7.1",
     "@tauri-apps/plugin-process": "^2.4.0",
     "@tauri-apps/plugin-updater": "^2.13.3",
-    "html-to-image": "^1.11.13",
     "katex": "^0.19.0",
     "lucide-react": "^1.53.0",
     "mathjs": "^15.2.0",
@@ -37,7 +36,6 @@
     "nextjs-toploader": "^3.9.17",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "recharts": "^3.10.1",
     "three": "^0.187.0"
   },
   "devDependencies": {

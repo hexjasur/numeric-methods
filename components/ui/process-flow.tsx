@@ -4,7 +4,7 @@ import { ArrowDown } from 'lucide-react';
 // numbered list next to it carries the content, so this is hidden from assistive tech.
 export function ProcessFlow({
   steps,
-  startLabel = 'Boshlash',
+  startLabel = 'Boşlaş',
   endLabel = 'Natija',
 }: {
   steps: string[];

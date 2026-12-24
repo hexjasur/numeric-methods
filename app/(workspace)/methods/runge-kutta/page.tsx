@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { RungeKuttaMethod } from '@/components/runge-kutta-method';
+import { RungeKuttaMethod } from '@/components/methods/runge-kutta';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

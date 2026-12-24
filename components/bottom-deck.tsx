@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Info, LayoutDashboard, Menu, Settings, X, type LucideIcon } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
+import { isActivePath } from '@/components/shell/navigation';
 
 interface BottomDeckProps {
   menuOpen: boolean;
@@ -31,9 +32,6 @@ export function BottomDeck({ menuOpen, onToggleMenu, onNavigate }: BottomDeckPro
   const pathname = usePathname();
   const { t } = useI18n();
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
-
   const leftItems: DeckLinkItem[] = [
     { href: '/', label: t('nav.workspace'), icon: LayoutDashboard },
   ];
@@ -43,7 +41,7 @@ export function BottomDeck({ menuOpen, onToggleMenu, onNavigate }: BottomDeckPro
   ];
 
   const renderLink = ({ href, label, icon: Icon }: DeckLinkItem) => {
-    const active = isActive(href);
+    const active = isActivePath(href, pathname);
     return (
       <Link
         key={href}

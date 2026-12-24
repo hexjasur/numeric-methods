@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Numeric Methods v3 — frosted winter banner"/>
+  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Winter banner: Numeric Methods in a Santa hat, the mascot Epsi and a New Year tree"/>
 </p>
 
 <p align="center">
@@ -30,13 +30,42 @@
   <a href="README.uz.md"><b>O'zbekcha</b></a>
 </p>
 
----
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
 
 ## 📸 Screenshots
 
-| Dashboard | Heat Equation (English) | Mobile (responsive) |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Heat Equation (English)" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="Dashboard (mobile)" width="150"/> |
+<p align="center">
+  <img src="docs/screenshots/dashboard.webp" alt="Dashboard with the New Year countdown" width="100%"/>
+</p>
+
+| Every method solved step by step | The same solution on a blackboard |
+|:---:|:---:|
+| <img src="docs/screenshots/notebook.webp" alt="Every method solved step by step" width="420"/> | <img src="docs/screenshots/blackboard.webp" alt="The same solution on a blackboard" width="420"/> |
+| **Grid layers of the heat equation** | **New Year switches in the settings** |
+| <img src="docs/screenshots/heat.webp" alt="Grid layers of the heat equation" width="420"/> | <img src="docs/screenshots/settings.webp" alt="New Year switches in the settings" width="420"/> |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-dashboard.webp" alt="Dashboard with the New Year countdown (Phone)" width="240"/>
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-notebook.webp" alt="Every method solved step by step (Phone)" width="240"/>
+</p>
+
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
+
+## 🎄 Winter Edition
+
+From December to March the app dresses up by itself:
+
+- 🎅 **Santa hats** on the site name, on the loading screen and on **Epsi**, the mascot whose tail is the letter ε.
+- ❄️ **Soft snow** that moves away from the pointer and settles into a drift you can sweep.
+- 💡 **A string of lights** under the top bar.
+- 🎄 **A New Year countdown** beside a tree that lights one more lamp every day of December.
+
+Each part has its own switch in the settings. The snow stops with one button, and it never falls when reduced motion is on.
 
 ---
 
@@ -48,8 +77,8 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Package | Architecture / Target | Download Link |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_universal.apk) |
 
 > 💡 **Latest Release Mirror:** You can always find the newest APK releases at the [GitHub Releases page](https://github.com/hexjasur/numeric-methods/releases/latest).
 
@@ -59,11 +88,11 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Platform | Format | Download Link |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64-setup.exe) |
-| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM package (`.rpm`) | [⬇️ Download RPM Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods-3.11.0-1.x86_64.rpm) |
-| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.AppImage) |
+| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64-setup.exe) |
+| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM package (`.rpm`) | [⬇️ Download RPM Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods-3.12.0-1.x86_64.rpm) |
+| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.AppImage) |
 
 ---
 
@@ -77,7 +106,7 @@ Instant access without installation:
 
 ## 🧮 Implemented Numerical Methods
 
-The application includes 11 fundamental applied-mathematics algorithms divided into 6 academic categories:
+The application includes 16 fundamental applied-mathematics algorithms divided into 6 academic categories:
 
 ### 1. Algebraic & Transcendental Equations
 - **Bisection Method (Interval Halving):** Finding roots by iteratively halving an interval $[a, b]$ where $f(a) \cdot f(b) < 0$. Convergence rate: $O(\log_2(1/\varepsilon))$.
@@ -91,19 +120,25 @@ The application includes 11 fundamental applied-mathematics algorithms divided i
 - **Newton Divided Differences Interpolation:** Step-by-step divided difference table construction and polynomial evaluation.
 
 ### 4. Numerical Quadrature (Definite Integrals)
-- **Rectangle (Midpoint) Rule:** Approximation using left, right, and midpoint Riemann sums ($O(h)$ to $O(h^2)$).
+- **Rectangle Rule:** Left and right Riemann sums ($O(h)$) and their mean.
 - **Trapezoidal Rule:** Linear approximation over subintervals: $I \approx \frac{h}{2} [y_0 + 2\sum y_i + y_n]$ ($O(h^2)$).
 - **Simpson's 1/3 Rule (Parabolic):** Higher-order quadratic spline quadrature ($O(h^4)$).
 
 ### 5. Ordinary Differential Equations (ODEs / Cauchy Initial Value Problem)
 - **Euler's Method:** First-order explicit step solver: $y_{i+1} = y_i + h \cdot f(x_i, y_i)$.
-- **Runge-Kutta 4th Order (RK4):** Classic fourth-order predictor-corrector solver with weighted sub-step slopes ($k_1, k_2, k_3, k_4$).
+- **Runge-Kutta 4th Order (RK4):** Classic fourth-order predictor-corrector solver with weighted sub-step slopes ($k_0, k_1, k_2, k_3$).
+- **Adams Extrapolation Method:** Multistep solver that starts with RK4 and continues with finite differences of $q_i = h f(x_i, y_i)$.
+- **Finite Differences for Boundary Value Problems:** Turns $y'' + P(x)y' + Q(x)y = f(x)$ into a tridiagonal system solved by the sweep method.
+- **Collocation Method:** Approximates the solution with basis functions that satisfy the equation at chosen points.
+- **Galerkin Method:** Makes the residual orthogonal to every basis function.
 
 ### 6. Partial Differential Equations (PDEs)
 - **Heat Equation (Explicit & Implicit Finite Differences):** Solves $u_t = c^2 u_{xx} + f(x,t)$ with an explicit scheme (stability number $r$ is checked) and an implicit scheme, where each time layer is solved with the sweep method.
+- **Wave Equation:** Solves $u_{tt} = c^2 u_{xx} + f(x,t)$ layer by layer and checks the Courant number.
 
 ### ✨ Key Features Across All Solvers
-- 📈 **Dynamic Interactive Charts:** Powered by Recharts and custom coordinate axes with zoom, inspection, and function traces.
+- 📝 **Step-by-Step Solutions:** Formula, numbers put in, arithmetic and result for every step, also on a blackboard or as LaTeX.
+- 📈 **Dynamic Interactive Charts:** Lightweight SVG plots with exact values under the pointer.
 - 📐 **Instant Formula Typography:** High-speed client-side math typesetting via KaTeX.
 - 📋 **Audit Tables & Intermediate Steps:** Complete step-by-step arithmetic tables showing residuals, error bounds, and convergence.
 - 💾 **Export Options:** One-click table copying, raw CSV export, and high-resolution PNG snapshot download with timestamps.
@@ -120,7 +155,7 @@ The application includes 11 fundamental applied-mathematics algorithms divided i
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Math Engine:** [Math.js](https://mathjs.org/) (Symbolic parsing & numerical evaluation)
 - **Typography:** [KaTeX](https://katex.org/)
-- **Charts:** [Recharts](https://recharts.org/)
+- **Charts:** own SVG component (`components/ui/chart.tsx`)
 - **Icons:** [Lucide React](https://lucide.dev/)
 - **Package Manager:** [Bun](https://bun.sh/) (Strict requirement)
 
@@ -236,3 +271,6 @@ This project is licensed under a **Custom Non-Commercial & Attribution License**
 - **Telegram:** [@KanYonA](https://t.me/KanYonA)
 - **Contact:** https://jasurdev.uz/contact/
 
+<p align="center">
+  <img src="docs/brand/footer-winter.svg" width="100%" alt="May your solutions converge and your error tend to zero"/>
+</p>

@@ -1,78 +1,18 @@
 'use client';
-import Image from 'next/image';
 
 import Link from 'next/link';
-import katex from 'katex';
-import {
-  ArrowLeft,
-  Home,
-  Split,
-  Spline,
-  ArrowRightLeft,
-  Activity,
-  Sigma,
-  Grid3X3,
-  HelpCircle,
-} from 'lucide-react';
+import { ArrowLeft, HelpCircle, Home } from 'lucide-react';
+import { MethodCard } from '@/components/dashboard/methods-hub';
+import { Epsi } from '@/components/mascot/epsi';
 import { AppShell } from '@/components/app-shell';
 import { PsPanel, PsStrip } from '@/components/ui/print-stream';
 import { useI18n } from '@/components/i18n-provider';
+import { methodById } from '@/lib/methods';
 
-function renderKatexSafe(tex: string): string {
-  try {
-    return katex.renderToString(tex, { throwOnError: false });
-  } catch {
-    return tex;
-  }
-}
+const SUGGESTED = ['bisection', 'newton', 'euler', 'runge-kutta', 'simpson', 'sweep'] as const;
 
 export function NotFoundView() {
   const { t } = useI18n();
-
-  const suggestedMethods = [
-    {
-      href: '/methods/bisection',
-      code: '01',
-      title: t('nav.bisection'),
-      icon: Split,
-      formulaTex: String.raw`c = \frac{a + b}{2}`,
-    },
-    {
-      href: '/methods/newton',
-      code: '02',
-      title: t('nav.newton'),
-      icon: Spline,
-      formulaTex: String.raw`x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}`,
-    },
-    {
-      href: '/methods/euler',
-      code: '03',
-      title: t('nav.euler'),
-      icon: ArrowRightLeft,
-      formulaTex: String.raw`y_{i+1} = y_i + h \cdot f(x_i, y_i)`,
-    },
-    {
-      href: '/methods/runge-kutta',
-      code: '04',
-      title: t('nav.rungeKutta'),
-      icon: Activity,
-      formulaTex: String.raw`y_{i+1} = y_i + \frac{k_0+2k_1+2k_2+k_3}{6}`,
-    },
-    {
-      href: '/methods/simpson',
-      code: '05',
-      title: t('nav.simpson'),
-      icon: Sigma,
-      formulaTex: String.raw`I \approx \frac{h}{3}[y_0 + 4\sum y_{toq} + 2\sum y_{juft} + y_n]`,
-    },
-    {
-      href: '/methods/sweep',
-      code: '06',
-      title: t('nav.sweep'),
-      icon: Grid3X3,
-      formulaTex: String.raw`x_i = \alpha_{i+1} x_{i+1} + \beta_{i+1}`,
-    },
-  ];
 
   return (
     <AppShell>
@@ -111,28 +51,21 @@ export function NotFoundView() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2.5 rounded-lg bg-brand px-5 py-3 font-sans text-sm font-bold text-brand-ink transition-all hover:bg-brand/90 hover:shadow-[0_8px_20px_-6px_var(--brand)] active:translate-y-0.5"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-brand px-5 py-3 font-sans text-sm font-bold text-brand-ink transition-colors hover:bg-brand/90 hover:shadow-[0_8px_20px_-6px_var(--brand)] active:translate-y-0.5"
               >
                 <Home size={16} />
                 <span>{t('not_found.back_home')}</span>
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-bg-2 px-4 py-3 font-sans text-sm font-semibold text-ink transition-all hover:border-brand/60 hover:text-brand"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-bg-2 px-4 py-3 font-sans text-sm font-semibold text-ink transition-colors hover:border-brand/60 hover:text-brand"
               >
                 <ArrowLeft size={16} />
                 <span>{t('nav.about')}</span>
               </Link>
             </div>
           </div>
-          <Image
-            src="/illustrations/not-found.svg"
-            alt=""
-            aria-hidden
-            width={480}
-            height={240}
-            className="hidden h-auto w-[280px] shrink-0 lg:block"
-          />
+          <Epsi mood="sad" className="hidden w-56 shrink-0 lg:block" />
           </div>
         </section>
 
@@ -150,37 +83,9 @@ export function NotFoundView() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {suggestedMethods.map((method) => {
-              const Icon = method.icon;
-              const formulaHtml = renderKatexSafe(method.formulaTex);
-              return (
-                <Link
-                  key={method.href}
-                  href={method.href}
-                  className="group relative flex flex-col justify-between rounded-lg border border-line bg-bg-2 p-5 transition-all hover:-translate-y-1 hover:border-brand hover:bg-panel hover:shadow-md"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="rounded bg-brand-soft px-2 py-1 font-mono text-xs font-bold text-brand">
-                      {method.code}
-                    </span>
-                    <Icon
-                      size={20}
-                      className="text-muted transition-colors group-hover:text-cyan"
-                    />
-                  </div>
-
-                  <div className="mt-5">
-                    <h3 className="text-base font-bold text-ink transition-colors group-hover:text-brand">
-                      {method.title}
-                    </h3>
-                    <div
-                      className="mt-3 p-2 bg-panel border border-dashed border-line rounded-lg text-center overflow-x-auto text-[13px] text-cyan [&_.katex]:text-[1.05em] group-hover:border-cyan/40 transition-colors [scrollbar-width:none]"
-                      dangerouslySetInnerHTML={{ __html: formulaHtml }}
-                    />
-                  </div>
-                </Link>
-              );
-            })}
+            {SUGGESTED.map((id) => (
+              <MethodCard key={id} method={methodById(id)} />
+            ))}
           </div>
         </PsPanel>
       </div>

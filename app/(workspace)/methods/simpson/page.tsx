@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SimpsonMethod } from '@/components/simpson-method';
+import { SimpsonMethod } from '@/components/methods/simpson';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

@@ -269,7 +269,7 @@ export function Surface3DView() {
                   active ? 'border-ink bg-ink text-brand-ink' : 'border-line bg-bg-2 text-muted hover:text-ink'
                 }`}
               >
-                {p.label}
+                {t(`heat.preset_${p.id}`)}
               </button>
             );
           })}

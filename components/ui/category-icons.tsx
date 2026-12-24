@@ -1,9 +1,8 @@
 import type { SVGProps } from 'react';
-
-export type CategoryIconId = 'equations' | 'linear' | 'interpolation' | 'quadrature' | 'odes';
+import type { MethodCategory } from '@/lib/methods';
 
 // Monoline icons drawn with currentColor so they follow the text color in light and dark themes.
-const PATHS: Record<CategoryIconId, React.ReactNode> = {
+const PATHS: Record<MethodCategory, React.ReactNode> = {
   equations: (
     <>
       <path d="M3 17h18" />
@@ -41,9 +40,16 @@ const PATHS: Record<CategoryIconId, React.ReactNode> = {
       <path d="M4 20l3-3M10 20l5-5" opacity=".4" />
     </>
   ),
+  pdes: (
+    <>
+      <path d="M4 4v16h16" />
+      <path d="M9 15h11M9 9h11M9 4v11M14.5 4v11M20 4v11" opacity=".45" />
+      <circle cx="14.5" cy="9" r="2" fill="currentColor" stroke="none" />
+    </>
+  ),
 };
 
-export function CategoryIcon({ id, ...props }: { id: CategoryIconId } & SVGProps<SVGSVGElement>) {
+export function CategoryIcon({ id, ...props }: { id: MethodCategory } & SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"

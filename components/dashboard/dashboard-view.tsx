@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/print-stream';
 import { useI18n } from '@/components/i18n-provider';
 import { WelcomeCard } from '@/components/dashboard/welcome-card';
+import { NewYearCard } from '@/components/winter/new-year-card';
 import { MethodsHub } from '@/components/dashboard/methods-hub';
 
 export function DashboardView() {
@@ -26,6 +27,7 @@ export function DashboardView() {
       <PsStrip eyebrow="DSH-000" id="MAIN" name={t('dashboard.strip')} />
 
       <WelcomeCard />
+      <NewYearCard />
 
       <PsHero
         eyebrow={t('dashboard.hero_eyebrow')}

@@ -1,14 +1,17 @@
 'use client';
 
-import React, { createContext, useContext, useMemo } from 'react';
+import { createContext, useContext, useEffect, useMemo, useSyncExternalStore } from 'react';
 import uz from '@/lib/i18n/locales/uz.json';
-import ru from '@/lib/i18n/locales/ru.json';
-import en from '@/lib/i18n/locales/en.json';
 
 export type Locale = 'uz' | 'ru' | 'en';
 type Dictionary = typeof uz;
 
-const dictionaries: Record<Locale, Dictionary> = { uz, ru, en };
+// Uzbek is part of the page; the others are downloaded when they are chosen.
+const dictionaries: Partial<Record<Locale, Dictionary>> = { uz };
+const download: Record<Exclude<Locale, 'uz'>, () => Promise<{ default: Dictionary }>> = {
+  ru: () => import('@/lib/i18n/locales/ru.json'),
+  en: () => import('@/lib/i18n/locales/en.json'),
+};
 const localeEvent = 'app-locale-change';
 
 // Uzbek by default. The browser language is not used, so the server render and the
@@ -26,7 +29,34 @@ function getStoredLocale(): Locale {
 
 function subscribeLocale(callback: () => void) {
   window.addEventListener(localeEvent, callback);
+  void load(getStoredLocale());
   return () => window.removeEventListener(localeEvent, callback);
+}
+
+/** Language on the screen: the chosen one as soon as its texts have arrived. */
+function getActiveLocale(): Locale {
+  const locale = getStoredLocale();
+  return dictionaries[locale] ? locale : 'uz';
+}
+
+async function load(locale: Locale): Promise<void> {
+  if (locale === 'uz' || dictionaries[locale]) return;
+  try {
+    dictionaries[locale] = (await download[locale]()).default;
+    window.dispatchEvent(new Event(localeEvent));
+  } catch {
+    // Offline: the page stays in Uzbek and tries again on the next visit
+  }
+}
+
+function setLocale(locale: Locale): void {
+  try {
+    window.localStorage.setItem('app-locale', locale);
+  } catch {
+    // Storage can be blocked; the language then stays the default
+  }
+  window.dispatchEvent(new Event(localeEvent));
+  void load(locale);
 }
 
 interface I18nContextType {
@@ -38,15 +68,14 @@ interface I18nContextType {
 const I18nContext = createContext<I18nContextType | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const locale = React.useSyncExternalStore<Locale>(subscribeLocale, getStoredLocale, () => 'uz');
+  const locale = useSyncExternalStore<Locale>(subscribeLocale, getActiveLocale, () => 'uz');
 
-  const setLocale = (l: Locale) => {
-    window.localStorage.setItem('app-locale', l);
-    window.dispatchEvent(new Event(localeEvent));
-  };
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const t = useMemo(() => {
-    const dict = dictionaries[locale];
+    const dict = dictionaries[locale] ?? uz;
     return (key: string, params?: Record<string, string | number>) => {
       const keys = key.split('.');
       let val: unknown = dict;
@@ -65,11 +94,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     };
   }, [locale]);
 
-  return (
-    <I18nContext.Provider value={{ locale, setLocale, t }}>
-      {children}
-    </I18nContext.Provider>
-  );
+  const value = useMemo(() => ({ locale, setLocale, t }), [locale, t]);
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n() {

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { TrapezoidMethod } from '@/components/trapezoid-method';
+import { TrapezoidMethod } from '@/components/methods/trapezoid';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

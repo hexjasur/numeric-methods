@@ -1,6 +1,8 @@
-import { all, create } from 'mathjs';
+import { all, create } from 'mathjs/number';
 
-// Global Math.js instance
+// Shared Math.js instance. The number-only build has everything the calculators need
+// (parse, derivative, simplify, all real functions) without BigNumber, complex, matrix
+// and unit support, which cuts about 80 KB (gzip) from every method page.
 export const math = create(all, {});
 
 // Function names followed directly by their argument, with an optional power:
@@ -37,9 +39,8 @@ export function normalizeExpression(expression: string) {
 // Global compile function
 export function compileMath(expression: string) {
   try {
-    const code = math.compile(normalizeExpression(expression));
-    return code;
-  } catch (cause) {
+    return math.compile(normalizeExpression(expression));
+  } catch {
     return null;
   }
 }

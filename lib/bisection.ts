@@ -1,7 +1,9 @@
-﻿import { math, normalizeExpression, compileMath } from '@/lib/math';
-import { formatFixed } from '@/lib/format';
+import { InputError } from '@/lib/errors';
+import { formatTrimmed } from '@/lib/format';
+import { parseFunction, parseReal } from '@/lib/input';
+import { formulaOf, type Formula } from '@/lib/tex';
 
-export type Step = {
+export interface BisectionStep {
   iteration: number;
   a: number;
   b: number;
@@ -10,48 +12,58 @@ export type Step = {
   fb: number;
   fc: number;
   width: number;
-  done: boolean;
-  interval: string;
-  nextA: number;
-  nextB: number;
-  explanation: string;
-  decision: string;
-};
-
-export type Result = { root: number; iterations: number; steps: Step[] };
-
-export function compile(expression: string) {
-  const code = compileMath(expression);
-  if (!code) return null;
-  return (x: number) => Number(code.evaluate({ x }));
+  /** Which half keeps the root; null on the last step. */
+  keep: 'left' | 'right' | null;
 }
 
-export function calculateBisection(expression: string, a: string, b: string, epsilon: string, t: (k: string, p?: Record<string, string | number>) => string): Result {
-  const left = Number(a), right = Number(b), tolerance = Number(epsilon);
-  if (![left, right, tolerance].every(Number.isFinite) || tolerance <= 0 || left >= right) {
-    throw new Error(t('errors.bis_params'));
-  }
-  const f = compile(expression);
-  if (!f) throw new Error(t('errors.bis_fn'));
-  let low = left, high = right, fa = f(low), fb = f(high);
-  if (!Number.isFinite(fa) || !Number.isFinite(fb)) throw new Error(t('errors.bis_undef'));
-  if (fa === 0) return { root: low, iterations: 0, steps: [] };
-  if (fb === 0) return { root: high, iterations: 0, steps: [] };
-  if (fa * fb > 0) throw new Error(t('errors.bis_same_sign', { fa: formatFixed(fa, 4), fb: formatFixed(fb, 4) }));
+export interface BisectionResult {
+  formula: Formula;
+  a: number;
+  b: number;
+  fa: number;
+  fb: number;
+  epsilon: number;
+  root: number;
+  steps: BisectionStep[];
+}
 
-  const steps: Step[] = [];
-  for (let iteration = 1; iteration <= 100; iteration++) {
-    const c = (low + high) / 2, fc = f(c), width = high - low;
-    const done = width <= tolerance || Math.abs(fc) < 1e-15;
-    const leftHasRoot = fa * fc < 0;
-    const interval = leftHasRoot ? `[${formatFixed(low)}, ${formatFixed(c)}]` : `[${formatFixed(c)}, ${formatFixed(high)}]`;
-    const nextA = leftHasRoot ? low : c;
-    const nextB = leftHasRoot ? c : high;
-    const explanation = done ? t('errors.bis_done') : leftHasRoot ? t('errors.bis_left') : t('errors.bis_right');
-    const decision = done ? t('errors.bis_dec_done', { width: formatFixed(width) }) : leftHasRoot ? t('errors.bis_dec_left', { interval }) : t('errors.bis_dec_right', { interval });
-    steps.push({ iteration, a: low, b: high, c, fa, fb, fc, width, done, interval, nextA, nextB, explanation, decision });
-    if (done) return { root: c, iterations: iteration, steps };
-    if (leftHasRoot) { high = c; fb = fc; } else { low = c; fa = fc; }
+const MAX_ITERATIONS = 100;
+
+export function calculateBisection(
+  expression: string,
+  aInput: string,
+  bInput: string,
+  epsilonInput: string,
+): BisectionResult {
+  const a = parseReal(aInput, 'a');
+  const b = parseReal(bInput, 'b');
+  const epsilon = parseReal(epsilonInput, 'ε');
+  if (epsilon <= 0 || a >= b) throw new InputError('errors.bis_params');
+  const evaluate = parseFunction(expression, 'f(x)');
+  const f = (x: number) => evaluate({ x });
+  const [startA, startB] = [f(a), f(b)];
+  const base = { formula: formulaOf(expression), a, b, fa: startA, fb: startB, epsilon };
+  if (startA === 0) return { ...base, root: a, steps: [] };
+  if (startB === 0) return { ...base, root: b, steps: [] };
+  if (Math.sign(startA) === Math.sign(startB)) {
+    throw new InputError('errors.bis_same_sign', {
+      fa: formatTrimmed(startA, 4),
+      fb: formatTrimmed(startB, 4),
+    });
   }
-  return { root: (low + high) / 2, iterations: steps.length, steps };
+
+  const steps: BisectionStep[] = [];
+  let [low, high, fa, fb] = [a, b, startA, startB];
+  for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration += 1) {
+    const c = (low + high) / 2;
+    const fc = f(c);
+    const width = high - low;
+    const done = width <= epsilon || Math.abs(fc) < 1e-15;
+    const keep = done ? null : Math.sign(fa) !== Math.sign(fc) ? 'left' : 'right';
+    steps.push({ iteration, a: low, b: high, c, fa, fb, fc, width, keep });
+    if (done) break;
+    if (keep === 'left') [high, fb] = [c, fc];
+    else [low, fa] = [c, fc];
+  }
+  return { ...base, root: steps[steps.length - 1].c, steps };
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { EulerMethod } from '@/components/euler-method';
+import { EulerMethod } from '@/components/methods/euler';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

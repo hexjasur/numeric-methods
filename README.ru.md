@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Численные Методы v3 — зимний баннер"/>
+  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Зимний баннер: надпись Numeric Methods в шапке Деда Мороза, Эпси и новогодняя ёлка"/>
 </p>
 
 <p align="center">
@@ -30,13 +30,42 @@
   <a href="README.uz.md"><b>O'zbekcha</b></a>
 </p>
 
----
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
 
 ## 📸 Скриншоты
 
-| Панель | Уравнение теплопроводности (English) | Мобильная версия |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="Панель" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Уравнение теплопроводности (English)" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="Панель (мобильная)" width="150"/> <img src="docs/screenshots/mobile-heat.png" alt="Уравнение теплопроводности (мобильная)" width="150"/> |
+<p align="center">
+  <img src="docs/screenshots/dashboard.webp" alt="Главная с отсчётом до Нового года" width="100%"/>
+</p>
+
+| Каждый метод решается по шагам | То же решение на доске |
+|:---:|:---:|
+| <img src="docs/screenshots/notebook.webp" alt="Каждый метод решается по шагам" width="420"/> | <img src="docs/screenshots/blackboard.webp" alt="То же решение на доске" width="420"/> |
+| **Слои уравнения теплопроводности** | **Новогодние переключатели в настройках** |
+| <img src="docs/screenshots/heat.webp" alt="Слои уравнения теплопроводности" width="420"/> | <img src="docs/screenshots/settings.webp" alt="Новогодние переключатели в настройках" width="420"/> |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-dashboard.webp" alt="Главная с отсчётом до Нового года (На телефоне)" width="240"/>
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-notebook.webp" alt="Каждый метод решается по шагам (На телефоне)" width="240"/>
+</p>
+
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
+
+## 🎄 Зимнее оформление
+
+С декабря по март приложение наряжается само:
+
+- 🎅 **Шапка Деда Мороза** на названии сайта, на экране загрузки и на **Эпси**, талисмане с хвостом в виде буквы ε.
+- ❄️ **Мягкий снег** разлетается от курсора и ложится внизу сугробом, который можно смести.
+- 💡 **Гирлянда** горит под верхней панелью.
+- 🎄 **Отсчёт до Нового года** рядом с ёлкой, на которой каждый день декабря загорается ещё один огонёк.
+
+У каждого украшения свой переключатель в настройках. Снег останавливается одной кнопкой, а при отключённых анимациях не идёт совсем.
 
 ---
 
@@ -48,8 +77,8 @@
 
 | Пакет | Архитектура / Назначение | Прямая ссылка на скачивание |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Рекомендуется)* | Оптимизировано для современных 64-битных смартфонов и планшетов (arm64-v8a). Меньший размер и максимальная скорость работы. | [⬇️ Скачать ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Универсальный установщик, совместимый со всеми архитектурами процессоров Android (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Скачать Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Рекомендуется)* | Оптимизировано для современных 64-битных смартфонов и планшетов (arm64-v8a). Меньший размер и максимальная скорость работы. | [⬇️ Скачать ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Универсальный установщик, совместимый со всеми архитектурами процессоров Android (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Скачать Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_universal.apk) |
 
 > 💡 **Зеркало последних релизов:** Свежие версии APK всегда доступны на [странице релизов GitHub](https://github.com/hexjasur/numeric-methods/releases/latest).
 
@@ -59,11 +88,11 @@
 
 | Платформа | Формат пакета | Ссылка на скачивание |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-бит)** | Установщик NSIS (`.exe`) | [⬇️ Скачать Windows Setup (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64-setup.exe) |
-| **Windows 10 / 11 (64-бит)** | Пакет MSI (`.msi`) | [⬇️ Скачать Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Пакет Debian (`.deb`) | [⬇️ Скачать Debian (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.deb) |
-| **Linux (Fedora / RHEL)** | Пакет RPM (`.rpm`) | [⬇️ Скачать RPM (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods-3.11.0-1.x86_64.rpm) |
-| **Linux (Любой дистрибутив)** | Портативный AppImage (`.AppImage`) | [⬇️ Скачать AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.AppImage) |
+| **Windows 10 / 11 (64-бит)** | Установщик NSIS (`.exe`) | [⬇️ Скачать Windows Setup (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64-setup.exe) |
+| **Windows 10 / 11 (64-бит)** | Пакет MSI (`.msi`) | [⬇️ Скачать Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Пакет Debian (`.deb`) | [⬇️ Скачать Debian (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.deb) |
+| **Linux (Fedora / RHEL)** | Пакет RPM (`.rpm`) | [⬇️ Скачать RPM (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods-3.12.0-1.x86_64.rpm) |
+| **Linux (Любой дистрибутив)** | Портативный AppImage (`.AppImage`) | [⬇️ Скачать AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.AppImage) |
 
 ---
 
@@ -77,7 +106,7 @@
 
 ## 🧮 Реализованные Численные Методы
 
-Приложение включает 11 ключевых вычислительных алгоритмов, разделенных на 6 академических разделов:
+Приложение включает 16 ключевых вычислительных алгоритмов, разделенных на 6 академических разделов:
 
 ### 1. Нелинейные алгебраические и трансцендентные уравнения
 - **Метод половинного деления (Дихотомия / Биссекция):** Нахождение корня непрерывной функции делением отрезка $[a, b]$ пополам ($O(\log_2(1/\varepsilon))$).
@@ -91,19 +120,25 @@
 - **Интерполяционный метод Ньютона (Разделенные разности):** Пошаговое построение таблицы разделенных разностей и полинома Ньютона.
 
 ### 4. Численное интегрирование (Квадратуры)
-- **Метод прямоугольников:** Аппроксимация левыми, правыми и средними интегральными суммами Римана.
+- **Метод прямоугольников:** Левая и правая суммы Римана и их среднее.
 - **Метод трапеций:** Линейная аппроксимация подинтегральной кривой на элементарных отрезках ($O(h^2)$).
 - **Метод Симпсона (Метод парабол):** Высокоточное интегрирование с использованием параболических сплайнов ($O(h^4)$).
 
 ### 5. Обыкновенные дифференциальные уравнения (ОДУ / Задача Коши)
 - **Метод Эйлера:** Классический явный одношаговый метод первого порядка: $y_{i+1} = y_i + h \cdot f(x_i, y_i)$.
 - **Метод Рунге-Кутты 4-го порядка (RK4):** Классический четырехэтапный численный метод повышенной точности.
+- **Экстраполяционный метод Адамса:** Многошаговый метод: первые точки даёт RK4, дальше используются конечные разности $q_i = h f(x_i, y_i)$.
+- **Метод конечных разностей для краевой задачи:** Сводит $y'' + P(x)y' + Q(x)y = f(x)$ к трёхдиагональной системе и решает её прогонкой.
+- **Метод коллокации:** Приближает решение базисными функциями, которые удовлетворяют уравнению в выбранных точках.
+- **Метод Галёркина:** Делает невязку ортогональной каждой базисной функции.
 
 ### 6. Уравнения в частных производных (УЧП)
 - **Уравнение теплопроводности (явная и неявная разностные схемы):** Решает $u_t = c^2 u_{xx} + f(x,t)$ явной схемой (с проверкой числа устойчивости $r$) и неявной схемой, где на каждом временном слое применяется метод прогонки.
+- **Волновое уравнение:** Решает $u_{tt} = c^2 u_{xx} + f(x,t)$ по слоям с проверкой числа Куранта.
 
 ### ✨ Возможности каждого метода
-- 📈 **Интерактивные графики:** Построены на базе Recharts, поддерживают масштабирование, сетку и подсветку точек.
+- 📝 **Решение по шагам:** Формула, подстановка чисел, вычисления и результат на каждом шаге, а также режим доски и копия в LaTeX.
+- 📈 **Интерактивные графики:** Лёгкие SVG-графики с точными значениями под курсором.
 - 📐 **Формулы высокого качества:** Рендеринг математических формул на клиенте с помощью KaTeX.
 - 📋 **Пошаговые таблицы вычислений:** Полный аудит каждой итерации, вычисление погрешностей и невязок.
 - 💾 **Экспорт результатов:** Быстрое копирование таблиц, выгрузка в CSV и экспорт графика в PNG со штампом времени.
@@ -120,7 +155,7 @@
 - **Стилизация:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Математический движок:** [Math.js](https://mathjs.org/) (Символьный разбор и вычисления)
 - **Математическая типографика:** [KaTeX](https://katex.org/)
-- **Графика и диаграммы:** [Recharts](https://recharts.org/)
+- **Графика и диаграммы:** собственный SVG-компонент (`components/ui/chart.tsx`)
 - **Иконки:** [Lucide React](https://lucide.dev/)
 - **Пакетный менеджер:** [Bun](https://bun.sh/) (Строго Bun)
 
@@ -236,3 +271,6 @@ bun run tauri:android:build --apk --split-per-abi
 - **Telegram:** [@KanYonA](https://t.me/KanYonA)
 - **Контакт:** https://jasurdev.uz/contact/
 
+<p align="center">
+  <img src="docs/brand/footer-winter.svg" width="100%" alt="Пусть решения сходятся, а погрешность стремится к нулю"/>
+</p>

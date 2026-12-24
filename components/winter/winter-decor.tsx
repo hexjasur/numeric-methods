@@ -1,18 +1,16 @@
 'use client';
 
-import { HolidayLights } from '@/components/winter/holiday-lights';
-import { Snowfall } from '@/components/winter/snowfall';
-import { useWinterSeason } from '@/components/winter/use-winter-season';
+import dynamic from 'next/dynamic';
+import { useAppSettings } from '@/components/settings/use-app-settings';
+import { useSnowAllowed } from '@/components/winter/use-winter';
 
-/** Mounts the winter decorations only while the season is active. */
+// Outside the season the code of the snowfall is not even downloaded
+const Snow = dynamic(() => import('@/components/winter/snow').then((module) => module.Snow), {
+  ssr: false,
+});
+
 export function WinterDecor() {
-  const active = useWinterSeason();
-  if (!active) return null;
-
-  return (
-    <>
-      <HolidayLights />
-      <Snowfall />
-    </>
-  );
+  const allowed = useSnowAllowed();
+  const { snow, snowLevel } = useAppSettings();
+  return allowed && snow ? <Snow level={snowLevel} /> : null;
 }

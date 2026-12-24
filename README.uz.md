@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Sonli Usullar v3 — qishki banner"/>
+  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Qishki banner: qorbobo shapkasidagi Numeric Methods yozuvi, Epsi va yangi yil archasi"/>
 </p>
 
 <p align="center">
@@ -31,13 +31,42 @@
   <a href="README.uz.md"><b>O'zbekcha</b></a>
 </p>
 
----
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
 
 ## 📸 Skrinshotlar
 
-| Boshqaruv paneli | Issiqlik tenglamasi (English) | Mobil (responsive) |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="Boshqaruv paneli" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="Issiqlik tenglamasi (English)" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="Boshqaruv paneli (mobil)" width="150"/> <img src="docs/screenshots/mobile-heat.png" alt="Issiqlik tenglamasi (mobil)" width="150"/> |
+<p align="center">
+  <img src="docs/screenshots/dashboard.webp" alt="Yangi yilgacha hisoblagichli bosh sahifa" width="100%"/>
+</p>
+
+| Har bir usul qadamma-qadam yechiladi | Shu yechimning doskadagi ko'rinishi |
+|:---:|:---:|
+| <img src="docs/screenshots/notebook.webp" alt="Har bir usul qadamma-qadam yechiladi" width="420"/> | <img src="docs/screenshots/blackboard.webp" alt="Shu yechimning doskadagi ko'rinishi" width="420"/> |
+| **Issiqlik tenglamasi qatlamlari** | **Sozlamalardagi yangi yil switchlari** |
+| <img src="docs/screenshots/heat.webp" alt="Issiqlik tenglamasi qatlamlari" width="420"/> | <img src="docs/screenshots/settings.webp" alt="Sozlamalardagi yangi yil switchlari" width="420"/> |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-dashboard.webp" alt="Yangi yilgacha hisoblagichli bosh sahifa (Telefonda)" width="240"/>
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-notebook.webp" alt="Har bir usul qadamma-qadam yechiladi (Telefonda)" width="240"/>
+</p>
+
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
+
+## 🎄 Yangi yil bezagi
+
+Dekabrdan martgacha ilova o'zi bezanadi:
+
+- 🎅 **Qorbobo shapkasi** sayt nomida, yuklash ekranida va **Epsi**ning boshida. Epsi loyihaning qahramoni, dumi ε harfi shaklida.
+- ❄️ **Mayin qor** kursordan qochadi va pastda uyulib qoladi, uyumni kursor bilan supurish mumkin.
+- 💡 **Chiroqli girlyanda** yuqori panel ostida yonadi.
+- 🎄 **Yangi yilgacha hisoblagich** yonidagi archada dekabrning har kuni yana bitta chiroq yonadi.
+
+Har bir bezakning sozlamalarda o'z switchi bor. Qorni bitta tugma to'xtatadi, animatsiyalar o'chirilgan bo'lsa u umuman yog'maydi.
 
 ---
 
@@ -49,8 +78,8 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Versiya / Fayl | Tavsif va Arxitektura | To'g'ridan-to'g'ri havola |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_universal.apk) |
 
 > 💡 **Eng so'nggi Android versiyasini olish:**  
 > [GitHub Latest Releases sahifasi](https://github.com/hexjasur/numeric-methods/releases/latest) orqali doimo eng so'nggi `.apk` paketini yuklab olishingiz mumkin.
@@ -61,11 +90,11 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Platforma | Paket formati | Yuklab olish havolasi |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64-setup.exe) |
-| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM paketi (`.rpm`) | [⬇️ Linux .rpm yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods-3.11.0-1.x86_64.rpm) |
-| **Linux (Har qanday tarqatuvchi)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.AppImage) |
+| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64-setup.exe) |
+| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM paketi (`.rpm`) | [⬇️ Linux .rpm yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods-3.12.0-1.x86_64.rpm) |
+| **Linux (Har qanday tarqatuvchi)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.AppImage) |
 
 ---
 
@@ -79,7 +108,7 @@ O'rnatishni talab qilmaydigan to'liq onlayn laboratoriya:
 
 ## 🧮 Mavjud Sonli Usullar (Implemented Methods)
 
-Ilova 6 ta ilmiy yo'nalishga bo'lingan 11 ta asosiy hisoblash usulini o'z ichiga oladi:
+Ilova 6 ta ilmiy yo'nalishga bo'lingan 16 ta asosiy hisoblash usulini o'z ichiga oladi:
 
 ### 1. Algebraik va transsendent tenglamalar
 1. **Yarmiga bo'lish (bisektsiya) usuli** — Oraliqni ketma-ket teng ikkiga bo'lish orqali tenglama ildizini topish.
@@ -93,20 +122,26 @@ Ilova 6 ta ilmiy yo'nalishga bo'lingan 11 ta asosiy hisoblash usulini o'z ichiga
 5. **Nyuton interpolyatsiyasi (bo'lingan ayirmalar)** — Bosqichma-bosqich bo'lingan ayirmalar jadvali va ko'phadni qurish.
 
 ### 4. Sonli integrallash (kvadratura)
-6. **To'g'ri to'rtburchaklar usuli** — Aniq integralni chap, o'ng va o'rta to'rtburchaklar yordamida taqribiy hisoblash.
+6. **To'g'ri to'rtburchaklar usuli** — Aniq integralni chap va o'ng to'rtburchaklar yig'indisi hamda ularning o'rtachasi bilan taqribiy hisoblash.
 7. **Trapetsiyalar usuli** — Egri chiziqni trapetsiyalar yig'indisi bilan taqribiy hisoblash ($O(h^2)$).
 8. **Simpson (parabolalar) usuli** — Ikkinchi tartibli parabolalar yordamida yuqori aniqlikdagi integrallash ($O(h^4)$).
 
 ### 5. Oddiy differensial tenglamalar (Koshi masalasi)
 9. **Eyler usuli** — Birinchi tartibli oddiy differensial tenglamani taqribiy yechish.
 10. **Runge-Kutta usuli (4-tartibli, RK4)** — Oddiy differensial tenglamalar uchun yuqori aniqlikdagi klassik usul.
+11. **Adams ekstrapolyatsiya usuli** — RK4 bilan boshlanib, $q_i = h f(x_i, y_i)$ ning chekli ayirmalari bilan davom etadigan ko'p qadamli usul.
+12. **Chekli ayirmalar usuli (chegaraviy masala)** — $y'' + P(x)y' + Q(x)y = f(x)$ tenglamasini uch diagonalli sistemaga keltirib, progonka bilan yechish.
+13. **Kollokatsiya usuli** — Yechimni tanlangan nuqtalarda tenglamani qanoatlantiradigan bazis funksiyalar bilan ifodalash.
+14. **Galyorkin usuli** — Qoldiqni har bir bazis funksiyaga ortogonal qilib yechimni topish.
 
 ### 6. Xususiy hosilali differensial tenglamalar
-11. **Issiqlik tenglamasi (oshkor va oshkormas chekli ayirmalar)** — $u_t = c^2 u_{xx} + f(x,t)$ tenglamasini oshkor sxema (turg'unlik soni $r$ tekshiriladi) va oshkormas sxema bilan yechish; oshkormas sxemada har bir qatlam progonka usulida hisoblanadi.
+15. **Issiqlik tenglamasi (oshkor va oshkormas chekli ayirmalar)** — $u_t = c^2 u_{xx} + f(x,t)$ tenglamasini oshkor sxema (turg'unlik soni $r$ tekshiriladi) va oshkormas sxema bilan yechish; oshkormas sxemada har bir qatlam progonka usulida hisoblanadi.
+16. **To'lqin tenglamasi** — $u_{tt} = c^2 u_{xx} + f(x,t)$ tenglamasini qatlamma-qatlam yechish, Kurant soni tekshiriladi.
 
 Har bir usulda:
-- 📊 **Interaktiv grafiklar va koordinata o'qlari** (Recharts)
-- 📝 **LaTeX formatdagi matematik formulalar** (KaTeX)
+- 📝 **Qadamma-qadam yechim**: formula, o'rniga qo'yilgan sonlar, oraliq hisob va natija; doskada ko'rish va LaTeX nusxa olish ham mumkin
+- 📊 **Interaktiv grafiklar va koordinata o'qlari**
+- 📐 **LaTeX formatdagi matematik formulalar** (KaTeX)
 - 📋 **Bosqichma-bosqich hisoblash jadvali va auditi**
 - 💾 **Natijalarni nusxalash va rasm (PNG) shaklida yuklab olish**
 
@@ -119,7 +154,7 @@ Har bir usulda:
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Matematika:** [Math.js](https://mathjs.org/) (Simvolik va hisoblash dvigateli)
 - **Formulalar:** [KaTeX](https://katex.org/)
-- **Grafiklar:** [Recharts](https://recharts.org/)
+- **Grafiklar:** loyihaning o'z SVG komponenti (`components/ui/chart.tsx`)
 - **Ikonkalar:** [Lucide React](https://lucide.dev/)
 - **Paket menejeri:** [Bun](https://bun.sh/) (Qat'iy talab)
 
@@ -232,3 +267,6 @@ Ushbu loyiha **Maxsus Tijoriy bo'lmagan va Mualliflikni saqlash Litsenziyasi (Cu
 - **Telegram:** [@KanYonA](https://t.me/KanYonA)
 - **Aloqa:** https://jasurdev.uz/contact/
 
+<p align="center">
+  <img src="docs/brand/footer-winter.svg" width="100%" alt="Yechimlaringiz yaqinlashsin, xatolik esa nolga intilsin"/>
+</p>

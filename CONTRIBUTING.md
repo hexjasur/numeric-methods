@@ -62,37 +62,19 @@ Adding a new mathematical method is one of the most valuable contributions you c
 - Ensure the algorithm handles edge cases gracefully (division by zero, divergence, singular matrices, step size underflow).
 - Maintain numerical stability and document theoretical convergence order (e.g., $O(h^2)$).
 
-### 2. Register in Methods Hub
-Add the method definition to `components/dashboard/methods-hub.tsx`:
-```typescript
-{
-  id: 'your-method',
-  code: '11 / CAT',
-  category: 'equations' | 'linear' | 'interpolation' | 'quadrature' | 'odes',
-  categoryKey: 'dashboard.cat_...',
-  titleKey: 'nav.yourMethod',
-  descKey: 'dashboard.desc_yourMethod',
-  href: '/methods/your-method',
-  formulaTex: '...', // LaTeX formula for KaTeX
-  orderTex: 'O(...)', // Convergence rate
-  icon: YourLucideIcon,
-  accentClass: '...',
-}
-```
+### 2. Register the Method
+Add one entry to `lib/methods.ts` and an icon to `METHOD_ICONS` in `components/shell/navigation.ts`. The sidebar, the catalogue, the page title and the method header all read from there.
 
-### 3. Create the Interactive UI Component
-Create your method component (e.g. `components/your-method.tsx`):
-- **Input Panel:** Allow user to enter function, intervals/step sizes, tolerance, and initial guesses.
-- **Parsing:** Use `mathjs` safely to evaluate functions.
-- **KaTeX Formula Rendering:** Show formulas dynamically with KaTeX.
-- **Interactive Visualization:** Render function plots, roots, secants, or tangent lines using `recharts` and `components/ui/coordinate-axes.tsx`.
-- **Step-by-Step Audit Table:** Display an iteration table with columns for step $n$, values, residuals, and error estimates.
-- **Result Actions:** Include `<ResultActions />` for copying results and downloading high-resolution PNG charts (`modern-screenshot`).
+### 3. Create the Solver, the Notebook and the Page
+- **Solver** (`lib/your-method.ts`): a pure function that parses with `lib/math.ts` and returns every intermediate value. Report wrong input with a key from `errors` in the dictionaries.
+- **Notebook** (`lib/notebook/`): turn the result into steps that teach the method: formula, numbers put in, arithmetic, result. Build the LaTeX with the helpers in `lib/tex.ts`.
+- **Component** (`components/methods/your-method.tsx`): compose `MethodPage`, the fields from `components/method/fields.tsx` and `Solution`, which brings the notebook, blackboard, table and PNG, CSV and print tools. `bisection.tsx` is a short example.
+- **Tests** (`tests/`): check the numbers in `calculators.test.ts` and the solution lines in `notebook.test.ts`, then run `bun test`.
 
 ### 4. Create the Page Route
 Add `app/(workspace)/methods/your-method/page.tsx`:
 ```tsx
-import { YourMethodComponent } from '@/components/your-method';
+import { YourMethodComponent } from '@/components/methods/your-method';
 
 export default function YourMethodPage() {
   return <YourMethodComponent />;
@@ -104,9 +86,6 @@ Add titles, descriptions, and labels across all locale files:
 - `lib/i18n/locales/uz.json` (O'zbekcha)
 - `lib/i18n/locales/ru.json` (Русский)
 - `lib/i18n/locales/en.json` (English)
-
-### 6. Add Navigation Entry
-Register the new route in `components/app-shell.tsx` under the sidebar navigation array.
 
 ---
 

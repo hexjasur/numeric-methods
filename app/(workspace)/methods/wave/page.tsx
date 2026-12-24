@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { WaveEquationMethod } from '@/components/wave-equation-method';
+import { WaveEquationMethod } from '@/components/methods/wave';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

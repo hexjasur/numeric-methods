@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="Numeric Methods v3 — 冬季主题横幅"/>
+  <img src="docs/brand/readme-banner-winter.svg" width="100%" alt="冬季横幅：戴圣诞帽的 Numeric Methods、吉祥物 Epsi 与新年树"/>
 </p>
 
 <p align="center">
@@ -30,13 +30,42 @@
   <a href="README.uz.md"><b>O'zbekcha</b></a>
 </p>
 
----
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
 
-## 📸 截图 (Screenshots)
+## 📸 应用截图
 
-| 仪表盘 | 热传导方程（English） | 移动端（响应式） |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/dashboard.png" alt="仪表盘" width="320"/> | <img src="docs/screenshots/heat-en.png" alt="热传导方程（English）" width="320"/> | <img src="docs/screenshots/mobile-dashboard.png" alt="仪表盘（移动端）" width="150"/> <img src="docs/screenshots/mobile-heat.png" alt="热传导方程（移动端）" width="150"/> |
+<p align="center">
+  <img src="docs/screenshots/dashboard.webp" alt="带新年倒计时的仪表盘" width="100%"/>
+</p>
+
+| 每种方法逐步求解 | 黑板模式下的同一解答 |
+|:---:|:---:|
+| <img src="docs/screenshots/notebook.webp" alt="每种方法逐步求解" width="420"/> | <img src="docs/screenshots/blackboard.webp" alt="黑板模式下的同一解答" width="420"/> |
+| **热传导方程的网格层** | **设置中的新年开关** |
+| <img src="docs/screenshots/heat.webp" alt="热传导方程的网格层" width="420"/> | <img src="docs/screenshots/settings.webp" alt="设置中的新年开关" width="420"/> |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-dashboard.webp" alt="带新年倒计时的仪表盘 (手机端)" width="240"/>
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-notebook.webp" alt="每种方法逐步求解 (手机端)" width="240"/>
+</p>
+
+<p align="center">
+  <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
+</p>
+
+## 🎄 冬季主题
+
+每年 12 月至次年 3 月，应用会自动换上节日装扮：
+
+- 🎅 **圣诞帽**：出现在网站名称、加载画面和吉祥物 **Epsi** 头上，它的尾巴是字母 ε。
+- ❄️ **轻柔的雪**：会避开鼠标指针，并在页面底部积成雪堆，可以用指针扫开。
+- 💡 **彩灯**：在顶部栏下方轮流闪烁。
+- 🎄 **新年倒计时**：旁边的圣诞树在 12 月每天多亮一盏灯。
+
+每项装饰都可以在设置中单独开关。一个按钮即可停雪，关闭动画时则完全不下雪。
 
 ---
 
@@ -48,8 +77,8 @@
 
 | 安装包 | CPU 架构 / 适用机型 | 直链下载地址 (Download URL) |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_universal.apk) |
 
 > 💡 **获取最新版本镜像：**  
 > 您可随时访问 [GitHub Releases 页面](https://github.com/hexjasur/numeric-methods/releases/latest) 查看或下载最新的 APK 安装文件。
@@ -60,11 +89,11 @@
 
 | 操作系统 | 安装包格式 | 下载直链 |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64-setup.exe) |
-| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM 软件包 (`.rpm`) | [⬇️ 下载 RPM 软件包 (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods-3.11.0-1.x86_64.rpm) |
-| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.11.0/Numeric.Methods_3.11.0_amd64.AppImage) |
+| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64-setup.exe) |
+| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM 软件包 (`.rpm`) | [⬇️ 下载 RPM 软件包 (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods-3.12.0-1.x86_64.rpm) |
+| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.AppImage) |
 
 ---
 
@@ -78,7 +107,7 @@
 
 ## 🧮 已实现的数值计算方法 (Algorithms)
 
-本应用完整实现了高等计算数学中的 11 种核心算法，覆盖 6 大计算领域：
+本应用完整实现了高等计算数学中的 16 种核心算法，覆盖 6 大计算领域：
 
 ### 1. 非线性代数与超越方程求根
 - **二分法 (Bisection Method)：** 通过不断将区间 $[a, b]$ 对半折半逼近根所在区间，保证收敛性 ($O(\log_2(1/\varepsilon))$)。
@@ -92,19 +121,25 @@
 - **牛顿差商插值法 (Newton Divided Differences)：** 分步构造差商表，动态计算插值多项式系数。
 
 ### 4. 数值积分 (求积法)
-- **矩形法 (Riemann Midpoint Rule)：** 使用左端点、右端点或中点黎曼矩形逼近定积分。
+- **矩形法 (Rectangle Rule)：** 计算左、右黎曼和以及两者的平均值来逼近定积分。
 - **梯形法 (Trapezoidal Rule)：** 采用一次分段多项式梯形面积进行积分近似 ($O(h^2)$)。
 - **辛普森抛物线法 (Simpson's 1/3 Rule)：** 利用二次抛物线样条求积，具备更高的代数精度 ($O(h^4)$)。
 
 ### 5. 常微分方程初值问题 (ODEs / Cauchy Problem)
 - **欧拉显式法 (Euler's Method)：** 一阶基础步长数值积分算法：$y_{i+1} = y_i + h \cdot f(x_i, y_i)$。
 - **经典四阶龙格-库塔法 (Runge-Kutta 4th Order / RK4)：** 加权综合四个斜率分量的高精度标准积分算法。
+- **亚当斯外推法 (Adams)：** 多步法，先用 RK4 求起始点，再使用 $q_i = h f(x_i, y_i)$ 的有限差分继续计算。
+- **边值问题的有限差分法：** 将 $y'' + P(x)y' + Q(x)y = f(x)$ 化为三对角方程组，并用追赶法求解。
+- **配置法 (Collocation)：** 用在选定点处满足方程的基函数逼近解。
+- **伽辽金法 (Galerkin)：** 使残差与每个基函数正交。
 
 ### 6. 偏微分方程
 - **热传导方程（显式与隐式有限差分）：** 求解 $u_t = c^2 u_{xx} + f(x,t)$，分别使用显式格式（检验稳定性数 $r$）和隐式格式（每一时间层通过追赶法求解三对角方程组）。
+- **波动方程：** 逐层求解 $u_{tt} = c^2 u_{xx} + f(x,t)$，并检验库朗数。
 
 ### ✨ 全算法通用功能亮点
-- 📈 **动态交互式函数图表：** 基于 Recharts 构建，支持缩放、坐标轴自适应与函数轨迹追踪。
+- 📝 **逐步解答：** 每一步都给出公式、代入数值、运算过程和结果，并支持黑板模式和复制 LaTeX。
+- 📈 **动态交互式函数图表：** 轻量 SVG 图表，指针所在处显示精确数值。
 - 📐 **高品质公式排版：** 基于 KaTeX 纯客户端实时渲染 LaTeX 格式数学表达式。
 - 📋 **步骤与审计详情表：** 提供详细的中间变量、误差估计和残差收敛列表。
 - 💾 **多维数据导出：** 支持一键复制表格、CSV 导出以及带时间戳的高清 PNG 矢量图表保存。
@@ -121,7 +156,7 @@
 - **样式方案：** [Tailwind CSS 4](https://tailwindcss.com/)
 - **计算核心：** [Math.js](https://mathjs.org/) (符号解析与数值计算)
 - **数学排版：** [KaTeX](https://katex.org/)
-- **图表库：** [Recharts](https://recharts.org/)
+- **图表库：** 自研 SVG 组件（`components/ui/chart.tsx`）
 - **图标库：** [Lucide React](https://lucide.dev/)
 - **包管理器：** [Bun](https://bun.sh/) (推荐并强制使用)
 
@@ -237,3 +272,6 @@ bun run tauri:android:build --apk --split-per-abi
 - **Telegram 频道/联系：** [@KanYonA](https://t.me/KanYonA)
 - **联系方式：** https://jasurdev.uz/contact/
 
+<p align="center">
+  <img src="docs/brand/footer-winter.svg" width="100%" alt="愿你的解收敛，误差趋于零"/>
+</p>

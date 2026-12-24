@@ -1,8 +1,10 @@
-import { math } from '@/lib/math';
+import { InputError } from '@/lib/errors';
+import { parseReal } from '@/lib/input';
+import { parsePoints, type InputPoint } from '@/lib/lagrange';
+import { polyAdd, polyMultiply, type Polynomial } from '@/lib/polynomial';
 
 export type NewtonInterpolationMode = 'divided' | 'finite';
 export type NewtonDirection = 'forward' | 'backward';
-export type NewtonInputPoint = { x: string; y: string };
 export type NewtonPoint = { index: number; x: number; y: number };
 
 export interface NewtonDifferenceStep {
@@ -40,81 +42,29 @@ export interface NewtonInterpolationResult {
   interpolatedValue: number;
 }
 
-const MIN_POINTS = 2;
-const MAX_POINTS = 12;
-const MAX_INPUT_MAGNITUDE = 1e6;
-
-function parseReal(input: string): number {
-  try {
-    const value = math.evaluate(input);
-    if (
-      typeof value !== 'number' ||
-      !Number.isFinite(value) ||
-      Math.abs(value) > MAX_INPUT_MAGNITUDE
-    ) {
-      throw new Error('invalid');
-    }
-    return value;
-  } catch {
-    throw new Error('newtonInterpolation.err_real');
-  }
-}
-
 function factorial(value: number): number {
   let result = 1;
   for (let i = 2; i <= value; i += 1) result *= i;
   return result;
 }
 
-function multiplyByLinearFactor(coefficients: number[], node: number): number[] {
-  const result = Array.from({ length: coefficients.length + 1 }, () => 0);
-  coefficients.forEach((coefficient, power) => {
-    result[power] -= coefficient * node;
-    result[power + 1] += coefficient;
-  });
-  return result;
-}
-
-function buildExpandedCoefficients(
-  coefficients: number[],
-  basisNodes: number[][],
-): number[] {
-  const expanded = Array.from({ length: coefficients.length }, () => 0);
-  coefficients.forEach((coefficient, index) => {
-    let basis = [1];
-    basisNodes[index].forEach((node) => {
-      basis = multiplyByLinearFactor(basis, node);
-    });
-    basis.forEach((value, power) => {
-      expanded[power] += coefficient * value;
-    });
-  });
-  const scale = Math.max(...expanded.map((value) => Math.abs(value)));
-  const tolerance = Number.EPSILON * scale * 16;
-  return expanded.map((value) => (Math.abs(value) <= tolerance ? 0 : value));
+function expand(coefficients: number[], basisNodes: number[][]): Polynomial {
+  return coefficients.reduce<Polynomial>((sum, coefficient, order) => {
+    const basis = basisNodes[order].reduce<Polynomial>(
+      (product, node) => polyMultiply(product, [-node, 1]),
+      [1],
+    );
+    return polyAdd(sum, basis, coefficient);
+  }, [0]);
 }
 
 export function calculateNewtonInterpolation(
-  inputPoints: NewtonInputPoint[],
+  inputPoints: InputPoint[],
   targetXInput: string,
   mode: NewtonInterpolationMode,
 ): NewtonInterpolationResult {
-  if (inputPoints.length < MIN_POINTS) {
-    throw new Error('newtonInterpolation.err_points_min');
-  }
-  if (inputPoints.length > MAX_POINTS) {
-    throw new Error('newtonInterpolation.err_points_max');
-  }
-
-  const points: NewtonPoint[] = inputPoints.map((point, index) => ({
-    index,
-    x: parseReal(point.x),
-    y: parseReal(point.y),
-  }));
-  if (new Set(points.map((point) => point.x)).size !== points.length) {
-    throw new Error('newtonInterpolation.err_duplicate');
-  }
-  const targetX = parseReal(targetXInput);
+  const points: NewtonPoint[] = parsePoints(inputPoints).map((point, index) => ({ index, ...point }));
+  const targetX = parseReal(targetXInput, 'x*');
   const count = points.length;
   let spacing: number | null = null;
   let direction: NewtonDirection | null = null;
@@ -126,7 +76,7 @@ export function calculateNewtonInterpolation(
       return Math.abs(step - spacing!) <= 1e-9 * Math.max(1, Math.abs(spacing!));
     });
     if (!equallySpaced) {
-      throw new Error('newtonInterpolation.err_spacing');
+      throw new InputError('newtonInterpolation.err_spacing');
     }
     direction = Math.abs(targetX - points[0].x) <= Math.abs(targetX - points[count - 1].x)
       ? 'forward'
@@ -160,7 +110,7 @@ export function calculateNewtonInterpolation(
         ? numerator
         : numerator / denominator;
       if (!Number.isFinite(value)) {
-        throw new Error('newtonInterpolation.err_overflow');
+        throw new InputError('newtonInterpolation.err_overflow');
       }
       differenceTable[index][order] = value;
       differenceSteps.push({
@@ -208,7 +158,7 @@ export function calculateNewtonInterpolation(
     const value = coefficient * productAtTarget;
     interpolatedValue += value;
     if (![productAtTarget, value, interpolatedValue].every(Number.isFinite)) {
-      throw new Error('newtonInterpolation.err_overflow');
+      throw new InputError('newtonInterpolation.err_overflow');
     }
     evaluationTerms.push({
       order,
@@ -220,9 +170,9 @@ export function calculateNewtonInterpolation(
     });
   });
 
-  const expandedCoefficients = buildExpandedCoefficients(coefficients, basisNodes);
+  const expandedCoefficients = expand(coefficients, basisNodes);
   if (!expandedCoefficients.every(Number.isFinite)) {
-    throw new Error('newtonInterpolation.err_overflow');
+    throw new InputError('newtonInterpolation.err_overflow');
   }
 
   return {
@@ -239,9 +189,4 @@ export function calculateNewtonInterpolation(
     expandedCoefficients,
     interpolatedValue,
   };
-}
-
-export function formatNewtonValue(value: number, digits = 8): string {
-  if (!Number.isFinite(value)) return '—';
-  return Number(value.toPrecision(digits)).toString();
 }

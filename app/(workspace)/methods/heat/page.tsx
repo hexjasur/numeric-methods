@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { HeatEquationMethod } from '@/components/heat-equation-method';
+import { HeatEquationMethod } from '@/components/methods/heat';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

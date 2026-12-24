@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BvpFiniteDifferenceMethod } from '@/components/bvp-finite-difference-method';
+import { BvpFiniteDifferenceMethod } from '@/components/methods/bvp';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

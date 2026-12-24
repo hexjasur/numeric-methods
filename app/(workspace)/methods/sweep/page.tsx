@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SweepMethod } from '@/components/sweep-method';
+import { SweepMethod } from '@/components/methods/sweep';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

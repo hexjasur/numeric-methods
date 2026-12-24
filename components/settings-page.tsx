@@ -1,10 +1,12 @@
 'use client';
-import Image from 'next/image';
 
-import { useMemo, useSyncExternalStore } from 'react';
-import katex from 'katex';
-import { PsHero, PsNote, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
+import Image from 'next/image';
+import { useSyncExternalStore } from 'react';
+import { PsHero, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
+import { Segmented } from '@/components/ui/segmented';
+import { Tex } from '@/components/ui/tex';
 import { useI18n, type Locale } from '@/components/i18n-provider';
+import { WinterSettings } from '@/components/winter/winter-settings';
 import { useAppSettings } from '@/components/settings/use-app-settings';
 import {
   getThemePreference,
@@ -12,55 +14,7 @@ import {
   subscribeTheme,
   type ThemePreference,
 } from '@/components/theme-toggle';
-import { writeSettings, type FontSize, type WinterMode } from '@/lib/settings';
-
-interface SegmentOption<T extends string> {
-  value: T;
-  label: string;
-}
-
-function Segmented<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-  disabled = false,
-}: {
-  label: string;
-  value: T;
-  options: SegmentOption<T>[];
-  onChange: (next: T) => void;
-  disabled?: boolean;
-}) {
-  return (
-    <div
-      role="radiogroup"
-      aria-label={label}
-      className="inline-flex flex-wrap gap-1.5 p-1 rounded-lg border border-line bg-bg-2"
-    >
-      {options.map((option) => {
-        const active = option.value === value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            role="radio"
-            aria-checked={active}
-            disabled={disabled}
-            onClick={() => onChange(option.value)}
-            className={`min-h-[40px] px-3.5 rounded-md font-mono text-[12.5px] font-bold tracking-[.04em] transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
-              active
-                ? 'bg-ink text-panel shadow-[0_6px_14px_-8px_var(--ink)]'
-                : 'text-muted hover:text-ink hover:bg-panel'
-            }`}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
+import { writeSettings, type FontSize } from '@/lib/settings';
 
 function Switch({
   label,
@@ -111,19 +65,6 @@ function SettingRow({
   );
 }
 
-function PreviewFormula({ tex }: { tex: string }) {
-  const markup = useMemo(
-    () => katex.renderToString(tex, { throwOnError: false, displayMode: true }),
-    [tex],
-  );
-  return (
-    <div
-      className="w-full max-w-full overflow-x-auto text-cyan [&_.katex-display]:!my-1"
-      dangerouslySetInnerHTML={{ __html: markup }}
-    />
-  );
-}
-
 export function SettingsPage() {
   const { t, locale, setLocale } = useI18n();
   const settings = useAppSettings();
@@ -133,31 +74,25 @@ export function SettingsPage() {
     () => 'system',
   );
 
-  const themeOptions: SegmentOption<ThemePreference>[] = [
+  const themeOptions: Array<{ value: ThemePreference; label: string }> = [
     { value: 'system', label: t('settings.theme_system') },
     { value: 'light', label: t('settings.theme_light') },
     { value: 'dark', label: t('settings.theme_dark') },
   ];
 
-  const localeOptions: SegmentOption<Locale>[] = [
+  const localeOptions: Array<{ value: Locale; label: string }> = [
     { value: 'uz', label: 'ÖZB' },
     { value: 'ru', label: 'RUS' },
     { value: 'en', label: 'ENG' },
   ];
 
-  const winterOptions: SegmentOption<WinterMode>[] = [
-    { value: 'auto', label: t('settings.winter_auto') },
-    { value: 'on', label: t('settings.winter_on') },
-    { value: 'off', label: t('settings.winter_off') },
-  ];
-
-  const contentFontOptions: SegmentOption<FontSize>[] = [
+  const contentFontOptions: Array<{ value: FontSize; label: string }> = [
     { value: 'normal', label: t('settings.content_font_normal') },
     { value: 'large', label: t('settings.content_font_large') },
     { value: 'xl', label: t('settings.content_font_xl') },
   ];
 
-  const mathFontOptions: SegmentOption<FontSize>[] = [
+  const mathFontOptions: Array<{ value: FontSize; label: string }> = [
     { value: 'normal', label: t('settings.math_font_normal') },
     { value: 'large', label: t('settings.math_font_large') },
     { value: 'xl', label: t('settings.math_font_xl') },
@@ -237,12 +172,14 @@ export function SettingsPage() {
             {t('settings.preview_label')}
           </span>
           <p className="text-[15px] leading-relaxed text-ink">{t('settings.preview_paragraph')}</p>
-          <PreviewFormula tex={String.raw`y'' + P(x)y' + Q(x)y = f(x)`} />
+          <Tex block className="overflow-x-auto text-cyan" tex={String.raw`y'' + P(x)y' + Q(x)y = f(x)`} />
         </div>
       </PsPanel>
 
+      <WinterSettings />
+
       <PsPanel>
-        <PsPanelHead eyebrow={t('settings.motion_eyebrow')} title={t('settings.motion_title')} idx="03" />
+        <PsPanelHead eyebrow={t('settings.motion_eyebrow')} title={t('settings.motion_title')} idx="04" />
 
         <SettingRow
           title={t('settings.reduce_label')}
@@ -255,22 +192,6 @@ export function SettingsPage() {
             />
           }
         />
-
-        <SettingRow
-          title={t('settings.winter_label')}
-          description={t('settings.winter_desc')}
-          control={
-            <Segmented
-              label={t('settings.winter_label')}
-              value={settings.winter}
-              options={winterOptions}
-              disabled={settings.reduceMotion}
-              onChange={(next) => writeSettings({ winter: next })}
-            />
-          }
-        />
-
-        {settings.reduceMotion && <PsNote>{t('settings.winter_note')}</PsNote>}
       </PsPanel>
     </>
   );
