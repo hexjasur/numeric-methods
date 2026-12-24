@@ -107,8 +107,8 @@ export async function checkForAppUpdates(): Promise<UpdateInfo | null> {
 
     const release = (await response.json()) as GitHubRelease;
     const latestVersion = release.tag_name.replace(/^v/, '');
-    const available = isNewerVersion(currentVersion, latestVersion);
-
+    // Never fall back to another asset (latest.json, .sig) or the release page:
+    // an update is only offered once the installable file is actually uploaded.
     let primaryAsset: GitHubAsset | undefined;
     if (isAndroid) {
       primaryAsset =
@@ -118,16 +118,12 @@ export async function checkForAppUpdates(): Promise<UpdateInfo | null> {
       primaryAsset = release.assets.find((a) => a.name.endsWith('.exe') || a.name.endsWith('.msi'));
     } else {
       primaryAsset = release.assets.find(
-        (a) => a.name.endsWith('.AppImage') || a.name.endsWith('.deb') || a.name.endsWith('.apk'),
+        (a) => a.name.endsWith('.AppImage') || a.name.endsWith('.deb'),
       );
     }
 
-    if (!primaryAsset && release.assets.length > 0) {
-      primaryAsset = release.assets[0];
-    }
-
-    const fallbackUrl = release.html_url || 'https://github.com/hexjasur/numeric-methods/releases/latest';
-    const downloadUrl = primaryAsset?.browser_download_url || fallbackUrl;
+    const available = isNewerVersion(currentVersion, latestVersion) && primaryAsset !== undefined;
+    const downloadUrl = primaryAsset?.browser_download_url;
 
     return {
       available,

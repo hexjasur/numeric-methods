@@ -240,7 +240,7 @@ bun run tauri:android:build --apk --split-per-abi
 
 ## 🔄 自动更新机制 (Auto-Updater)
 
-- **桌面端 (Windows/Linux)：** 集成 Tauri 原生签名升级插件，通过 `minisign` 公钥验证 GitHub Releases 上的 `latest.json`，支持一键在后台平滑升级。
+- **桌面端 (Windows/Linux)：** 集成 Tauri 原生签名升级插件（`minisign` 公钥验证）。应用启动时检查 GitHub Releases 上的 `latest.json`，经您确认后下载并安装与现有安装方式相同的软件包（NSIS、MSI、AppImage、`.deb` 或 `.rpm`）。安装 `.deb` 或 `.rpm` 更新时需要输入管理员密码。
 - **安卓端：** 应用内置更新检测逻辑，发现新版发布时弹窗提示，并可直接在系统浏览器中调起最新 APK 的快速下载。
 
 ---

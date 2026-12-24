@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-type WindowsPlatform = {
+type ManifestPlatform = {
   signature: string;
   url: string;
 };
@@ -10,29 +10,24 @@ type TauriUpdaterManifest = {
   version: string;
   notes: string;
   pub_date: string;
-  platforms: Record<"windows-x86_64", WindowsPlatform>;
+  platforms: Record<string, ManifestPlatform>;
 };
 
-const [
-  version,
-  repository,
-  tag,
-  installerPath,
-  signaturePath,
-  installerDownloadUrl,
-  outputPath,
-] = process.argv.slice(2);
-if (
-  !version ||
-  !repository ||
-  !tag ||
-  !installerPath ||
-  !signaturePath ||
-  !installerDownloadUrl ||
-  !outputPath
-) {
+// The updater looks up `{os}-{arch}-{bundle type}` first and then `{os}-{arch}`,
+// so every install format gets its own entry. All of them are required.
+const TARGETS: { suffix: string; keys: string[] }[] = [
+  { suffix: "-setup.exe", keys: ["windows-x86_64", "windows-x86_64-nsis"] },
+  { suffix: ".msi", keys: ["windows-x86_64-msi"] },
+  { suffix: ".AppImage", keys: ["linux-x86_64", "linux-x86_64-appimage"] },
+  { suffix: ".deb", keys: ["linux-x86_64-deb"] },
+  { suffix: ".rpm", keys: ["linux-x86_64-rpm"] },
+];
+
+const [version, repository, tag, signaturesDir, outputPath] =
+  process.argv.slice(2);
+if (!version || !repository || !tag || !signaturesDir || !outputPath) {
   throw new Error(
-    "Usage: bun run scripts/generate-updater-manifest.ts <version> <repository> <tag> <installer> <signature> <installer-download-url> <output>",
+    "Usage: bun run scripts/generate-updater-manifest.ts <version> <repository> <tag> <signatures-dir> <output>",
   );
 }
 if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
@@ -45,36 +40,34 @@ if (
   throw new Error("Repository or release tag is invalid.");
 }
 
-const installerName = path.basename(installerPath);
-if (!installerName.toLowerCase().endsWith("-setup.exe")) {
-  throw new Error(
-    `Expected a Windows NSIS setup executable, received: ${installerName}`,
-  );
+const signatureFiles = fs
+  .readdirSync(signaturesDir)
+  .filter((name) => name.endsWith(".sig"));
+const platforms: Record<string, ManifestPlatform> = {};
+
+for (const { suffix, keys } of TARGETS) {
+  const matches = signatureFiles.filter((name) => name.endsWith(`${suffix}.sig`));
+  if (matches.length !== 1) {
+    throw new Error(
+      `Expected exactly one ${suffix}.sig file, found ${matches.length}.`,
+    );
+  }
+  const signature = fs
+    .readFileSync(path.join(signaturesDir, matches[0]), "utf8")
+    .trim();
+  if (!signature) throw new Error(`Signature ${matches[0]} is empty.`);
+
+  // Built from the tag: a draft release reports temporary `untagged-*` URLs.
+  const assetName = matches[0].slice(0, -".sig".length);
+  const url = `https://github.com/${repository}/releases/download/${tag}/${encodeURIComponent(assetName)}`;
+  for (const key of keys) platforms[key] = { signature, url };
 }
-const downloadUrl = new URL(installerDownloadUrl);
-const expectedReleasePath = `/${repository}/releases/download/${tag}/`;
-if (
-  downloadUrl.origin !== "https://github.com" ||
-  !downloadUrl.pathname.startsWith(expectedReleasePath) ||
-  !downloadUrl.pathname.toLowerCase().endsWith("-setup.exe")
-) {
-  throw new Error(
-    "Expected the published GitHub release URL for the Windows NSIS installer.",
-  );
-}
-const signature = fs.readFileSync(signaturePath, "utf8").trim();
-if (!signature) throw new Error("Tauri updater signature is empty.");
 
 const manifest: TauriUpdaterManifest = {
   version,
   notes: process.env.RELEASE_NOTES ?? "",
   pub_date: new Date().toISOString(),
-  platforms: {
-    "windows-x86_64": {
-      signature,
-      url: installerDownloadUrl,
-    },
-  },
+  platforms,
 };
 
 fs.writeFileSync(outputPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
