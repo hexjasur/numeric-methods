@@ -1,3 +1,4 @@
+import { InputError } from '@/lib/errors';
 import type { BvpInput } from '@/lib/bvp-finite-difference';
 
 export const DEFAULT_BVP_INTERVALS = 4;
@@ -20,23 +21,23 @@ function parseBoundary(line: string): { x: number; y: number; derivative: number
   let derivative = 0;
   for (const match of left.matchAll(pattern)) {
     const x = decimal(match[3]);
-    if (!Number.isFinite(x)) throw new Error('Chegara shartidagi nuqta son bo‘lishi kerak.');
+    if (!Number.isFinite(x)) throw new InputError('bvp.err_boundary', { line });
     if (point !== null && Math.abs(point - x) > 1e-10) {
-      throw new Error('Har bir chegaraviy shart bitta x nuqtada berilishi kerak.');
+      throw new InputError('bvp.err_one_point', { line });
     }
     point = x;
     const rawCoefficient = match[1].replace(/\s|\*/g, '');
     const coefficient = rawCoefficient === '' || rawCoefficient === '+' ? 1 : rawCoefficient === '-' ? -1 : decimal(rawCoefficient);
-    if (!Number.isFinite(coefficient)) throw new Error('Chegara shartidagi koeffitsiyentni tushunib bo‘lmadi.');
+    if (!Number.isFinite(coefficient)) throw new InputError('bvp.err_boundary', { line });
     if (match[2]) derivative += coefficient;
     else y += coefficient;
   }
   if (point === null) return null;
   const remainder = left.replace(pattern, '').replace(/[+\-\s*]/g, '');
-  if (remainder) throw new Error(`Chegara shartining ifodasini tushunib bo‘lmadi: ${line}`);
+  if (remainder) throw new InputError('bvp.err_boundary', { line });
   const rhs = decimal(normalizeExpression(rightRaw));
-  if (!Number.isFinite(rhs)) throw new Error('Chegara shartining o‘ng tomoni son bo‘lishi kerak.');
-  if (y === 0 && derivative === 0) throw new Error('Chegara shartida y yoki y′ koeffitsiyenti bo‘lishi kerak.');
+  if (!Number.isFinite(rhs)) throw new InputError('bvp.err_boundary', { line });
+  if (y === 0 && derivative === 0) throw new InputError('bvp.err_boundary', { line });
   return { x: point, y, derivative, rhs };
 }
 
@@ -81,7 +82,7 @@ function parseOde(line: string): { p: string; q: string; f: string } {
     .replace(/\s+/g, ' ');
   const equation = normalized.split('=');
   if (equation.length !== 2 || !equation[0].includes("''")) {
-    throw new Error('Differensial tenglamani y″ + P(x)y′ + Q(x)y = f(x) ko‘rinishida kiriting.');
+    throw new InputError('bvp.err_equation');
   }
   const lhs = equation[0].replace(/y\s*''/g, '').trim();
   const pTerms: string[] = [];
@@ -89,10 +90,10 @@ function parseOde(line: string): { p: string; q: string; f: string } {
   for (const term of splitTerms(lhs)) {
     if (term.includes("y'")) pTerms.push(coefficientOf(term, "y'"));
     else if (term.includes('y')) qTerms.push(coefficientOf(term, 'y'));
-    else if (term) throw new Error(`Tenglamadagi qo‘shimcha hadni ajratib bo‘lmadi: ${term}`);
+    else if (term) throw new InputError('bvp.err_term', { term });
   }
   const rhs = normalizeExpression(equation[1]);
-  if (!rhs) throw new Error('Tenglamaning o‘ng tomoni bo‘sh qolmasligi kerak.');
+  if (!rhs) throw new InputError('bvp.err_equation');
   return { p: pTerms.join(' + ').replace(/\+ -/g, '- ') || '0', q: qTerms.join(' + ').replace(/\+ -/g, '- ') || '0', f: rhs };
 }
 
@@ -101,22 +102,22 @@ export function parseBvpProblem(text: string, current: BvpInput): BvpInput {
   const stepLine = text.match(/\bh\s*=\s*(\d+(?:[.,]\d+)?)/i);
   const requestedStep = stepLine ? decimal(stepLine[1]) : null;
   if (requestedStep !== null && (!Number.isFinite(requestedStep) || requestedStep <= 0)) {
-    throw new Error('h musbat son bo‘lishi kerak.');
+    throw new InputError('errors.positive', { label: 'h' });
   }
 
   const odeLine = lines.find((line) => /y\s*[′’]{2}|y\s*''/.test(line));
-  if (!odeLine) throw new Error('Ikkinchi tartibli tenglamani kiriting (masalan: y″ - x y′ + 2x y = 0.8).');
+  if (!odeLine) throw new InputError('bvp.err_equation');
   const ode = parseOde(odeLine);
   const boundaries = lines.map((line) => parseBoundary(line)).filter((item) => item !== null);
-  if (boundaries.length !== 2) throw new Error('Chap va o‘ng chegaraviy shartlarni alohida kiriting.');
+  if (boundaries.length !== 2) throw new InputError('bvp.err_two_boundaries');
   const [first, second] = boundaries.sort((a, b) => a.x - b.x);
-  if (first.x >= second.x) throw new Error('O‘ng chegara chap chegaradan katta bo‘lishi kerak.');
+  if (first.x >= second.x) throw new InputError('errors.order');
   const intervalCount = requestedStep === null
     ? DEFAULT_BVP_INTERVALS
     : (second.x - first.x) / requestedStep;
   const roundedCount = Math.round(intervalCount);
   if (roundedCount < 2 || roundedCount > 80 || Math.abs(intervalCount - roundedCount) > 1e-8) {
-    throw new Error('Kesma uzunligi h ga butun marta bo‘linishi kerak (2–80 ta qadam).');
+    throw new InputError('bvp.err_step');
   }
   const h = (second.x - first.x) / roundedCount;
   return {
