@@ -6,8 +6,6 @@ import { TopLoader } from "@/components/top-loader";
 import { SplashScreen } from "@/components/splash-screen";
 import { siteConfig } from "@/lib/config";
 import { RootJsonLd } from "@/components/seo/json-ld";
-import { WinterDecor } from "@/components/winter/winter-decor";
-import { WINTER_MONTHS } from "@/lib/winter-season";
 
 const geistSans = { variable: "--font-geist-sans" };
 const geistMono = { variable: "--font-geist-mono" };
@@ -133,13 +131,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 try {
   const settings = JSON.parse(localStorage.getItem("app-settings") || "{}");
   const reduceMotion = settings.reduceMotion === true;
-  const mode = settings.winter === "on" || settings.winter === "off" ? settings.winter : "auto";
-  const winterMonths = ${JSON.stringify(WINTER_MONTHS)};
   document.documentElement.dataset.reduceMotion = reduceMotion ? "true" : "false";
-  const winterOn = !reduceMotion && (mode === "on" || (mode === "auto" && winterMonths.includes(new Date().getMonth() + 1)));
-  if (winterOn) {
-    document.documentElement.dataset.winter = "true";
-  }
   const contentScale = ${JSON.stringify({ normal: 1, large: 1.125, xl: 1.25 })}[settings.contentFontSize] || 1;
   const mathScale = ${JSON.stringify({ normal: 1, large: 1.2, xl: 1.4 })}[settings.mathFontSize] || 1;
   document.documentElement.style.setProperty("--content-font-scale", String(contentScale));
@@ -150,7 +142,6 @@ try {
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <SplashScreen />
-        <WinterDecor />
         <TopLoader />
         <I18nProvider>
           <ToastProvider>{children}</ToastProvider>

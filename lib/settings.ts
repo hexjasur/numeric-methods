@@ -1,15 +1,9 @@
-import { isWinterSeason } from '@/lib/winter-season';
-
-/** `auto` follows the season, `on`/`off` override it. */
-export type WinterMode = 'auto' | 'on' | 'off';
-
 /** Three steps are enough to feel a difference without needing a free-form slider. */
 export type FontSize = 'normal' | 'large' | 'xl';
 
 export interface AppSettings {
-  /** Turns off every animation, the splash screen and the winter decorations. */
+  /** Turns off every animation and the splash screen. */
   reduceMotion: boolean;
-  winter: WinterMode;
   /** Scales the body text inside the page content only (not the sidebar/navbar). */
   contentFontSize: FontSize;
   /** Scales KaTeX-rendered math on top of the content scale. */
@@ -18,7 +12,6 @@ export interface AppSettings {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   reduceMotion: false,
-  winter: 'auto',
   contentFontSize: 'normal',
   mathFontSize: 'normal',
 };
@@ -51,13 +44,8 @@ export function parseSettings(raw: string | null): AppSettings {
     const parsed: unknown = JSON.parse(raw);
     if (typeof parsed !== 'object' || parsed === null) return DEFAULT_SETTINGS;
     const obj = parsed as Record<string, unknown>;
-    const winter: WinterMode =
-      obj.winter === 'on' || obj.winter === 'off' || obj.winter === 'auto'
-        ? obj.winter
-        : DEFAULT_SETTINGS.winter;
     return {
       reduceMotion: obj.reduceMotion === true,
-      winter,
       contentFontSize: parseFontSize(obj.contentFontSize, DEFAULT_SETTINGS.contentFontSize),
       mathFontSize: parseFontSize(obj.mathFontSize, DEFAULT_SETTINGS.mathFontSize),
     };
@@ -66,23 +54,10 @@ export function parseSettings(raw: string | null): AppSettings {
   }
 }
 
-/** Winter decorations show only when motion is allowed and the mode says so. */
-export function isWinterActive(settings: AppSettings, now: Date = new Date()): boolean {
-  if (settings.reduceMotion) return false;
-  if (settings.winter === 'on') return true;
-  if (settings.winter === 'off') return false;
-  return isWinterSeason(now);
-}
-
 /** Mirrors settings onto <html> so CSS can react without waiting for React. */
 export function applySettingsToDocument(settings: AppSettings): void {
   const root = document.documentElement;
   root.dataset.reduceMotion = settings.reduceMotion ? 'true' : 'false';
-  if (isWinterActive(settings)) {
-    root.dataset.winter = 'true';
-  } else {
-    delete root.dataset.winter;
-  }
   root.style.setProperty('--content-font-scale', String(CONTENT_FONT_SCALE[settings.contentFontSize]));
   root.style.setProperty('--math-font-scale', String(MATH_FONT_SCALE[settings.mathFontSize]));
 }

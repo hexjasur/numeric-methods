@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 import { useMemo, useSyncExternalStore } from 'react';
 import katex from 'katex';
-import { PsHero, PsNote, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
+import { PsHero, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { useI18n, type Locale } from '@/components/i18n-provider';
 import { useAppSettings } from '@/components/settings/use-app-settings';
 import {
@@ -12,7 +12,7 @@ import {
   subscribeTheme,
   type ThemePreference,
 } from '@/components/theme-toggle';
-import { writeSettings, type FontSize, type WinterMode } from '@/lib/settings';
+import { writeSettings, type FontSize } from '@/lib/settings';
 
 interface SegmentOption<T extends string> {
   value: T;
@@ -145,11 +145,6 @@ export function SettingsPage() {
     { value: 'en', label: 'ENG' },
   ];
 
-  const winterOptions: SegmentOption<WinterMode>[] = [
-    { value: 'auto', label: t('settings.winter_auto') },
-    { value: 'on', label: t('settings.winter_on') },
-    { value: 'off', label: t('settings.winter_off') },
-  ];
 
   const contentFontOptions: SegmentOption<FontSize>[] = [
     { value: 'normal', label: t('settings.content_font_normal') },
@@ -255,22 +250,6 @@ export function SettingsPage() {
             />
           }
         />
-
-        <SettingRow
-          title={t('settings.winter_label')}
-          description={t('settings.winter_desc')}
-          control={
-            <Segmented
-              label={t('settings.winter_label')}
-              value={settings.winter}
-              options={winterOptions}
-              disabled={settings.reduceMotion}
-              onChange={(next) => writeSettings({ winter: next })}
-            />
-          }
-        />
-
-        {settings.reduceMotion && <PsNote>{t('settings.winter_note')}</PsNote>}
       </PsPanel>
     </>
   );

@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import { SantaHat } from '@/components/winter/santa-hat';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useMemo, useRef } from 'react';
@@ -54,7 +53,6 @@ import { LangToggle } from '@/components/lang-toggle';
 import { useI18n } from '@/components/i18n-provider';
 import { UpdaterHost } from '@/components/updater/updater-host';
 import { UpdateProvider } from '@/components/updater/update-context';
-import { useWinterSeason } from '@/components/winter/use-winter-season';
 import { useIsTauri } from '@/lib/use-is-tauri';
 import { UpdateCheckButton } from '@/components/updater/update-check-button';
 import { BackToTop } from '@/components/back-to-top';
@@ -67,7 +65,6 @@ export function AppShell({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const winter = useWinterSeason();
   const isTauri = useIsTauri();
   const { t } = useI18n();
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
@@ -317,16 +314,11 @@ export function AppShell({
             aria-label="Sonli Usullar bosh sahifasi"
           >
             <span className="grid place-items-center w-[46px] h-[46px]">
-              {winter ? (
-                <Image src="/brand/logo-winter.svg" width={40} height={40} alt="Sonli Usullar" />
-              ) : (
-                <Image src={logo} width={40} height={40} alt="Sonli Usullar" />
-              )}
+              <Image src={logo} width={40} height={40} alt="Sonli Usullar" />
             </span>
             <span className="flex flex-col leading-none">
               <strong className="relative self-start text-[15px] font-bold tracking-[.16em]">
                 {t('app.title')}
-                {winter && <SantaHat className="-top-[10px] left-[8px] -rotate-[12deg]" />}
               </strong>
               <small className="mt-[7px] font-mono text-[11.5px] font-semibold tracking-[.08em] text-muted">
                 {t('app.subtitle')}

@@ -635,15 +635,9 @@
     "preview_label": "Live example",
     "preview_paragraph": "This is a sample paragraph. When you click the buttons above, the size of this text and the formula below changes immediately.",
     "motion_eyebrow": "Motion",
-    "motion_title": "Animations and decorations",
+    "motion_title": "Animations",
     "reduce_label": "Turn off animations",
-    "reduce_desc": "Turns off all animations, the loading screen and the New Year decorations. The site runs faster and lighter.",
-    "winter_label": "New Year decorations",
-    "winter_desc": "Light strings and snow. In Auto mode they show from December to March only.",
-    "winter_auto": "Auto",
-    "winter_on": "On",
-    "winter_off": "Off",
-    "winter_note": "Animations are off, so the decorations are hidden."
+    "reduce_desc": "Turns off all animations and the loading screen. The site runs faster and lighter."
   },
   "wave": {
     "eyebrow": "Hyperbolic equation · grid method",

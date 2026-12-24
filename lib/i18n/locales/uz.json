@@ -635,15 +635,9 @@
     "preview_label": "Namuna (jonli köriniş)",
     "preview_paragraph": "Bu — oddiy matn namunasi. Yuqoridagi tugmalarni bosganingizda, şu matn va pastdagi formula ölçami darhol özgaradi.",
     "motion_eyebrow": "Harakat",
-    "motion_title": "Animatsiya va bezaklar",
+    "motion_title": "Animatsiyalar",
     "reduce_label": "Animatsiyalarni öçiriş",
-    "reduce_desc": "Yoqilganda barça animatsiyalar, yuklaş ekrani va yangi yil bezaklari öçadi. Sayt tezroq va yengilroq işlaydi.",
-    "winter_label": "Yangi yil bezaklari",
-    "winter_desc": "Qişki lampoçkalar va qor. Avto rejimda faqat dekabr–mart oylarida körinadi.",
-    "winter_auto": "Avto",
-    "winter_on": "Yoqiş",
-    "winter_off": "Öçiriş",
-    "winter_note": "Animatsiyalar öçirilgan, şuning uçun bezaklar körsatilmaydi."
+    "reduce_desc": "Yoqilganda barça animatsiyalar va yuklaş ekrani öçadi. Sayt tezroq va yengilroq işlaydi."
   },
   "wave": {
     "eyebrow": "Giperbolik tenglama · Tör usuli",
