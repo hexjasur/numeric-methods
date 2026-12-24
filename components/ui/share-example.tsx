@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 
@@ -73,19 +73,15 @@ export function ShareExampleModal({ open, onClose }: { open: boolean; onClose: (
   const { t } = useI18n();
   const [note, setNote] = useState('');
   const [copied, setCopied] = useState(false);
-  const areaRef = useRef<HTMLTextAreaElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    areaRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+    const dialog = dialogRef.current;
+    if (open && dialog && !dialog.open) dialog.showModal();
+    if (!open && dialog?.open) dialog.close();
+  }, [open]);
 
-  const copy = useCallback(async () => {
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(buildShareUrl(note));
       setCopied(true);
@@ -93,25 +89,20 @@ export function ShareExampleModal({ open, onClose }: { open: boolean; onClose: (
     } catch {
       setCopied(false);
     }
-  }, [note]);
+  };
 
-  if (!open) return null;
-
+  // The browser itself traps the focus, closes on Escape and returns the focus afterwards
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        onClick={onClose}
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="share-example-title"
-        className="relative w-full max-w-md rounded-xl border border-line bg-panel p-5 shadow-2xl"
-      >
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="share-example-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-line bg-panel p-0 text-ink shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+    >
+      <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <h2 id="share-example-title" className="text-lg font-bold text-ink">
             {t('share.title')}
@@ -134,7 +125,7 @@ export function ShareExampleModal({ open, onClose }: { open: boolean; onClose: (
             </span>
           </span>
           <textarea
-            ref={areaRef}
+            autoFocus
             rows={2}
             maxLength={SHARE_NOTE_MAX}
             value={note}
@@ -154,6 +145,6 @@ export function ShareExampleModal({ open, onClose }: { open: boolean; onClose: (
           {copied ? t('share.copied') : t('share.copy')}
         </button>
       </div>
-    </div>
+    </dialog>
   );
 }
