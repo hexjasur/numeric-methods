@@ -7,6 +7,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.13.0](https://github.com/hexjasur/numeric-methods/compare/v3.12.0...v3.13.0) (2026-12-24)
+
+
+### ✨ Features
+
+* **boundary:** solve collocation and Galerkin step by step ✨ ([8d77963](https://github.com/hexjasur/numeric-methods/commit/8d779637bcebb0dd54a018f1b8e6d7ada2a510f9))
+* **dashboard:** count down to the New Year beside a tree 🎄 ([ad7a31c](https://github.com/hexjasur/numeric-methods/commit/ad7a31cc6628a91795f0b04da1ec086ad2e3f487))
+* **i18n:** add notebook and error texts in three languages ✨ ([3ff6e79](https://github.com/hexjasur/numeric-methods/commit/3ff6e796500678d360131657b0aa3542d71604fb))
+* **interpolation:** expand Lagrange and Newton polynomials step by step ✨ ([66fcf62](https://github.com/hexjasur/numeric-methods/commit/66fcf62d9387be4bb65756fb14b6c48de9f0365c))
+* **linear:** solve the sweep and finite differences step by step ✨ ([b5eaf0d](https://github.com/hexjasur/numeric-methods/commit/b5eaf0d0e1111d0225de60b0ad8da45e37ac1ec2))
+* **mascot:** draw Epsi, the epsilon-tailed helper ✨ ([a8bf1ef](https://github.com/hexjasur/numeric-methods/commit/a8bf1ef962375129038cd8902f9320fa581f64d4))
+* **method:** add one frame for every calculator ✨ ([8039598](https://github.com/hexjasur/numeric-methods/commit/803959819d9673d78ed156c5c2a021473f89c1a2))
+* notebook solutions for every method and a new winter look ✨ ([06aa0a3](https://github.com/hexjasur/numeric-methods/commit/06aa0a3b67d2c1c1778365e96e0396a2bf47747a))
+* **notebook:** show solutions on squared paper and a blackboard ✨ ([976b9f5](https://github.com/hexjasur/numeric-methods/commit/976b9f5ccd6003578784bfa02ee802ccc02d3e5d))
+* **ode:** solve Euler, Runge-Kutta and Adams step by step ✨ ([d6ac5a5](https://github.com/hexjasur/numeric-methods/commit/d6ac5a5ad8d2140258501dc2d92305745d868df2))
+* **pde:** solve heat and wave grids layer by layer ✨ ([0ec5283](https://github.com/hexjasur/numeric-methods/commit/0ec528327c5807b3e3309ab5d34418972aabc348))
+* **quadrature:** solve the three integral rules step by step ✨ ([ee2869b](https://github.com/hexjasur/numeric-methods/commit/ee2869bca9f85aee4ce264c802ba178d5d4c7dd6))
+* **roots:** solve bisection and Newton step by step ✨ ([d2aaa4d](https://github.com/hexjasur/numeric-methods/commit/d2aaa4d6e6bdc2fa7dccb84779f57be1450e0cb7))
+* **settings:** choose the New Year look with snowball switches ✨ ([7017c86](https://github.com/hexjasur/numeric-methods/commit/7017c8618317caf57ab89a09e4165f6491e145f9))
+* **splash:** drop a hat on the logo and open the page sooner ✨ ([7e2974a](https://github.com/hexjasur/numeric-methods/commit/7e2974a3b8fa1c1ce3b887ea73a00a4ba6bf7540))
+* **tex:** break long calculations over several lines ✨ ([62137a9](https://github.com/hexjasur/numeric-methods/commit/62137a910f6432e2223a196e8e0bfc47e29fe3fe))
+* **tex:** write formulas with substituted numbers ✨ ([0da46ac](https://github.com/hexjasur/numeric-methods/commit/0da46acee1e041ebafe572e85eb063ffc4b8301b))
+* **ui:** add shared formula, chart and result tools ✨ ([0975136](https://github.com/hexjasur/numeric-methods/commit/09751361dd6e7bc6b37cb3d879832e30aea74a32))
+* **winter:** hang a string of lights under the header ✨ ([cf39bb8](https://github.com/hexjasur/numeric-methods/commit/cf39bb8db4864826cf8d44d8805e743d18a430d8))
+* **winter:** keep New Year choices in the settings ✨ ([10408dc](https://github.com/hexjasur/numeric-methods/commit/10408dc7e8168a392a738628017fa2752c5cc4e5))
+* **winter:** let soft snow fall and settle into a drift ❄️ ([c7751fc](https://github.com/hexjasur/numeric-methods/commit/c7751fc0bbafd85e20672a8d8960265682388a67))
+* **winter:** put Santa hats on the site name and Epsi 🎅 ([5e8174f](https://github.com/hexjasur/numeric-methods/commit/5e8174fb79765b24fad0c6fb47417443f065bdf8))
+
+
+### 🐛 Bug Fixes
+
+* **ci:** clear untracked security.json before switching to security-reports 🔧 ([ef87064](https://github.com/hexjasur/numeric-methods/commit/ef870643c8b402065439429d6c59f740d4bdce42))
+* **download:** show scan labels instead of raw keys 🐛 ([bb26334](https://github.com/hexjasur/numeric-methods/commit/bb2633402f2dbc1abefbf2163ac2aa2de58d8bc1))
+* **export:** keep the answer in PNG and fill the page in print 🐛 ([8cd565d](https://github.com/hexjasur/numeric-methods/commit/8cd565dabd256eb9f46fc4adb8fff32d7950e40b))
+* **i18n:** headline no longer starts a line with a comma 🐛 ([4cb71ee](https://github.com/hexjasur/numeric-methods/commit/4cb71eea2775c51a5abbc35260407176306760fa))
+* **i18n:** let Epsi invite the student in warmer words 🐛 ([d71adfe](https://github.com/hexjasur/numeric-methods/commit/d71adfeccd05904e0c3d913783d0475e28277e0d))
+* **learn:** load the KaTeX styles once and use the new alphabet 🐛 ([ab6c99f](https://github.com/hexjasur/numeric-methods/commit/ab6c99feff9e7c45b6d110188f5ad369b94754e5))
+* **notebook:** continue long sums on the next line 🐛 ([e4ec622](https://github.com/hexjasur/numeric-methods/commit/e4ec622935a200e37e4c4abfac7f52d7552267fd))
+* **shell:** keep status dots still for reduced motion 🐛 ([a8bde11](https://github.com/hexjasur/numeric-methods/commit/a8bde11de8afdf6df36d64f176eb08e5754645ee))
+* **theme:** follow the device theme and survive blocked storage 🐛 ([1f375d0](https://github.com/hexjasur/numeric-methods/commit/1f375d0ed18bce0b3eb4d4ad2c2cdd9654b4d0f4))
+* **ui:** scroll up without animation when motion is off 🐛 ([4149c67](https://github.com/hexjasur/numeric-methods/commit/4149c67018d66da12d88213b13f414eb3aed7254))
+
+
+### ⚡️ Performance
+
+* **i18n:** download Russian and English texts on demand ⚡️ ([a78c2b5](https://github.com/hexjasur/numeric-methods/commit/a78c2b50112a8e268e89947c06956b5606de5c79))
+* **math:** use the number-only mathjs build ⚡️ ([f72d30e](https://github.com/hexjasur/numeric-methods/commit/f72d30e33c1e84c8394a6201801baf5d72d1027b))
+* **settings:** stop hidden animations in the winter preview ⚡️ ([58210ab](https://github.com/hexjasur/numeric-methods/commit/58210abff36dc5a7c504b50ab77738c68fa10b9c))
+
+
+### ♻️ Refactors
+
+* **i18n:** give every method the same set of texts ♻️ ([7b1bc95](https://github.com/hexjasur/numeric-methods/commit/7b1bc958c1b1322d18f1abf29eeb1f271e56b21b))
+* **lib:** add one shared numerical core ♻️ ([e456976](https://github.com/hexjasur/numeric-methods/commit/e4569769cbbfc02729af09077464eb1dbc9e3474))
+* **lib:** add shared problem types for ODE, integrals and PDE ♻️ ([8b26156](https://github.com/hexjasur/numeric-methods/commit/8b261561d9ec649cb419d2a9d41a989213118730))
+* **lib:** describe all methods in one registry ♻️ ([81eeeb0](https://github.com/hexjasur/numeric-methods/commit/81eeeb070e22c789a67cc99b501785c684c269ca))
+* **settings:** share one segmented control ♻️ ([b2af560](https://github.com/hexjasur/numeric-methods/commit/b2af560d01d203d04c890964fc1aa087f71b3055))
+* **share:** use the native dialog ♻️ ([70b8f53](https://github.com/hexjasur/numeric-methods/commit/70b8f53d2c125e3f551639ddb7b40e4177821819))
+* **shell:** build menus, titles and catalogue from one list ♻️ ([16ae11c](https://github.com/hexjasur/numeric-methods/commit/16ae11c8d876b97418ffea98dadb0c368616b3bd))
+* **winter:** remove the old New Year decorations ♻️ ([77e19e8](https://github.com/hexjasur/numeric-methods/commit/77e19e8161faeeff5dd8568f4394f63c3255e13e))
+
 ## [3.12.0](https://github.com/hexjasur/numeric-methods/compare/v3.11.0...v3.12.0) (2026-12-19)
 
 
