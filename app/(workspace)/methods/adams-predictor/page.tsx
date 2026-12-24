@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AdamsPredictorMethod } from '@/components/adams-predictor-method';
+import { AdamsPredictorMethod } from '@/components/methods/adams-predictor';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 
