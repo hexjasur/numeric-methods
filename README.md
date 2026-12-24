@@ -103,7 +103,7 @@ The application includes 11 fundamental applied-mathematics algorithms divided i
 - **Heat Equation (Explicit & Implicit Finite Differences):** Solves $u_t = c^2 u_{xx} + f(x,t)$ with an explicit scheme (stability number $r$ is checked) and an implicit scheme, where each time layer is solved with the sweep method.
 
 ### ✨ Key Features Across All Solvers
-- 📈 **Dynamic Interactive Charts:** Powered by Recharts and custom coordinate axes with zoom, inspection, and function traces.
+- 📈 **Dynamic Interactive Charts:** Lightweight SVG plots with exact values under the pointer.
 - 📐 **Instant Formula Typography:** High-speed client-side math typesetting via KaTeX.
 - 📋 **Audit Tables & Intermediate Steps:** Complete step-by-step arithmetic tables showing residuals, error bounds, and convergence.
 - 💾 **Export Options:** One-click table copying, raw CSV export, and high-resolution PNG snapshot download with timestamps.
@@ -120,7 +120,7 @@ The application includes 11 fundamental applied-mathematics algorithms divided i
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Math Engine:** [Math.js](https://mathjs.org/) (Symbolic parsing & numerical evaluation)
 - **Typography:** [KaTeX](https://katex.org/)
-- **Charts:** [Recharts](https://recharts.org/)
+- **Charts:** own SVG component (`components/ui/chart.tsx`)
 - **Icons:** [Lucide React](https://lucide.dev/)
 - **Package Manager:** [Bun](https://bun.sh/) (Strict requirement)
 
