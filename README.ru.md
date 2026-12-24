@@ -239,7 +239,7 @@ bun run tauri:android:build --apk --split-per-abi
 
 ## 🔄 Автоматические Обновления (Auto-Updater)
 
-- **Desktop (Windows/Linux):** Встроенный механизм Tauri Updater проверяет файл манифеста `latest.json` в GitHub Releases по цифровой подписи `minisign` и обновляет приложение бесшовно.
+- **Desktop (Windows/Linux):** Встроенный Tauri Updater (подпись `minisign`). При запуске приложение проверяет `latest.json` в GitHub Releases и после вашего подтверждения скачивает и устанавливает пакет того же типа, что у вас (NSIS, MSI, AppImage, `.deb` или `.rpm`). Для `.deb` и `.rpm` потребуется пароль администратора.
 - **Android:** Встроенный детектор отслеживает свежие версии через GitHub API и предлагает обновиться, открывая прямую ссылку на APK в системном браузере.
 
 ---

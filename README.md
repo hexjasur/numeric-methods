@@ -239,7 +239,7 @@ Generated APKs are located in:
 
 ## 🔄 Automatic Updates (Auto-Updater)
 
-- **Desktop (Windows/Linux):** Integrated with Tauri's native signed updater (`minisign` public key). Automatically checks `latest.json` on GitHub Releases and updates in the background.
+- **Desktop (Windows/Linux):** Integrated with Tauri's native signed updater (`minisign` public key). The app checks `latest.json` on GitHub Releases at launch and, after you confirm, downloads and installs the same package type you have (NSIS, MSI, AppImage, `.deb` or `.rpm`). Installing a `.deb` or `.rpm` update asks for your administrator password.
 - **Android:** Embedded updater detector notifies users whenever a newer APK is released and opens the direct download link in the system browser.
 
 ---

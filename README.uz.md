@@ -235,7 +235,7 @@ Yaratilgan tayyor `.apk` fayllar `src-tauri/gen/android/app/build/outputs/apk/` 
 
 ## 🔄 Avtomatik Yangilanish (Auto-Updater)
 
-- **Desktop (Windows/Linux):** Tauri Updater orqali imzolangan (`minisign`) relizlarni avtomatik aniqlaydi va bir bosishda yangilaydi.
+- **Desktop (Windows/Linux):** Tauri Updater (`minisign` imzosi). Ilova işga tuşganda GitHub Releases'dagi `latest.json`ni tekşiradi va siz tasdiqlasangiz, örnatilgan paket turiga mos yangilanişni (NSIS, MSI, AppImage, `.deb` yoki `.rpm`) yuklab örnatadi. `.deb` va `.rpm` uçun administrator paroli söraladi.
 - **Android:** Ilova ichida yangi versiya e'lon qilinganida avtomatik xabarnoma chiqadi va yangi APK yuklab olish manziliga yo'naltiradi.
 
 ---
