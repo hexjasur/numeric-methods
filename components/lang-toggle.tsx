@@ -5,7 +5,7 @@ import { Languages, ChevronDown } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 
 export function LangToggle() {
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, t } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -36,7 +36,7 @@ export function LangToggle() {
             ? 'border-[var(--brand)] text-[var(--brand)] bg-[var(--brand-soft)] shadow-sm' 
             : 'border-[var(--line)] text-[var(--muted)] hover:border-[var(--brand)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]'
         }`}
-        aria-label="Tilni o‘zgartirish"
+        aria-label={t('a11y.language')}
         aria-expanded={open}
       >
         <div className="flex items-center gap-2">
@@ -57,10 +57,10 @@ export function LangToggle() {
                   setLocale(opt.value);
                   setOpen(false);
                 }}
-                className={`group flex w-full items-center justify-center rounded-md px-2 py-2 font-mono text-xs font-bold transition-all ${
+                className={`group flex w-full items-center justify-center rounded-md px-2 py-2 font-mono text-xs font-bold transition-colors ${
                   active 
                     ? 'bg-[var(--ink)] text-[var(--brand)] shadow-[0_4px_12px_-6px_var(--ink)]' 
-                    : 'text-[var(--muted)] hover:bg-[var(--bg-2)] hover:text-[var(--ink)] hover:-translate-y-[1px] hover:shadow-sm font-semibold'
+                    : 'text-[var(--muted)] hover:bg-[var(--bg-2)] hover:text-[var(--ink)] font-semibold'
                 }`}
               >
                 {opt.label}
