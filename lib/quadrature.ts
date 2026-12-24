@@ -1,6 +1,6 @@
 import { InputError } from '@/lib/errors';
 import { parseFunction, parseInteger, parseReal } from '@/lib/input';
-import { formulaOf, type Formula } from '@/lib/tex';
+import { formulaOf, num, type Formula } from '@/lib/tex';
 
 // Rectangle, trapezoid and Simpson rules share one grid, one parser and one reference value.
 
@@ -77,7 +77,7 @@ export function prepareQuadrature(input: QuadratureInput, even = false): Quadrat
     h,
     nodes,
     formula,
-    integralTex: `\\int_{${a}}^{${b}} ${needsBrackets ? `\\left(${formula.tex}\\right)` : formula.tex}\\,dx`,
+    integralTex: `\\int_{${num(a)}}^{${num(b)}} ${needsBrackets ? `\\left(${formula.tex}\\right)` : formula.tex}\\,dx`,
     inner: nodes.slice(1, -1).reduce((sum, node) => sum + node.y, 0),
     reference: estimate,
   };

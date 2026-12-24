@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { RectangleMethod } from '@/components/rectangle-method';
+import { RectangleMethod } from '@/components/methods/rectangles';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 
