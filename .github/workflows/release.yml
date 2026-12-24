@@ -165,8 +165,10 @@ jobs:
           tagName: v${{ needs.check-version.outputs.version }}
           releaseName: 'Numeric Methods v${{ needs.check-version.outputs.version }}'
           releaseBody: ${{ steps.changelog.outputs.body }}
-          releaseDraft: false
+          releaseDraft: true
           prerelease: false
+          # The publish job writes latest.json once every platform has been uploaded.
+          includeUpdaterJson: false
 
       - name: Normalize release title
         if: matrix.platform == 'windows-latest'
@@ -176,37 +178,6 @@ jobs:
         run: |
           $version = "${{ needs.check-version.outputs.version }}"
           gh release edit "v$version" --repo $env:GITHUB_REPOSITORY --title "Numeric Methods v$version"
-
-      - name: Generate and publish Tauri updater manifest
-        if: matrix.platform == 'windows-latest'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          RELEASE_NOTES: ${{ steps.changelog.outputs.body }}
-        run: |
-          $ErrorActionPreference = "Stop"
-          $version = "${{ needs.check-version.outputs.version }}"
-          $tag = "v$version"
-          $repo = $env:GITHUB_REPOSITORY
-          $nsisDir = "src-tauri/target/release/bundle/nsis"
-          $exe = Get-ChildItem -Path $nsisDir -Filter "*-setup.exe" | Select-Object -First 1
-          if (-not $exe) { throw "NSIS updater installer was not found in $nsisDir." }
-
-          $signaturePath = "$($exe.FullName).sig"
-          if (-not (Test-Path $signaturePath)) {
-            $signatureFile = Get-ChildItem -Path "src-tauri/target/release/bundle" -Filter "$($exe.Name).sig" -Recurse | Select-Object -First 1
-            if ($signatureFile) { $signaturePath = $signatureFile.FullName }
-          }
-          if (-not (Test-Path $signaturePath)) { throw "Tauri signature for $($exe.Name) is missing." }
-
-          $installerDownloadUrl = gh release view $tag --repo $repo --json assets --jq '.assets[] | select(.name | endswith("-setup.exe")) | .url' | Select-Object -First 1
-          if (-not $installerDownloadUrl) { throw "Published Windows installer URL for $tag was not found." }
-
-          bun run scripts/generate-updater-manifest.ts $version $repo $tag $exe.FullName $signaturePath $installerDownloadUrl "latest.json"
-          if ($LASTEXITCODE -ne 0) { throw "Failed to generate Tauri updater manifest." }
-
-          gh release upload $tag $exe.FullName $signaturePath "latest.json" --repo $repo --clobber
-          if ($LASTEXITCODE -ne 0) { throw "Failed to upload signed updater assets for $tag." }
 
   build-android:
     name: Build Android APK
@@ -367,6 +338,54 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           gh release upload "v${{ needs.check-version.outputs.version }}" release_apks/Numeric.Methods_*.apk --repo "$GITHUB_REPOSITORY" --clobber
+
+  publish:
+    name: Publish Release
+    needs: [check-version, publish-tauri, build-android]
+    if: needs.check-version.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Generate NM Actions token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: numeric-methods
+
+      # The release stays a draft (invisible to the updater) until this job succeeds.
+      - name: Verify assets, upload latest.json and publish
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          set -euo pipefail
+          TAG="v$VERSION"
+
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.sig' --dir signatures
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > assets.txt
+          for arch in arm64 universal; do
+            grep -qx "Numeric.Methods_${VERSION}_${arch}.apk" assets.txt \
+              || { echo "::error::The $arch APK is missing from $TAG."; exit 1; }
+          done
+
+          RELEASE_NOTES="$(bun run scripts/check-versions.ts --changelog)"
+          export RELEASE_NOTES
+          bun run scripts/generate-updater-manifest.ts "$VERSION" "$GITHUB_REPOSITORY" "$TAG" signatures latest.json
+          gh release upload "$TAG" latest.json --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
 
   virustotal-scan:
     name: VirusTotal Scan
