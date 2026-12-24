@@ -16,6 +16,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { UpdateCheckButton } from '@/components/updater/update-check-button';
 import { UpdateProvider } from '@/components/updater/update-context';
 import { UpdaterHost } from '@/components/updater/updater-host';
+import { Garland } from '@/components/winter/garland';
 import { SantaHat } from '@/components/winter/santa-hat';
 import logo from '@/public/logo.webp';
 
@@ -83,6 +84,7 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
             <LangToggle />
             <ThemeToggle />
           </div>
+          <Garland />
         </header>
 
         <main className="w-full max-w-[1420px] mx-auto flex-1 p-3 sm:p-5 md:p-8 lg:p-10 max-md:pb-[calc(92px+var(--sab))]">
