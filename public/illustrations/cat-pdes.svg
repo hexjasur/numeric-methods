@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Grid of time layers">
+  <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/></pattern></defs>
+  <rect width="240" height="160" rx="14" fill="#fbfbfc"/>
+  <rect width="240" height="160" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="239" height="159" rx="13.5" stroke="#d5d9de"/>
+  <path d="M40 128V26M80 128V26M120 128V26M160 128V26M200 128V26M40 128H200M40 94H200M40 60H200M40 26H200" stroke="#b9bfc7" stroke-width="1.4"/>
+  <path d="M80 94L120 60M120 94V60M160 94L120 60" stroke="#e8480c" stroke-width="2.6"/>
+  <circle cx="40" cy="128" r="4" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="80" cy="128" r="4" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="120" cy="128" r="4" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="160" cy="128" r="4" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="200" cy="128" r="4" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="40" cy="94" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="80" cy="94" r="5.5" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="120" cy="94" r="5.5" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="160" cy="94" r="5.5" fill="#0891b2" stroke="none" stroke-width="1.6"/>
+  <circle cx="200" cy="94" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="40" cy="60" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="80" cy="60" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="120" cy="60" r="8" fill="#e8480c" stroke="none" stroke-width="1.6"/>
+  <circle cx="160" cy="60" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="200" cy="60" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="40" cy="26" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="80" cy="26" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="120" cy="26" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="160" cy="26" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+  <circle cx="200" cy="26" r="4" fill="#fbfbfc" stroke="#5d646e" stroke-width="1.6"/>
+</svg>
