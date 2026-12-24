@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BisectionMethod } from '@/components/bisection-method';
+import { BisectionMethod } from '@/components/methods/bisection';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { NewtonMethod } from '@/components/newton-method';
+import { NewtonMethod } from '@/components/methods/newton';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 
