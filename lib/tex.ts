@@ -255,13 +255,25 @@ function workOut(node: MathNode, scope: Scope, digits: number): string[] {
   return [first, showMiddle ? `= ${middle}` : '', eq(value, digits)].filter(Boolean);
 }
 
+/** Characters a part takes on paper, without the names of LaTeX commands. */
+const printedLength = (tex: string): number => tex.replace(/\\[a-z]+/g, '').length;
+
+/** A long sum the page can continue on the next line; fractions and roots cannot be split. */
+function wraps(tex: string): boolean {
+  let outer = tex.replace(/\\left\([^()]*\\right\)/g, '');
+  if (tex.includes('\\begin')) return false;
+  while (/\{[^{}]*\}/.test(outer)) outer = outer.replace(/\{[^{}]*\}/g, '');
+  return printedLength(tex) > 40 && /[+-]/.test(outer) && !outer.includes('\\left');
+}
+
 /**
  * Joins the parts of a calculation: on one line while it is short, otherwise one part
- * per line with the equality signs under each other.
+ * per line with the equality signs under each other. Aligned rows cannot wrap, so a very
+ * long sum stays an ordinary line that continues below.
  */
 export function chain(left: string, ...parts: string[]): string {
   const signed = parts.map((part) => (/^(=|\\approx)/.test(part) ? part : `= ${part}`));
-  if (parts.length < 2 || parts.join('').replace(/\\[a-z]+/g, '').length < 70) {
+  if (parts.length < 2 || printedLength(parts.join('')) < 70 || parts.some(wraps)) {
     return [left, ...signed].join(' ');
   }
   return `\\begin{aligned}${left} &${signed.join(' \\\\ &')}\\end{aligned}`;

@@ -143,7 +143,7 @@ function rungeKuttaLines(p: OdeProblem, i: number, y: number, step: RungeKuttaSt
     tex(
       chain(
         `\\Delta y_{${i}}`,
-        S`\frac{${num(s0.k)} + 2\cdot ${arg(s1.k)} + 2\cdot ${arg(s2.k)} + ${arg(s3.k)}}{6}`,
+        S`\tfrac16\,(${num(s0.k)} + 2\cdot ${arg(s1.k)} + 2\cdot ${arg(s2.k)} + ${arg(s3.k)})`,
         S`= \frac{${num(6 * step.delta)}}{6}`,
         eq(step.delta),
       ),

@@ -72,7 +72,7 @@ export function rectangleNotebook(r: RectangleResult, t: Translate): Step[] {
       tex(
         chain(
           symbol,
-          `${num(r.h)}\\cdot\\left(${sumOf(values)}\\right)`,
+          `${num(r.h)}\\cdot(${sumOf(values)})`,
           `= ${num(r.h)}\\cdot ${arg(total / r.h)}`,
           eq(total, 8),
         ),

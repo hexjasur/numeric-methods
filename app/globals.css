@@ -364,7 +364,7 @@ html[data-reduce-motion="true"]:has(#app-splash) {
 .nb-paper .katex-display { margin: 0; text-align: left; }
 /* A long line continues below after an = or + sign, as it would on real paper */
 .nb-paper .katex-display > .katex { padding-left: 1.9em; text-align: left; text-indent: -1.4em; white-space: normal; }
-.nb-paper .katex-base { text-indent: 0; }
+.nb-paper .katex-base { margin-bottom: .22em; text-indent: 0; }
 .nb-mascot { position: absolute; top: -34px; right: 14px; width: 84px; pointer-events: none; }
 .nb-step { position: relative; padding-bottom: 20px; }
 /* Long solutions: steps below the first screens are laid out only when they come near */
