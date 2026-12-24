@@ -619,7 +619,7 @@
     "example_n": "Example {n}",
     "example_points": "{count} points, x* = {x}",
     "empty_title": "Epsi is sharpening the pencil",
-    "empty_text": "Enter a problem or pick an example. The solution is written out from the formula to the answer, ready for your notebook.",
+    "empty_text": "Enter a problem or pick an example. Epsi will walk you through the solution step by step, from the formula to the answer.",
     "error_title": "Something is off here",
     "count": "{count} steps",
     "more": "{count} more steps ({hidden} hidden)",

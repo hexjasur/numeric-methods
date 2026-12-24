@@ -67,7 +67,7 @@ Add one entry to `lib/methods.ts` and an icon to `METHOD_ICONS` in `components/s
 
 ### 3. Create the Solver, the Notebook and the Page
 - **Solver** (`lib/your-method.ts`): a pure function that parses with `lib/math.ts` and returns every intermediate value. Report wrong input with a key from `errors` in the dictionaries.
-- **Notebook** (`lib/notebook/`): turn the result into steps a student can copy: formula, numbers put in, arithmetic, result. Build the LaTeX with the helpers in `lib/tex.ts`.
+- **Notebook** (`lib/notebook/`): turn the result into steps that teach the method: formula, numbers put in, arithmetic, result. Build the LaTeX with the helpers in `lib/tex.ts`.
 - **Component** (`components/methods/your-method.tsx`): compose `MethodPage`, the fields from `components/method/fields.tsx` and `Solution`, which brings the notebook, blackboard, table and PNG, CSV and print tools. `bisection.tsx` is a short example.
 - **Tests** (`tests/`): check the numbers in `calculators.test.ts` and the solution lines in `notebook.test.ts`, then run `bun test`.
 

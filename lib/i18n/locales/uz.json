@@ -619,7 +619,7 @@
     "example_n": "{n}-misol",
     "example_points": "{count} ta nuqta, x* = {x}",
     "empty_title": "Epsi qalamini çarxlab turibdi",
-    "empty_text": "Masalani kiriting yoki tayyor misolni tanlang. Yeçim formuladan javobgaça, daftarga köçiradigan qilib yoziladi.",
+    "empty_text": "Masalani kiriting yoki tayyor misolni tanlang. Epsi sizga yeçimni formuladan javobgaça qadamma-qadam örgatadi.",
     "error_title": "Bu yerda bir narsa töğri emas",
     "count": "{count} qadam",
     "more": "Yana {count} qadam ({hidden} tasi yaşirin)",
