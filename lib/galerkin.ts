@@ -102,7 +102,7 @@ export class GalerkinError extends Error {
   }
 }
 
-const ALLOWED_SYMBOLS = new Set(['x', 'pi', 'e', 'E', 'tau', 'i']);
+const ALLOWED_SYMBOLS = new Set(['x', 'pi', 'e', 'E', 'tau']);
 const FORBIDDEN_FUNCTIONS = new Set([
   'import',
   'createUnit',
