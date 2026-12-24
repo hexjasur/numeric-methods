@@ -152,7 +152,7 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
             >
               <span className="flex items-center gap-2 min-w-0 truncate">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan/40 opacity-75" />
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan/40 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan" />
                 </span>
                 <span className="truncate">{t('nav.v2_link')}</span>
@@ -168,7 +168,7 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
         {/* Bottom footer: "Hisoblash muhiti" + Version */}
         <div className="relative z-10 mt-auto pt-3 shrink-0 grid gap-[14px]">
           <div className="flex items-center gap-[12px] p-[14px] border border-line rounded-[9px] bg-bg-2">
-            <span className="w-2 h-2 rounded-full bg-ok shadow-[0_0_0_4px_color-mix(in_srgb,var(--ok)_18%,transparent)] animate-[pulse_2.4s_ease-in-out_infinite]" />
+            <span className="w-2 h-2 rounded-full bg-ok shadow-[0_0_0_4px_color-mix(in_srgb,var(--ok)_18%,transparent)] motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
             <div>
               <strong className="block text-[13.5px]">{t('app.env')}</strong>
               <small className="block mt-[3px] font-mono text-[12px] font-medium text-muted">
