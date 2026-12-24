@@ -13,7 +13,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import katex from 'katex';
-import 'katex/dist/katex.min.css';
 import { academicBibliography, learningGuides } from '@/lib/learning-guides';
 
 export const metadata: Metadata = {

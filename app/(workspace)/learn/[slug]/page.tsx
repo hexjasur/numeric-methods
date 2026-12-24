@@ -15,7 +15,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import katex from 'katex';
-import 'katex/dist/katex.min.css';
 import { LearningGuideJsonLd } from '@/components/seo/json-ld';
 import { getLearningGuide, learningGuides } from '@/lib/learning-guides';
 import { ProcessFlow } from '@/components/ui/process-flow';
