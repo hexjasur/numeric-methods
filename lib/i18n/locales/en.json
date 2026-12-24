@@ -86,9 +86,9 @@
   "dashboard": {
     "strip": "DASHBOARD / MK-1",
     "hero_eyebrow": "Numeric Methods / Laboratory",
-    "hero_title_1": "Understand math by",
-    "hero_title_em": "calculating",
-    "hero_title_2": ", step by step.",
+    "hero_title_1": "Understand math",
+    "hero_title_em": "step by step",
+    "hero_title_2": "by calculating it yourself.",
     "hero_lead": "Learn numerical methods through real interactive computation, not just theory.",
     "stat1_label": "Active methods",
     "stat1_val": "16 methods",
