@@ -1,10 +1,16 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useI18n } from '@/components/i18n-provider';
 import { Field, FieldGrid, Preview } from '@/components/method/fields';
 import type { Calculator } from '@/components/method/use-calculator';
-import type { BoundaryInput } from '@/lib/boundary';
+import { Segmented } from '@/components/ui/segmented';
+import {
+  CONDITION_COEFFICIENTS,
+  conditionKind,
+  type BoundaryInput,
+  type ConditionKind,
+} from '@/lib/boundary';
 import { coefficientOf, fieldTerm, joinSigned, operatorLhsTex } from '@/lib/tex';
 
 /** Coefficients of a₂u″ + a₁u′ + a₀u = f and its two boundary conditions. */
@@ -14,7 +20,7 @@ export function BoundaryFields<Input extends BoundaryInput, Output>({
   children,
 }: {
   calc: Calculator<Input, Output>;
-  /** Shows α₁ and β₁ as well; otherwise only u(a) and u(b) are asked. */
+  /** Lets each end fix u, u′ or both; otherwise only u(a) and u(b) are asked. */
   robin: boolean;
   children?: ReactNode;
 }) {
@@ -59,19 +65,93 @@ export function BoundaryFields<Input extends BoundaryInput, Output>({
           <Preview
             tex={`${condition(input.alpha0, input.alpha1, input.a, input.alphaValue)},\\qquad ${condition(input.beta0, input.beta1, input.b, input.betaValue)}`}
           />
-          <FieldGrid columns={3}>
-            <Field label="α₀" hint="u(a)" {...field('alpha0')} />
-            <Field label="α₁" hint="u′(a)" {...field('alpha1')} />
-            <Field label="A" {...field('alphaValue')} />
-            <Field label="β₀" hint="u(b)" {...field('beta0')} />
-            <Field label="β₁" hint="u′(b)" {...field('beta1')} />
-            <Field label="B" {...field('betaValue')} />
-          </FieldGrid>
-          <p className="mb-4 text-[13.5px] text-muted">{t('nb.robin_hint')}</p>
+          <ConditionFields
+            title={t('nb.condition_at', { point: 'x = a' })}
+            at="a"
+            symbols={['α₀', 'α₁', 'A']}
+            fields={[field('alpha0'), field('alpha1'), field('alphaValue')]}
+            onCoefficients={([alpha0, alpha1]) => calc.change({ alpha0, alpha1 } as Partial<Input>)}
+          />
+          <ConditionFields
+            title={t('nb.condition_at', { point: 'x = b' })}
+            at="b"
+            symbols={['β₀', 'β₁', 'B']}
+            fields={[field('beta0'), field('beta1'), field('betaValue')]}
+            onCoefficients={([beta0, beta1]) => calc.change({ beta0, beta1 } as Partial<Input>)}
+          />
         </>
       )}
       {children}
     </>
+  );
+}
+
+interface FieldState {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+/** Condition at one end. The coefficients are asked only when u and u′ are combined. */
+function ConditionFields({
+  title,
+  at,
+  symbols: [symbol0, symbol1, symbolValue],
+  fields: [c0, c1, known],
+  onCoefficients,
+}: {
+  title: string;
+  at: 'a' | 'b';
+  symbols: [string, string, string];
+  fields: [FieldState, FieldState, FieldState];
+  onCoefficients: (pair: readonly [string, string]) => void;
+}) {
+  const { t } = useI18n();
+  // Keeps the coefficient fields open while 1 and 0 are being typed into them
+  const [mixed, setMixed] = useState(false);
+  const kind = mixed ? 'mixed' : conditionKind(c0.value, c1.value);
+  const names = { value: `u(${at})`, derivative: `u′(${at})` };
+  const coefficient = ({ value, onChange }: FieldState): FieldState => ({
+    value,
+    onChange: (next) => {
+      setMixed(true);
+      onChange(next);
+    },
+  });
+  const choose = (next: ConditionKind) => {
+    setMixed(next === 'mixed');
+    if (next !== 'mixed') onCoefficients(CONDITION_COEFFICIENTS[next]);
+  };
+  return (
+    <div className="mb-4 rounded-lg border border-line p-3 sm:p-4">
+      <span className="mb-2 block text-[13.5px] font-semibold">{title}</span>
+      <Segmented<ConditionKind>
+        label={title}
+        value={kind}
+        onChange={choose}
+        options={[
+          { value: 'value', label: names.value },
+          { value: 'derivative', label: names.derivative },
+          { value: 'mixed', label: t('nb.condition_mixed') },
+        ]}
+      />
+      {kind === 'mixed' ? (
+        <>
+          <p className="my-3 text-[13.5px] text-muted">
+            {t('nb.condition_mixed_hint', {
+              formula: `${symbol0}·${names.value} + ${symbol1}·${names.derivative} = ${symbolValue}`,
+              value: symbolValue,
+            })}
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <Field label={symbol0} hint={names.value} {...coefficient(c0)} />
+            <Field label={symbol1} hint={names.derivative} {...coefficient(c1)} />
+            <Field className="col-span-2 sm:col-span-1" label={symbolValue} {...known} />
+          </div>
+        </>
+      ) : (
+        <Field className="mt-3" label={`${names[kind]} =`} placeholder="0" {...known} />
+      )}
+    </div>
   );
 }
 
