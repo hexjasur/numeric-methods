@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { NewtonInterpolationMethod } from '@/components/newton-interpolation-method';
+import { NewtonInterpolationMethod } from '@/components/methods/newton-interpolation';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

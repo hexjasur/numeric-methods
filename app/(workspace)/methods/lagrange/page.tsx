@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LagrangeMethod } from '@/components/lagrange-method';
+import { LagrangeMethod } from '@/components/methods/lagrange';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 
