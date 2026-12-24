@@ -18,6 +18,7 @@ import { UpdateProvider } from '@/components/updater/update-context';
 import { UpdaterHost } from '@/components/updater/updater-host';
 import { Garland } from '@/components/winter/garland';
 import { SantaHat } from '@/components/winter/santa-hat';
+import { SnowButton } from '@/components/winter/snow-button';
 import logo from '@/public/logo.webp';
 
 export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -80,6 +81,7 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
               <span>v2</span>
               <ArrowUpRight size={12} className="opacity-60" />
             </ExternalLink>
+            <SnowButton />
             <UpdateCheckButton />
             <LangToggle />
             <ThemeToggle />
