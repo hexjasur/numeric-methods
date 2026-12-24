@@ -243,19 +243,19 @@
 .splash-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: splash-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) forwards;
+  animation: splash-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) forwards;
 }
 
 .splash-fill {
   opacity: 0;
-  animation: splash-fade 0.6s ease var(--d, 0s) forwards;
+  animation: splash-fade 0.4s ease var(--d, 0s) forwards;
 }
 
 .splash-pop {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: splash-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) forwards;
+  animation: splash-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) forwards;
 }
 
 @keyframes splash-draw {
@@ -449,3 +449,58 @@ html[data-exporting] .nb-step { content-visibility: visible; }
   .nb-step { content-visibility: visible !important; break-inside: avoid; }
   .nb-paper .katex-display { overflow: visible; }
 }
+
+/* ───────── New Year look. html[data-winter] lists what is on: "on snow garland hats" ───────── */
+.winter-hat, .winter-garland, .winter-splash-snow { display: none; }
+html[data-winter~="hats"] .winter-hat { display: block; }
+
+.winter-garland { position: absolute; inset: 100% 0 auto; height: 44px; pointer-events: none; background: url("/winter/garland.svg") repeat-x; }
+html[data-winter~="garland"] .winter-garland { display: block; }
+.winter-garland > i { position: absolute; inset: 0; background-repeat: repeat-x; }
+.winter-garland > i:nth-child(1) { background-image: url("/winter/garland-1.svg"); }
+.winter-garland > i:nth-child(2) { background-image: url("/winter/garland-2.svg"); }
+.winter-garland > i:nth-child(3) { background-image: url("/winter/garland-3.svg"); }
+html[data-winter~="garland"] main { padding-top: 46px; }
+@media (max-width: 767.98px) {
+  .winter-garland { height: 30px; background-size: 246px 30px; }
+  .winter-garland > i { background-size: 246px 30px; }
+  html[data-winter~="garland"] main { padding-top: 32px; }
+}
+
+.winter-splash-snow { position: absolute; inset: 0; overflow: hidden; }
+.winter-splash-snow > i { position: absolute; top: -12px; border-radius: 50%; background: #a9c2da; opacity: .7; }
+html[data-theme="dark"] .winter-splash-snow > i { background: #fff; }
+
+.snow-switch { position: relative; width: 66px; height: 34px; flex-shrink: 0; border-radius: 99px; background: var(--line-2); }
+.snow-switch:disabled { opacity: .4; cursor: not-allowed; }
+.snow-switch-sky {
+  position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .3s;
+  background:
+    radial-gradient(circle at 16px 10px, #fff 1.2px, transparent 1.6px),
+    radial-gradient(circle at 27px 22px, #fff 1px, transparent 1.4px),
+    radial-gradient(circle at 10px 23px, #fff .9px, transparent 1.3px),
+    linear-gradient(120deg, #14365c, #3b79ad);
+}
+.snow-switch-ball { position: absolute; left: -2px; bottom: 0; width: 38px; overflow: visible; transition: transform .35s cubic-bezier(.3,1.3,.5,1); }
+.snow-switch-hat { transform-box: view-box; transform-origin: 16px 4px; transform: translateY(-10px) scale(0); transition: transform .3s cubic-bezier(.3,1.5,.5,1) .12s; }
+.snow-switch[aria-checked="true"] > .snow-switch-sky { opacity: 1; }
+.snow-switch[aria-checked="true"] > .snow-switch-ball { transform: translateX(32px); }
+.snow-switch[aria-checked="true"] .snow-switch-hat { transform: none; }
+.winter-preview-part { transition: opacity .3s; }
+.winter-preview-flake { transform: translateY(-10px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-winter~="snow"]:not([data-reduce-motion="true"]) .winter-splash-snow { display: block; }
+  .winter-splash-snow > i { animation: winter-fall linear infinite; }
+  .winter-preview-flake { animation: winter-fall-short linear infinite; }
+  .winter-garland > i, .winter-lamp { animation: winter-glow 3.6s ease-in-out infinite; }
+  .winter-garland > i:nth-child(2), .winter-lamp-1 { animation-delay: -1.2s; }
+  .winter-garland > i:nth-child(3), .winter-lamp-2 { animation-delay: -2.4s; }
+  .winter-globe-snow { animation: winter-globe 2.4s ease-in-out infinite; }
+  .splash-hat { transform-box: view-box; animation: splash-hat .55s cubic-bezier(.3,1.4,.5,1) .62s both; }
+}
+@keyframes winter-fall { to { transform: translate(24px, 105vh); } }
+@keyframes winter-fall-short { from { transform: translateY(-10px); } to { transform: translate(12px, 175px); } }
+@keyframes winter-glow { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes winter-globe { 50% { transform: translateY(2.5px); } }
+@keyframes splash-hat { from { opacity: 0; transform: translateY(-70px) rotate(-14deg); } to { opacity: 1; transform: none; } }

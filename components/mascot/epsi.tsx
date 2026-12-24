@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { SantaHatShape } from '@/components/winter/santa-hat';
 
 export type EpsiMood = 'idle' | 'point' | 'think' | 'happy' | 'sad';
 
@@ -78,6 +79,9 @@ export function Epsi({ mood = 'idle', className = '' }: { mood?: EpsiMood; class
             <path d="M10.7 34.5 L12 31 L13.3 34.5 Z" fill="#2a1c08" />
             <path d="M8.5 64 h7 v4 h-7 Z" fill="#ff9d9d" />
           </g>
+        </g>
+        <g className="winter-hat" transform="translate(24 -13) rotate(-6 33 40) scale(1.08)">
+          <SantaHatShape />
         </g>
         <path d="M93 80 C101 83 103 88 101 92" fill="none" stroke="#ffb21a" strokeWidth="7" strokeLinecap="round" />
       </g>
