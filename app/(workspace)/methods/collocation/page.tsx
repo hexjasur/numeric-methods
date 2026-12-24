@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CollocationMethod } from '@/components/collocation-method';
+import { CollocationMethod } from '@/components/methods/collocation';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

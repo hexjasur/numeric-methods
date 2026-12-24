@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { GalerkinMethod } from '@/components/galerkin-method';
+import { GalerkinMethod } from '@/components/methods/galerkin';
 import { MethodJsonLd } from '@/components/seo/json-ld';
 import { siteConfig } from '@/lib/config';
 

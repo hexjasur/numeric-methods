@@ -14,7 +14,7 @@ import {
   type WaveResult,
   type WaveStepRow,
 } from '@/lib/wave-equation';
-import { exprTex, type TexTerm } from '@/lib/galerkin';
+import { exprTex, type TexTerm } from '@/lib/tex';
 
 const fmt = (value: number): string => {
   if (!Number.isFinite(value)) return '—';

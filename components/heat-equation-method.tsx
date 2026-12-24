@@ -7,7 +7,7 @@ import { useScrollToResult } from '@/components/ui/use-scroll-to-result';
 import { PsArt, PsMap, PsNote, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
 import { useToast } from '@/components/ui/toast';
 import { EMPTY_HEAT_INPUT, HEAT_PRESETS, solveHeat, type HeatInput, type HeatResult } from '@/lib/heat-equation';
-import { exprTex, type TexTerm } from '@/lib/galerkin';
+import { exprTex, type TexTerm } from '@/lib/tex';
 
 const fmt = (value: number): string => {
   if (!Number.isFinite(value)) return '—';
