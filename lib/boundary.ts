@@ -31,6 +31,21 @@ export interface BoundaryConditions {
   B: number;
 }
 
+/** What is known at one end: u itself, its derivative, or a combination of both. */
+export type ConditionKind = 'value' | 'derivative' | 'mixed';
+
+/** Coefficients of u and u′ for the two kinds that need no typing. */
+export const CONDITION_COEFFICIENTS = {
+  value: ['1', '0'],
+  derivative: ['0', '1'],
+} as const;
+
+export function conditionKind(c0: string, c1: string): ConditionKind {
+  const pair = `${c0.trim()},${c1.trim()}`;
+  if (pair === CONDITION_COEFFICIENTS.value.join()) return 'value';
+  return pair === CONDITION_COEFFICIENTS.derivative.join() ? 'derivative' : 'mixed';
+}
+
 export function parseBoundary(input: BoundaryInput): BoundaryConditions {
   const result = {
     a: parseReal(input.a, 'a'),

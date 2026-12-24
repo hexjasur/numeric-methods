@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { calculateBisection } from '@/lib/bisection';
 import { solveBvp } from '@/lib/bvp-finite-difference';
+import { conditionKind } from '@/lib/boundary';
 import { solveCollocation } from '@/lib/collocation';
 import { solveEuler } from '@/lib/euler';
 import { findExactSolution } from '@/lib/exact-ode';
@@ -109,6 +110,18 @@ describe('linear systems and boundary value problems', () => {
   test('collocation', () => {
     const result = solveCollocation({ ...zero, a2: '1', a1: '0', a0: '1', f: '-x', n: 3, points: ['1/4', '1/2', '3/4'] });
     expect(polyValue(result.solution, 0.5)).toBeCloseTo(exact(0.5), 4);
+  });
+  test('collocation with zero boundary values, as a student typed it', () => {
+    const problem = { ...zero, a2: '1', a1: '-2*x', a0: '2', f: '3*x^2-x+1', n: 3, points: ['1/4', '1/2', '3/4'] };
+    // -0.228233 comes from finite differences with 4000 intervals
+    expect(polyValue(solveCollocation(problem).solution, 0.5)).toBeCloseTo(-0.228233, 3);
+    expect(() => solveCollocation({ ...problem, alpha0: '0' })).toThrow('errors.boundary');
+  });
+  test('kind of a boundary condition', () => {
+    expect(conditionKind('1', '0')).toBe('value');
+    expect(conditionKind(' 0', '1 ')).toBe('derivative');
+    expect(conditionKind('1', '-1')).toBe('mixed');
+    expect(conditionKind('0', '0')).toBe('mixed');
   });
   test('Galerkin with a generated, a typed and a non-polynomial basis', () => {
     const base = { ...zero, a2: '1', a1: '0', a0: '1', f: '-x', phi0: '' };
