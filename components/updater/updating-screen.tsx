@@ -19,16 +19,18 @@ export function UpdatingScreen({ progress, statusText }: UpdatingScreenProps) {
     });
 
   return (
-    <div className="fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-y-auto overscroll-none bg-[#07080b] text-[#eef0f2] select-none font-sans">
-      {/* Ambient background glows matching user's design */}
-      <div 
-        className="pointer-events-none absolute -left-[10%] top-[20%] h-[500px] w-[500px] rounded-full opacity-20 blur-[130px]"
-        style={{ background: 'radial-gradient(circle, #e8480c 0%, transparent 70%)' }}
-      />
-      <div 
-        className="pointer-events-none absolute -right-[10%] bottom-[15%] h-[550px] w-[550px] rounded-full opacity-25 blur-[150px]"
-        style={{ background: 'radial-gradient(circle, #0891b2 0%, #3b82f6 40%, transparent 70%)' }}
-      />
+    <div id="app-updating" className="fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-y-auto overscroll-none bg-[#07080b] text-[#eef0f2] select-none font-sans">
+      {/* Ambient background glows; clipped so their offsets never add scrollable area */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div 
+          className="pointer-events-none absolute -left-[10%] top-[20%] h-[500px] w-[500px] rounded-full opacity-20 blur-[130px]"
+          style={{ background: 'radial-gradient(circle, #e8480c 0%, transparent 70%)' }}
+        />
+        <div 
+          className="pointer-events-none absolute -right-[10%] bottom-[15%] h-[550px] w-[550px] rounded-full opacity-25 blur-[150px]"
+          style={{ background: 'radial-gradient(circle, #0891b2 0%, #3b82f6 40%, transparent 70%)' }}
+        />
+      </div>
 
       {/* Subtle diagonal background grid stripes */}
       <div 
