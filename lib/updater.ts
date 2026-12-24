@@ -111,9 +111,9 @@ export async function checkForAppUpdates(): Promise<UpdateInfo | null> {
     // an update is only offered once the installable file is actually uploaded.
     let primaryAsset: GitHubAsset | undefined;
     if (isAndroid) {
-      primaryAsset =
-        release.assets.find((a) => a.name.includes('arm64') && a.name.endsWith('.apk')) ||
-        release.assets.find((a) => a.name.endsWith('.apk'));
+      // Only the universal APK: the user agent does not reliably tell the CPU
+      // architecture, and an arm64 build cannot be installed on 32-bit phones.
+      primaryAsset = release.assets.find((a) => a.name.endsWith('universal.apk'));
     } else if (isWindows) {
       primaryAsset = release.assets.find((a) => a.name.endsWith('.exe') || a.name.endsWith('.msi'));
     } else {
