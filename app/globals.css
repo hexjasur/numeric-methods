@@ -488,6 +488,7 @@ html[data-theme="dark"] .winter-splash-snow > i { background: #fff; }
 .snow-switch[aria-checked="true"] .snow-switch-hat { transform: none; }
 .winter-preview-part { transition: opacity .3s; }
 .winter-preview-flake { transform: translateY(-10px); }
+.winter-preview-part[opacity="0"] * { animation: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
   html[data-winter~="snow"]:not([data-reduce-motion="true"]) .winter-splash-snow { display: block; }
