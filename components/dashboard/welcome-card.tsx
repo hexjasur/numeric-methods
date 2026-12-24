@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 import { Epsi } from '@/components/mascot/epsi';
+import { useWinter } from '@/components/winter/use-winter';
 
 const STORAGE_KEY = 'sonli-welcome-dismissed';
 const CHANGE_EVENT = 'sonli-welcome-change';
@@ -36,6 +37,7 @@ function subscribe(onChange: () => void): () => void {
 
 export function WelcomeCard() {
   const { t } = useI18n();
+  const winter = useWinter();
   // Hidden on the server and during hydration, then shown on the client if not dismissed.
   const dismissed = useSyncExternalStore(subscribe, readDismissed, () => true);
 
@@ -66,12 +68,15 @@ export function WelcomeCard() {
           </Link>
         </div>
       </div>
-      <figure className="m-0 flex items-end justify-center gap-1 max-sm:hidden">
-        <Epsi mood="happy" className="w-32 shrink-0" />
-        <figcaption className="mb-20 rounded-xl rounded-bl-none border border-line bg-bg-2 px-3 py-2 text-[14px] font-semibold text-ink">
-          {t('dashboard.mascot_hi')}
-        </figcaption>
-      </figure>
+      {/* In winter Epsi stands beside the New Year tree instead */}
+      {!winter && (
+        <figure className="m-0 flex items-end justify-center gap-1 max-sm:hidden">
+          <Epsi mood="happy" className="w-32 shrink-0" />
+          <figcaption className="mb-20 rounded-xl rounded-bl-none border border-line bg-bg-2 px-3 py-2 text-[14px] font-semibold text-ink">
+            {t('dashboard.mascot_hi')}
+          </figcaption>
+        </figure>
+      )}
 
       <button
         type="button"
