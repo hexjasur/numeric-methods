@@ -86,7 +86,9 @@ function plainBrackets(tex: string): string {
 }
 
 export function nodeTerm(node: MathNode): TexTerm {
-  const atomic = ATOMIC_NODES.has(node.type) || ('op' in node && node.op === '^');
+  // -cos(x) counts as well: the minus becomes the sign of the whole term
+  const base = 'fn' in node && node.fn === 'unaryMinus' && 'args' in node ? (node.args as MathNode[])[0] : node;
+  const atomic = ATOMIC_NODES.has(base.type) || ('op' in base && base.op === '^');
   return { tex: plainBrackets(node.toTex()), atomic };
 }
 
@@ -113,6 +115,7 @@ export function fieldTerm(source: string, fallback: string): TexTerm {
 export function coefficientOf({ tex, atomic }: TexTerm, symbol: string): string {
   if (tex === '0') return '';
   if (tex === '1') return symbol;
+  if (tex === '-1') return `-${symbol}`;
   return `${atomic ? tex : `\\left(${tex}\\right)`}\\,${symbol}`;
 }
 
@@ -122,8 +125,8 @@ export function operatorLhsTex(a2: TexTerm, a1: TexTerm, a0: TexTerm, symbol = '
     coefficientOf(a2, `${symbol}''`),
     coefficientOf(a1, `${symbol}'`),
     coefficientOf(a0, symbol),
-  ].filter(Boolean);
-  return terms.join(' + ') || '0';
+  ];
+  return joinSigned(terms);
 }
 
 /** Exact fraction when the value has a small denominator, otherwise a decimal. */
@@ -239,30 +242,42 @@ function reduced(node: MathNode, scope: Scope, digits: number): string | null {
 }
 
 /**
- * Writes the value of an expression the way it is done on paper:
- * `0.5^{3} + 0.5 - 1 = 0.125 + 0.5 - 1 = -0.375`.
+ * Works out an expression the way it is done on paper, one part per line:
+ * `0.5^{3} + 0.5 - 1`, `= 0.125 + 0.5 - 1`, `= -0.375`.
  */
-export function workOut(node: MathNode, scope: Scope, digits = 6): string {
+function workOut(node: MathNode, scope: Scope, digits: number): string[] {
   const value = Number(node.evaluate({ ...scope }));
   const first = substituted(node, scope, digits);
   const result = num(value, digits);
-  if (first === result) return result;
+  if (first === result) return [result];
   const middle = reduced(node, scope, digits);
   const showMiddle = middle !== null && middle !== first && middle !== result;
-  return [first, showMiddle ? `= ${middle}` : '', eq(value, digits)].filter(Boolean).join(' ');
+  return [first, showMiddle ? `= ${middle}` : '', eq(value, digits)].filter(Boolean);
+}
+
+/**
+ * Joins the parts of a calculation: on one line while it is short, otherwise one part
+ * per line with the equality signs under each other.
+ */
+export function chain(left: string, ...parts: string[]): string {
+  const signed = parts.map((part) => (/^(=|\\approx)/.test(part) ? part : `= ${part}`));
+  if (parts.length < 2 || parts.join('').replace(/\\[a-z]+/g, '').length < 70) {
+    return [left, ...signed].join(' ');
+  }
+  return `\\begin{aligned}${left} &${signed.join(' \\\\ &')}\\end{aligned}`;
 }
 
 export interface Formula {
   node: MathNode;
   tex: string;
-  at: (scope: Scope, digits?: number) => string;
+  /** Substitution, arithmetic and value as separate parts, for `chain`. */
+  at: (scope: Scope, digits?: number) => string[];
   value: (scope: Scope) => number;
 }
 
 /** Parses a typed expression once and exposes its LaTeX, value and worked substitution. */
 export function formulaOf(expression: string): Formula {
-  const node = math.parse(normalizeExpression(expression).replace(/\bdx\b/g, '1'));
-  return fromNode(node);
+  return fromNode(math.parse(normalizeExpression(expression)));
 }
 
 function fromNode(node: MathNode): Formula {
