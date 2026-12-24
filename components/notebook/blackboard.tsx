@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 import { Epsi } from '@/components/mascot/epsi';
@@ -49,7 +50,9 @@ export function Blackboard({ steps, onClose }: { steps: Step[]; onClose: () => v
     }
   };
 
-  return (
+  // Rendered into <body>: inside <main> the font size setting's CSS `zoom` would
+  // also scale the board's viewport units and push it off screen.
+  return createPortal(
     <dialog
       ref={dialog}
       onClose={onClose}
@@ -97,6 +100,7 @@ export function Blackboard({ steps, onClose }: { steps: Step[]; onClose: () => v
           style={{ transform: `scaleX(${(step + (line + 1) / lines.length) / steps.length})` }}
         />
       </footer>
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }
