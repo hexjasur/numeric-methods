@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.13.1](https://github.com/hexjasur/numeric-methods/compare/v3.13.0...v3.13.1) (2026-12-24)
+
+
+### 🐛 Bug Fixes
+
+* **notebook:** keep the blackboard inside the window at larger text sizes 🐛 ([8b44ffd](https://github.com/hexjasur/numeric-methods/commit/8b44ffd6e5e3afd51e8e5952f19f38b1b5c61b8e))
+* **release:** publish only after every asset and Linux targets are in latest.json 🐛 ([4b2b035](https://github.com/hexjasur/numeric-methods/commit/4b2b03532ffd6d74601aa8745d26c3d2291ed55d))
+* **updater:** offer the universal APK so 32-bit Android can update 🐛 ([b482430](https://github.com/hexjasur/numeric-methods/commit/b482430ac41b06be3efaa51ac2a9df2af30118bd))
+* **updater:** offer the universal APK so 32-bit Android can update 🐛 ([056175d](https://github.com/hexjasur/numeric-methods/commit/056175de251b085dd705fd3d5d2748997371ff34))
+* **updater:** offer updates only when the installable file exists 🐛 ([eb4fe22](https://github.com/hexjasur/numeric-methods/commit/eb4fe226d80389062bfcf685b0f4a5532f1d6196))
+* **updater:** publish complete releases and fix updater and blackboard bugs 🐛 ([6af715f](https://github.com/hexjasur/numeric-methods/commit/6af715fa8285478fc998f64aa66c8f6c7f3d4a68))
+* **updater:** remove scrollbars from the updating screen 🐛 ([01ede02](https://github.com/hexjasur/numeric-methods/commit/01ede024088a38655ec6d2e76123c895037632f6))
+
 ## [3.13.0](https://github.com/hexjasur/numeric-methods/compare/v3.12.0...v3.13.0) (2026-12-24)
 
 
