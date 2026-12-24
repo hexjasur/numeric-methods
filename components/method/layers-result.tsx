@@ -2,8 +2,9 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { useI18n } from '@/components/i18n-provider';
-import { Segmented, Solution, type Stat } from '@/components/method/results';
+import { Solution, type Stat } from '@/components/method/results';
 import { Chart, type Series } from '@/components/ui/chart';
+import { Segmented } from '@/components/ui/segmented';
 import { formatTrimmed } from '@/lib/format';
 import type { Scheme } from '@/lib/notebook/pde';
 import type { Step } from '@/lib/notebook/types';

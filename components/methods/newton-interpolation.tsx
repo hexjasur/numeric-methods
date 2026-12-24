@@ -6,9 +6,10 @@ import { Examples, Field } from '@/components/method/fields';
 import { InterpolationChart } from '@/components/method/interpolation-chart';
 import { MethodPage } from '@/components/method/method-page';
 import { PointsEditor } from '@/components/method/points-editor';
-import { Segmented, Solution } from '@/components/method/results';
+import { Solution } from '@/components/method/results';
 import { useCalculator } from '@/components/method/use-calculator';
 import { Tex } from '@/components/ui/tex';
+import { Segmented } from '@/components/ui/segmented';
 import { formatTrimmed } from '@/lib/format';
 import type { InputPoint } from '@/lib/lagrange';
 import {
