@@ -88,9 +88,10 @@ export function Solution<Row>({
   ];
   return (
     <>
-      <section className="rounded-[10px] border border-line bg-[linear-gradient(120deg,var(--brand-soft),transparent_65%)] bg-panel p-5 shadow-[var(--shadow)] sm:p-6">
+      <section className="break-inside-avoid rounded-[10px] border border-line bg-[linear-gradient(120deg,var(--brand-soft),transparent_65%)] bg-panel p-5 shadow-[var(--shadow)] sm:p-6">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div className="min-w-0 max-w-full">
+          {/* Grows so that rounding in the PNG copy cannot push the number to a hidden line */}
+          <div className="min-w-0 max-w-full flex-auto">
             <span className="block text-[14px] font-semibold text-muted">{answer.label}</span>
             <strong className="mt-1.5 block overflow-x-auto font-mono text-[clamp(22px,3vw,36px)] leading-tight tracking-[-.03em] text-brand">
               {answer.value}

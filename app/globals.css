@@ -448,6 +448,7 @@ html[data-exporting] .nb-step { content-visibility: visible; }
 @media print {
   .nb-step { content-visibility: visible !important; break-inside: avoid; }
   .nb-paper .katex-display { overflow: visible; }
+  .ps-panel:has(.nb-paper) { break-inside: auto !important; }
 }
 
 /* ───────── New Year look. html[data-winter] lists what is on: "on snow garland hats" ───────── */
