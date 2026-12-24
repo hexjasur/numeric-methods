@@ -26,7 +26,10 @@
     "download": "Download",
     "settings": "Settings",
     "surface3d": "3D surface",
-    "wave": "Wave equation (grid method)"
+    "wave": "Wave equation (grid method)",
+    "main_label": "Main navigation",
+    "close_menu": "Close menu",
+    "home_label": "Sonli Usullar home page"
   },
   "about": {
     "strip": "DOC-002 / ABOUT",
@@ -40,7 +43,6 @@
     "author_role": "Karshi State University Student · Applied Mathematics",
     "author_bio": "This platform was developed to facilitate in-depth study of numerical analysis and computational mathematics, provide interactive solutions for laboratory assignments, and offer students an intuitive, modern STEM learning tool.",
     "contact_tg": "Telegram",
-    "contact_email": "Email",
     "contact_github": "GitHub",
     "features_title": "Platform Features",
     "features_eyebrow": "Capabilities / Modules",
@@ -74,7 +76,6 @@
     "footer_univ": "Karshi State University · 2026",
     "btn_start_lab": "Start Laboratory",
     "contact_message": "Send a message",
-    "download_title": "Download the app",
     "download_btn": "Download"
   },
   "app": {
@@ -98,14 +99,12 @@
     "overview": "Workspace status",
     "catalog_eyebrow": "02 / METHODS HUB",
     "catalog_title": "Interactive Numerical Methods Catalog",
-    "catalog_desc": "Explore all 11 core numerical computation algorithms, their mathematical formulas, and live interactive labs.",
     "cat_all": "All",
     "cat_equations": "Equations",
     "cat_interpolation": "Interpolation",
     "cat_quadrature": "Quadrature",
     "cat_odes": "ODEs",
     "complexity_label": "Order",
-    "launch_method": "Laboratory",
     "search_placeholder": "Search methods...",
     "no_methods_found": "No methods found for this filter.",
     "desc_bisection": "Find guaranteed roots of continuous equations by repeatedly bisecting intervals.",
@@ -130,7 +129,8 @@
     "desc_collocation": "Solve second-order linear boundary value problems with basis functions and collocation points.",
     "desc_galerkin": "Solve second-order linear boundary value problems with basis functions and the Galerkin orthogonality condition.",
     "desc_wave": "Solve the wave equation with the grid method: explicit and implicit schemes, initial velocity, CFL stability check.",
-    "cat_pdes": "Partial differential"
+    "cat_pdes": "Partial differential",
+    "mascot_hi": "Hi! I am Epsi."
   },
   "welcome": {
     "eyebrow": "Welcome",
@@ -197,17 +197,6 @@
     "distribute": "Distribute uniformly",
     "err_points": "Collocation points must lie in [a, b].",
     "err_leading": "A₂(x) must not be zero at a collocation point."
-  },
-  "odeForm": {
-    "function": "Differential equation f(x, y)",
-    "interval_title": "Integration Interval",
-    "interval_hint": "Interval [a, b]",
-    "initial_x0": "Interval start (x₀)",
-    "final_xEnd": "Interval end (x_end)",
-    "initial_y0": "Initial value (y₀)",
-    "step_h": "Step size (h)",
-    "interval_bounds": "Interval Bounds: a = x₀, b = x_end",
-    "step_count": "Step Count: n = (x_end − x₀) / h"
   },
   "euler": {
     "eyebrow": "Numerical ODE",
@@ -299,53 +288,19 @@
   },
   "errors": {
     "nwt_params": "Require a < b and precision ε > 0.",
-    "nwt_fn": "The function is undefined at an evaluation point or its numerical derivative could not be computed.",
     "nwt_deriv_zero": "Error: derivative became zero (f'(x) ≈ 0) at step {iter}.",
     "nwt_no_root": "Root not found within {max} iterations. The method may not converge from this starting point.",
     "bis_params": "Requires a < b and precision (ε) > 0.",
-    "bis_fn": "Check the formula or parameters.",
-    "bis_undef": "Function is undefined at the given points.",
     "bis_same_sign": "Signs of f(a) and f(b) are the same: f(a)={fa}, f(b)={fb}. Root bracketing requires f(a)·f(b) < 0.",
-    "bis_done": "Interval length is less than ε — calculation stopped.",
-    "bis_left": "Signs of f(a) and f(c) are opposite. Root is in the left half.",
-    "bis_right": "Signs of f(c) and f(b) are opposite. Root is in the right half.",
-    "bis_dec_done": "|b - a| = {width} ≤ ε — precision reached.",
-    "bis_dec_left": "Since f(a) · f(c) < 0, new interval [a, c] = {interval}",
-    "bis_dec_right": "Since f(c) · f(b) < 0, new interval [c, b] = {interval}",
-    "elr_params": "Please enter all parameters as numbers.",
     "elr_bounds": "x_end must be greater than x₀, and step h must be > 0.",
     "elr_max": "The number of steps must not exceed 1000.",
-    "elr_syntax": "Check function syntax. Use Math.js syntax.",
-    "elr_eval": "Could not evaluate f({x}, {y}).",
-    "elr_finite": "f({x}, {y}) is not a finite number.",
     "elr_overflow": "Calculation result exceeded numeric bounds.",
-    "smp_params": "Invalid parameters. Please check your numerical inputs.",
-    "smp_bounds": "Lower bound (a) must be strictly less than upper bound (b) (a < b).",
-    "smp_positive": "Subintervals count (n) must be a positive integer.",
-    "smp_max": "Subintervals count must not exceed 1000.",
-    "smp_fn": "Invalid integrand function syntax.",
-    "smp_eval": "Could not evaluate f({x}) or function evaluated to infinity/NaN.",
-    "trap_params": "Enter numeric values for a, b, and n; n must be an integer.",
-    "trap_bounds": "The lower bound a must be less than the upper bound b.",
-    "trap_positive": "The number of subintervals n must be at least 1.",
-    "trap_max": "The number of subintervals must not exceed {max}.",
-    "trap_fn": "Check the function expression and use Math.js syntax.",
-    "trap_eval": "Could not evaluate f({x}); the function must be defined on the interval.",
-    "rect_params": "Enter numeric values for a, b, and n; n must be an integer.",
-    "rect_bounds": "The lower bound a must be less than the upper bound b.",
-    "rect_positive": "The number of subintervals n must be at least 1.",
-    "rect_max": "The number of subintervals must not exceed {max}.",
-    "rect_fn": "Check the function expression and use Math.js syntax.",
-    "rect_eval": "Could not evaluate f({x}); the function must be defined on the whole interval.",
     "lag_points_min": "Lagrange interpolation requires at least 2 points.",
     "lag_points_max": "The number of points must not exceed {max}.",
     "lag_point_value": "Check the x and y values for point {point}.",
     "lag_duplicate": "All x nodes must be distinct.",
-    "lag_x": "Enter the evaluation x* as a number or fraction.",
-    "lag_target": "Check the optional f(x) expression and use Math.js syntax.",
     "sweep_rows": "System size must be between {min} and {max}.",
     "sweep_number": "The fields in row {row} are incomplete or invalid. Fill every required field with a number first.",
-    "sweep_boundary": "The first a₁ and last cₙ values must be 0.",
     "sweep_pivot": "A near-zero pivot occurred in row {row}.",
     "sweep_overflow": "The calculation became non-finite in row {row}.",
     "number": "{label}: enter a number or an expression such as 1/4 or pi/2.",
@@ -357,7 +312,8 @@
     "positive": "{label} must be greater than zero.",
     "boundary": "At least one coefficient of the condition at {label} must be non-zero.",
     "degenerate_boundary": "These boundary conditions do not determine the line φ₀(x).",
-    "general": "Could not solve this. Check the values you entered."
+    "general": "Could not solve this. Check the values you entered.",
+    "preview": "Could not read this expression, check the spelling"
   },
   "syntax": {
     "strip": "MATH.JS SYNTAX",
@@ -383,7 +339,6 @@
     "fn_log10": "Logarithm (Base 10)"
   },
   "updater": {
-    "strip": "AUTO-UPDATE / OTA",
     "modal_title": "New version available!",
     "modal_eyebrow": "UPDATE AVAILABLE",
     "modal_desc": "New version {version} is now available. Current version: {current}.",
@@ -445,11 +400,14 @@
     "code_label": "STATUS",
     "code_val": "RESOURCE_NOT_FOUND",
     "back_home": "Back to Dashboard",
-    "popular_title": "Popular Numerical Methods",
-    "explore_btn": "Launch Method Lab"
+    "popular_title": "Popular Numerical Methods"
   },
   "a11y": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "to_light": "Switch to light theme",
+    "to_dark": "Switch to dark theme",
+    "language": "Change language",
+    "loading": "Loading"
   },
   "newtonInterpolation": {
     "eyebrow": "INTERPOLATION / NEWTON",
@@ -572,16 +530,9 @@
     "not_available": "No file for this platform",
     "download_short": "Download",
     "release_page": "All releases and changelog:",
-    "security_eyebrow": "Download / 02",
-    "security_title": "Security check",
-    "security_clean": "No security vendors flagged this file",
-    "security_clean_badge": "Clean",
-    "security_flagged": "{count} security vendors flagged this file",
-    "security_flagged_badge": "Flagged",
-    "security_view": "View on VirusTotal",
-    "security_copy": "Copy SHA-256",
-    "security_copied": "Copied",
-    "security_note": "Files are scanned with VirusTotal when each release is published. New, unsigned builds can get false detections, so open the report for details."
+    "scan_clean": "No threats found",
+    "scan_flagged": "Flagged",
+    "copy_sha256": "Copy SHA-256"
   },
   "heat": {
     "eyebrow": "Parabolic PDE · Finite Difference",

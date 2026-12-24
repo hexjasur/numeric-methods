@@ -26,7 +26,10 @@
     "download": "Yuklab oliş",
     "settings": "Sozlamalar",
     "surface3d": "3D sirt",
-    "wave": "Tölqin tenglamasi (tör usuli)"
+    "wave": "Tölqin tenglamasi (tör usuli)",
+    "main_label": "Asosiy navigatsiya",
+    "close_menu": "Menyuni yopiş",
+    "home_label": "Sonli Usullar boş sahifasi"
   },
   "about": {
     "strip": "DOC-002 / HAQIDA",
@@ -40,7 +43,6 @@
     "author_role": "Qarşi Davlat Universiteti talabasi · Amaliy Matematika",
     "author_bio": "Uşbu platforma sonli usullar va hisoblaş matematikasini çuqur örganiş, laboratoriya topşiriqlarini interaktiv yeçiş hamda talabalarga qulay milliy vosita yaratiş maqsadida işlab çiqilgan.",
     "contact_tg": "Telegram",
-    "contact_email": "Elektron poçta",
     "contact_github": "GitHub",
     "features_title": "Platforma imkoniyatlari",
     "features_eyebrow": "Features / Imkoniyatlar",
@@ -74,7 +76,6 @@
     "footer_univ": "Qarşi Davlat Universiteti · 2026",
     "btn_start_lab": "Laboratoriyani boşlaş",
     "contact_message": "Xabar yuboriş",
-    "download_title": "Ilovani yuklab oling",
     "download_btn": "Yuklab oliş"
   },
   "app": {
@@ -98,14 +99,12 @@
     "overview": "Workspace holati",
     "catalog_eyebrow": "02 / METODLAR KATALOGI",
     "catalog_title": "Interaktiv sonli usullar laboratoriyasi",
-    "catalog_desc": "Barça 16 ta asosiy hisoblaş algoritmlari, ularning matematik formulalari va interaktiv parametrlari.",
     "cat_all": "Barçasi",
     "cat_equations": "Tenglamalar",
     "cat_interpolation": "Interpolyatsiya",
     "cat_quadrature": "Integrallaş",
     "cat_odes": "Differensial",
     "complexity_label": "Yaqinlaşiş",
-    "launch_method": "Laboratoriyaga",
     "search_placeholder": "Metodlarni qidiriş...",
     "no_methods_found": "Uşbu toifada metod topilmadi.",
     "desc_bisection": "Oraliqni teng ikkiga bölib, uzluksiz tenglama ildizini kafolatli yaqinlaştiriş.",
@@ -130,7 +129,8 @@
     "desc_collocation": "Ikkinçi tartibli çiziqli çegaraviy masalani bazis funksiyalar va kollokatsiya nuqtalari orqali yeçing.",
     "desc_galerkin": "Çegaraviy masalani bazis funksiyalar va Galyorkin ortogonallik şarti orqali yeçing.",
     "desc_wave": "Tölqin tenglamasini tör usulida oçiq va oşkormas sxemalar bilan yeçing: boşlanğiç tezlik, CFL barqarorlik tekşiruvi va qatlam-qatlam hisob.",
-    "cat_pdes": "Xususiy hosilali"
+    "cat_pdes": "Xususiy hosilali",
+    "mascot_hi": "Salom! Men Epsi."
   },
   "welcome": {
     "eyebrow": "Xuş kelibsiz",
@@ -197,17 +197,6 @@
     "distribute": "Avtomatik teng taqsimlaş",
     "err_points": "Kollokatsiya nuqtalari [a, b] oraliqda bölişi kerak.",
     "err_leading": "A₂(x) kollokatsiya nuqtasida nolga teng bölmasligi kerak."
-  },
-  "odeForm": {
-    "function": "Differensial tenglama f(x, y)",
-    "interval_title": "Integrallaş kesmasi",
-    "interval_hint": "Kesma [a, b]",
-    "initial_x0": "Kesma boşi (x₀)",
-    "final_xEnd": "Kesma oxiri (x_end)",
-    "initial_y0": "Boşlanğiç qiymat (y₀)",
-    "step_h": "Qadam kattaligi (h)",
-    "interval_bounds": "Kesma çegaralari: a = x₀, b = x_end",
-    "step_count": "Qadamlar soni: n = (x_end − x₀) / h"
   },
   "euler": {
     "eyebrow": "Koşi masalasi",
@@ -299,53 +288,19 @@
   },
   "errors": {
     "nwt_params": "a < b va aniqlik ε > 0 bölişi kerak.",
-    "nwt_fn": "Funksiya berilgan nuqtada aniqlanmagan yoki hosilani sonli hisoblab bölmadi.",
     "nwt_deriv_zero": "Xatolik: hosila nolga tenglaşib qoldi (f'(x) ≈ 0) qadam {iter} da.",
     "nwt_no_root": "Berilgan iteratsiyalar ({max}) içida ildiz topilmadi. Boşlanğiç nuqtadan ildizga yaqinlaşmayotgan bölişi mumkin.",
     "bis_params": "a < b bölişi va aniqlik (ε) 0 dan katta bölişi kerak.",
-    "bis_fn": "Formula yoki parametrlarni tekşiring.",
-    "bis_undef": "Funksiya berilgan nuqtalarda aniqlanmagan.",
     "bis_same_sign": "f(a) va f(b) işoralari bir xil: f(a)={fa}, f(b)={fb}. Ildizni qamrab oliş uçun f(a)·f(b) < 0 bölişi kerak.",
-    "bis_done": "Oraliq uzunligi ε dan kiçik — hisoblaş töxtadi.",
-    "bis_left": "f(a) va f(c) işoralari qarama-qarşi. Ildiz çap yarim oraliqda qoldi.",
-    "bis_right": "f(c) va f(b) işoralari qarama-qarşi. Ildiz öng yarim oraliqda qoldi.",
-    "bis_dec_done": "|b - a| = {width} ≤ ε — aniqlikka erişildi.",
-    "bis_dec_left": "f(a) · f(c) < 0 bölgani uçun yangi oraliq [a, c] = {interval}",
-    "bis_dec_right": "f(c) · f(b) < 0 bölgani uçun yangi oraliq [c, b] = {interval}",
-    "elr_params": "Barça parametrlarni son körinişida kiriting.",
     "elr_bounds": "x_end x₀ dan katta, qadam h esa 0 dan katta bölişi kerak.",
     "elr_max": "Hisoblaş uçun qadamlar soni 1000 dan oşmasligi kerak.",
-    "elr_syntax": "Funksiya sintaksisini tekşiring. Math.js ifodasidan foydalaning.",
-    "elr_eval": "f({x}, {y}) ni hisoblab bölmadi.",
-    "elr_finite": "f({x}, {y}) çekli son emas.",
     "elr_overflow": "Hisoblaş natijasi son çegarasidan oşib ketdi.",
-    "smp_params": "Parametrlarni xato kiritdingiz. Sonlarni tekşiring.",
-    "smp_bounds": "Quyi çegara (a) yuqori çegaradan (b) qat‘iy kiçik bölişi kerak (a < b).",
-    "smp_positive": "Bölaklar soni (n) 0 dan katta butun son bölişi kerak.",
-    "smp_max": "Bölaklar soni 1000 dan oşmasligi kerak.",
-    "smp_fn": "Funksiya ifodasi xato kiritilgan.",
-    "smp_eval": "f({x}) nuqtada hisoblab bölmadi yoki funksiya çeksizlikka ketdi.",
-    "trap_params": "a, b va n uçun sonli qiymat kiriting; n butun son bölişi kerak.",
-    "trap_bounds": "Quyi çegara a yuqori çegara b dan kiçik bölişi kerak.",
-    "trap_positive": "Bölinişlar soni n kamida 1 bölişi kerak.",
-    "trap_max": "Bölinişlar soni {max} dan oşmasligi kerak.",
-    "trap_fn": "Funksiya ifodasini tekşiring. Math.js sintaksisidan foydalaning.",
-    "trap_eval": "f({x}) ni hisoblab bölmadi; oraliqdagi funksiya aniqlangan bölişi kerak.",
-    "rect_params": "a, b va n uçun sonli qiymat kiriting; n butun son bölişi kerak.",
-    "rect_bounds": "Quyi çegara a yuqori çegara b dan kiçik bölişi kerak.",
-    "rect_positive": "Bölinişlar soni n kamida 1 bölişi kerak.",
-    "rect_max": "Bölinişlar soni {max} dan oşmasligi kerak.",
-    "rect_fn": "Funksiya ifodasini tekşiring. Math.js sintaksisidan foydalaning.",
-    "rect_eval": "f({x}) ni hisoblab bölmadi; funksiya butun oraliqda aniqlangan bölişi kerak.",
     "lag_points_min": "Lagranj interpolyatsiyasi uçun kamida 2 ta nuqta kerak.",
     "lag_points_max": "Hisoblaş uçun nuqtalar soni {max} dan oşmasligi kerak.",
     "lag_point_value": "{point}-nuqtadagi x va y qiymatlarini tekşiring.",
     "lag_duplicate": "x tugunlari takrorlanmasligi kerak.",
-    "lag_x": "Hisoblanadigan x* qiymatini son yoki kasr körinişida kiriting.",
-    "lag_target": "Ixtiyoriy f(x) ifodasini tekşiring; Math.js sintaksisidan foydalaning.",
     "sweep_rows": "Sistema ölçami {min} dan {max} gaça bölişi kerak.",
     "sweep_number": "{row}-qatordagi maydonlar töldirilmagan yoki son emas. Avval barça kerakli maydonlarni töldiring.",
-    "sweep_boundary": "Birinçi a₁ va oxirgi cₙ qiymati 0 bölişi kerak.",
     "sweep_pivot": "{row}-qatorda nolga yaqin pivot hosil böldi.",
     "sweep_overflow": "{row}-qatorda hisoblaş natijasi çekli emas.",
     "number": "{label}: son yoki 1/4, pi/2 kabi ifoda kiriting.",
@@ -357,7 +312,8 @@
     "positive": "{label} noldan katta bölişi kerak.",
     "boundary": "{label} nuqtadagi şartda kamida bitta koeffitsiyent noldan farqli bölişi kerak.",
     "degenerate_boundary": "Bu çegaraviy şartlar φ₀(x) çiziqli funksiyani aniqlamaydi.",
-    "general": "Hisoblab bölmadi. Kiritilgan qiymatlarni tekşiring."
+    "general": "Hisoblab bölmadi. Kiritilgan qiymatlarni tekşiring.",
+    "preview": "Ifodani tuşunib bölmadi, yozilişini tekşiring"
   },
   "syntax": {
     "strip": "MATH.JS SYNTAX",
@@ -383,7 +339,6 @@
     "fn_log10": "Logarifm (10 asos)"
   },
   "updater": {
-    "strip": "AUTO-UPDATE / OTA",
     "modal_title": "Yangi versiya mavjud!",
     "modal_eyebrow": "UPDATE AVAILABLE",
     "modal_desc": "Dasturning yangi {version} talqini çiqdi. Hozirgi talqin: {current}.",
@@ -445,11 +400,14 @@
     "code_label": "STATUS",
     "code_val": "RESOURCE_NOT_FOUND",
     "back_home": "Boş sahifaga qaytiş",
-    "popular_title": "Ommabop sonli usullar",
-    "explore_btn": "Laboratoriyaga ötiş"
+    "popular_title": "Ommabop sonli usullar"
   },
   "a11y": {
-    "backToTop": "Sahifa boşiga qaytiş"
+    "backToTop": "Sahifa boşiga qaytiş",
+    "to_light": "Yoruğ mavzuga ötiş",
+    "to_dark": "Qoronği mavzuga ötiş",
+    "language": "Tilni özgartiriş",
+    "loading": "Yuklanmoqda"
   },
   "newtonInterpolation": {
     "eyebrow": "Sonli interpolyatsiya",
@@ -572,16 +530,9 @@
     "not_available": "Bu platforma uçun fayl yöq",
     "download_short": "Yuklab oliş",
     "release_page": "Barça relizlar va özgarişlar tarixi:",
-    "security_eyebrow": "Yuklab oliş / 02",
-    "security_title": "Xavfsizlik tekşiruvi",
-    "security_clean": "Heç bir xavfsizlik vositasi bu faylni xavfli deb topmadi",
-    "security_clean_badge": "Toza",
-    "security_flagged": "{count} ta xavfsizlik vositasi bu faylni xavfli deb topdi",
-    "security_flagged_badge": "Xavfli",
-    "security_view": "VirusTotal‘da köriş",
-    "security_copy": "ŞA-256 nusxalaş",
-    "security_copied": "Nusxalandi",
-    "security_note": "Fayllar har bir relizda VirusTotal orqali tekşiriladi. Yangi, imzolanmagan buildlarda xato signal bölişi mumkin, batafsil hisobotni köring."
+    "scan_clean": "Virus topilmadi",
+    "scan_flagged": "Ogohlantiriş bor",
+    "copy_sha256": "SHA-256 nusxa"
   },
   "heat": {
     "eyebrow": "Parabolik tenglama · Tör usuli",

@@ -3,18 +3,10 @@
 import { ArrowUpRight, Atom, Binary, Calculator, CheckCircle2, Code2, Cpu, ExternalLink, FileCode2, Globe, Layers, LineChart, Mail, MonitorSmartphone, Palette, Send, Shapes, Sparkles, Zap, Download } from 'lucide-react';
 import Link from 'next/link';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
+import { ExternalLink as OutLink } from '@/components/shell/external-link';
 import { useI18n } from '@/components/i18n-provider';
 import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
-
-async function openExternalLink(url: string): Promise<void> {
-  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
-    const { openUrl } = await import('@tauri-apps/plugin-opener');
-    await openUrl(url);
-    return;
-  }
-  window.open(url, '_blank', 'noopener,noreferrer');
-}
 
 export function AboutPage() {
   const isTauri = useIsTauri();
@@ -223,49 +215,31 @@ export function AboutPage() {
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-2 border-t border-line">
-              <a
+              <OutLink
                 href="https://t.me/KanYonA"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(event) => {
-                  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
-                    event.preventDefault();
-                    void openExternalLink('https://t.me/KanYonA');
-                  }
-                }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-colors"
               >
                 <Send size={14} className="text-brand" />
                 <span>{t('about.contact_tg')}: @KanYonA</span>
                 <ExternalLink size={12} className="opacity-50" />
-              </a>
+              </OutLink>
 
-              <a
+              <OutLink
                 href="https://jasurdev.uz/contact/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-colors"
               >
                 <Mail size={14} className="text-brand" />
                 <span>{t('about.contact_message')}</span>
-              </a>
+              </OutLink>
 
-              <a
+              <OutLink
                 href="https://github.com/hexjasur"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(event) => {
-                  if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
-                    event.preventDefault();
-                    void openExternalLink('https://github.com/hexjasur');
-                  }
-                }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-panel hover:bg-brand-soft hover:border-brand/40 text-ink text-xs font-semibold transition-colors"
               >
                 <Code2 size={14} className="text-brand" />
                 <span>{t('about.contact_github')}</span>
                 <ExternalLink size={12} className="opacity-50" />
-              </a>
+              </OutLink>
             </div>
           </div>
         </div>
@@ -279,7 +253,7 @@ export function AboutPage() {
           {features.map((f, i) => (
             <article
               key={i}
-              className="p-4 rounded-xl border border-line bg-bg-2 transition-all hover:border-brand hover:-translate-y-0.5 hover:shadow-sm"
+              className="p-4 rounded-xl border border-line bg-bg-2 transition-colors hover:border-brand hover:-translate-y-0.5 hover:shadow-sm"
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="w-8 h-8 rounded-lg bg-brand-soft text-brand grid place-items-center">
@@ -308,7 +282,7 @@ export function AboutPage() {
           {techStack.map((tech) => (
             <div
               key={tech.name}
-              className="group flex items-start gap-3 p-3.5 rounded-xl border border-line bg-bg-2 hover:border-brand/40 hover:bg-panel transition-all"
+              className="group flex items-start gap-3 p-3.5 rounded-xl border border-line bg-bg-2 hover:border-brand/40 hover:bg-panel transition-colors"
             >
               <span
                 className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 border transition-transform group-hover:scale-105 ${tech.color}`}
@@ -362,21 +336,13 @@ export function AboutPage() {
                   </span>
                 )}
                 {h.link && (
-                  <a
+                  <OutLink
                     href={h.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(event) => {
-                      if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
-                        event.preventDefault();
-                        void openExternalLink(h.link);
-                      }
-                    }}
                     className="inline-flex items-center gap-1 font-mono text-xs text-cyan hover:underline"
                   >
                     <span>v2.sonli-usullar.uz</span>
                     <ExternalLink size={11} />
-                  </a>
+                  </OutLink>
                 )}
               </div>
               <h5 className="text-xs font-bold text-ink mb-1">{h.title}</h5>
@@ -391,7 +357,7 @@ export function AboutPage() {
           </span>
           <Link
             href="/methods/bisection"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-brand-ink font-semibold text-xs transition-all hover:brightness-110"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-brand-ink font-semibold text-xs transition-colors hover:brightness-110"
           >
             <span>{t('about.btn_start_lab')}</span>
             <ArrowUpRight size={14} />
@@ -399,7 +365,7 @@ export function AboutPage() {
           {!isTauri && (
             <Link
               href="/download"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand/40 bg-brand-soft text-brand font-semibold text-xs transition-all hover:bg-brand/15"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand/40 bg-brand-soft text-brand font-semibold text-xs transition-colors hover:bg-brand/15"
             >
               <Download size={14} aria-hidden="true" />
               <span>{t('about.download_btn')}</span>
