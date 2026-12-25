@@ -266,7 +266,7 @@ export default async function LearningGuidePage({ params }: LearningGuidePagePro
         <h2 id="guide-steps" className="text-xl font-bold text-ink">
           Qadam-baqadam hisoblash algoritmi
         </h2>
-        <div className="mt-4 grid gap-8 md:grid-cols-[1fr_300px] md:items-start">
+        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
         <ol className="grid gap-3">
           {guide.steps.map((step, index) => (
             <li key={index} className="flex gap-3 text-sm leading-6 text-muted">
