@@ -56,16 +56,20 @@
   <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
 </p>
 
-## 🎄 冬季主题
+## 🍂 四季主题
 
-每年 12 月至次年 3 月，应用会自动换上节日装扮：
+应用会随日期自动换装，无需手动切换：
 
-- 🎅 **圣诞帽**：出现在网站名称、加载画面和吉祥物 **Epsi** 头上，它的尾巴是字母 ε。
-- ❄️ **轻柔的雪**：会避开鼠标指针，并在页面底部积成雪堆，可以用指针扫开。
-- 💡 **彩灯**：在顶部栏下方轮流闪烁。
-- 🎄 **新年倒计时**：旁边的圣诞树在 12 月每天多亮一盏灯。
+| 季节 | 月份 | 帽子 | 顶部栏下方 | 空中 |
+| :--- | :--- | :--- | :--- | :--- |
+| ❄️ 冬 | 12 月至 2 月 | 圣诞帽 | 彩灯 | 雪花，积成的雪堆可以用指针扫开 |
+| 🌸 春 | 3 月至 5 月 | 乌兹别克小花帽 | 开花的枝条 | 花瓣 |
+| ☀️ 夏 | 6 月至 8 月 | 草帽 | 葡萄藤 | 蒲公英种子，深色主题下为萤火虫 |
+| 🍁 秋 | 9 月至 11 月 | 学士帽 | 枫叶和橡果 | 落叶 |
 
-每项装饰都可以在设置中单独开关。一个按钮即可停雪，关闭动画时则完全不下雪。
+帽子会出现在网站名称、加载画面和吉祥物 **Epsi** 头上，它的尾巴是字母 ε。首页展示当季风景和**每日一题**，12 月有新年倒计时，纳吾鲁孜节有节日问候。
+
+每项装饰都可以在设置中单独开关。一个按钮即可停止动画，系统或设置关闭动画时则完全静止。
 
 ---
 
@@ -77,8 +81,8 @@
 
 | 安装包 | CPU 架构 / 适用机型 | 直链下载地址 (Download URL) |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_arm64.apk) |
+| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_universal.apk) |
 
 > 💡 **获取最新版本镜像：**  
 > 您可随时访问 [GitHub Releases 页面](https://github.com/hexjasur/numeric-methods/releases/latest) 查看或下载最新的 APK 安装文件。
@@ -89,11 +93,11 @@
 
 | 操作系统 | 安装包格式 | 下载直链 |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64-setup.exe) |
-| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM 软件包 (`.rpm`) | [⬇️ 下载 RPM 软件包 (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods-3.12.0-1.x86_64.rpm) |
-| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.AppImage) |
+| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64-setup.exe) |
+| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM 软件包 (`.rpm`) | [⬇️ 下载 RPM 软件包 (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods-3.13.1-1.x86_64.rpm) |
+| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.AppImage) |
 
 ---
 
@@ -107,18 +111,23 @@
 
 ## 🧮 已实现的数值计算方法 (Algorithms)
 
-本应用完整实现了高等计算数学中的 16 种核心算法，覆盖 6 大计算领域：
+本应用完整实现了高等计算数学中的 25 种核心算法，覆盖 7 大计算领域：
 
 ### 1. 非线性代数与超越方程求根
 - **二分法 (Bisection Method)：** 通过不断将区间 $[a, b]$ 对半折半逼近根所在区间，保证收敛性 ($O(\log_2(1/\varepsilon))$)。
 - **牛顿切线法 (Newton-Raphson Method)：** 利用导数切线迭代，具备平方级局部超快收敛速度：$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$。
+- **弦截法 (Chord Method)：** 用过区间两端点的弦代替曲线求根。
+- **简单迭代法：** 将 $f(x)=0$ 改写为 $x=\varphi(x)$，迭代前检验 $|\varphi'(x)|\le q<1$。
+- **非线性方程组迭代法：** 将同样的思想用于二元方程组。
 
 ### 2. 线性方程组求解
 - **追赶法 / 托马斯算法 (Tridiagonal Sweep Method)：** 针对三对角线性方程组的高效求解算法，时间复杂度仅为 $O(n)$。
+- **雅可比与赛德尔迭代法：** 迭代求解线性方程组，并检验对角占优条件。
 
 ### 3. 多项式插值
 - **拉格朗日插值法 (Lagrange Interpolation)：** 基于给定离散数据节点直接构造唯一的代数插值多项式。
 - **牛顿差商插值法 (Newton Divided Differences)：** 分步构造差商表，动态计算插值多项式系数。
+- **二次与三次样条插值：** 每个区间使用单独的多项式，并在节点处光滑连接。
 
 ### 4. 数值积分 (求积法)
 - **矩形法 (Rectangle Rule)：** 计算左、右黎曼和以及两者的平均值来逼近定积分。
@@ -137,8 +146,15 @@
 - **热传导方程（显式与隐式有限差分）：** 求解 $u_t = c^2 u_{xx} + f(x,t)$，分别使用显式格式（检验稳定性数 $r$）和隐式格式（每一时间层通过追赶法求解三对角方程组）。
 - **波动方程：** 逐层求解 $u_{tt} = c^2 u_{xx} + f(x,t)$，并检验库朗数。
 
+### 7. 特征值
+- **达尼列夫斯基法 (Danilevsky)：** 将矩阵化为弗罗贝尼乌斯标准形，直接得到特征多项式。
+- **克雷洛夫法 (Krylov)：** 由向量 $A^k y_0$ 求特征多项式的系数。
+
 ### ✨ 全算法通用功能亮点
 - 📝 **逐步解答：** 每一步都给出公式、代入数值、运算过程和结果，并支持黑板模式和复制 LaTeX。
+- 🔗 **例题保存在网址中：** 刷新页面不会丢失，并可附上名称和备注分享（两种网格法除外）。
+- ⚖️ **方法对比：** 用多种方法并排求解同一个方程、积分或初值问题。
+- 📴 **离线可用：** 首次访问后网站无需联网即可打开，也可从浏览器安装。
 - 📈 **动态交互式函数图表：** 轻量 SVG 图表，指针所在处显示精确数值。
 - 📐 **高品质公式排版：** 基于 KaTeX 纯客户端实时渲染 LaTeX 格式数学表达式。
 - 📋 **步骤与审计详情表：** 提供详细的中间变量、误差估计和残差收敛列表。
