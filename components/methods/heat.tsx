@@ -22,7 +22,7 @@ const problemTex = ({ c2, f, a, b, u0, left, right }: HeatInput) =>
 
 export function HeatEquationMethod() {
   const { t } = useI18n();
-  const calc = useCalculator(solveHeat, EMPTY_HEAT_INPUT);
+  const calc = useCalculator(solveHeat, EMPTY_HEAT_INPUT, { linked: false });
   return (
     <MethodPage
       id="heat"

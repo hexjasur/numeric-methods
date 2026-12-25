@@ -10,7 +10,7 @@ export interface Series {
   label: string;
   points: Point[];
   /** Fixed colour slot, so a series keeps its colour when others are hidden. */
-  color: 1 | 2 | 3;
+  color: 1 | 2 | 3 | 4;
   dashed?: boolean;
   dots?: boolean;
 }

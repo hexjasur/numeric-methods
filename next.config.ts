@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
+// Lets every season be looked at in `next dev` and on Vercel previews, never in production
+const seasonPreview =
+  process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview";
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_SEASON_PREVIEW: seasonPreview ? "1" : "" },
   output: "export",
   images: {
     unoptimized: true,

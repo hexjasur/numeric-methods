@@ -13,7 +13,7 @@ const product = (nodes: number[]) => nodes.map((node) => factor(node)).join('') 
 const differences = (from: number, nodes: number[]) =>
   nodes.map((node) => `(${num(from)} - ${arg(node)})`).join('\\cdot ');
 
-function pointTable(points: Array<{ x: number; y: number }>): Line {
+export function pointTable(points: Array<{ x: number; y: number }>): Line {
   return tex(
     S`\begin{array}{c|${'c'.repeat(points.length)}} i & ${points.map((_, i) => i).join(' & ')} \\ \hline x_i & ${points
       .map(({ x }) => num(x))

@@ -6,7 +6,7 @@ import { PsHero, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { Segmented } from '@/components/ui/segmented';
 import { Tex } from '@/components/ui/tex';
 import { useI18n, type Locale } from '@/components/i18n-provider';
-import { WinterSettings } from '@/components/winter/winter-settings';
+import { SeasonSettings } from '@/components/season/season-settings';
 import { useAppSettings } from '@/components/settings/use-app-settings';
 import {
   getThemePreference,
@@ -176,7 +176,7 @@ export function SettingsPage() {
         </div>
       </PsPanel>
 
-      <WinterSettings />
+      <SeasonSettings />
 
       <PsPanel>
         <PsPanelHead eyebrow={t('settings.motion_eyebrow')} title={t('settings.motion_title')} idx="04" />

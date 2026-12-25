@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A vector multiplied by the matrix again and again">
+  <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/></pattern></defs>
+  <rect width="240" height="160" rx="14" fill="#fbfbfc"/>
+  <rect width="240" height="160" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="239" height="159" rx="13.5" stroke="#d5d9de"/>
+  <path d="M52 128L111.4 120.0M101.8 116.2L111.4 120.0L103.1 126.2" stroke="#0891b2" stroke-width="2.6" opacity="0.45"/><path d="M52 128L151.9 94.0M141.8 92.2L151.9 94.0L145.0 101.6" stroke="#0891b2" stroke-width="2.6" opacity="0.63"/><path d="M52 128L176.2 58.0M165.9 58.1L176.2 58.0L170.8 66.8" stroke="#0891b2" stroke-width="2.6" opacity="0.81"/><path d="M52 128L165.4 24.0M155.4 26.4L165.4 24.0L162.1 33.8" stroke="#e8480c" stroke-width="2.6"/><path d="M127.6 115.4Q176.9 91.6 198.9 59.1" stroke="#3b4855" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="52.0" cy="128.0" r="5" fill="#3b4855" stroke="#fbfbfc" stroke-width="2"/>
+</svg>

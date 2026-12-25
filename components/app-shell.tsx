@@ -16,9 +16,9 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { UpdateCheckButton } from '@/components/updater/update-check-button';
 import { UpdateProvider } from '@/components/updater/update-context';
 import { UpdaterHost } from '@/components/updater/updater-host';
-import { Garland } from '@/components/winter/garland';
-import { SantaHat } from '@/components/winter/santa-hat';
-import { SnowButton } from '@/components/winter/snow-button';
+import { SeasonButton } from '@/components/season/season-button';
+import { SeasonHat } from '@/components/season/season-hat';
+import { SeasonRibbon } from '@/components/season/season-ribbon';
 import logo from '@/public/logo.webp';
 
 export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -59,11 +59,11 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
             <div className="flex items-center gap-2 text-[13px] sm:text-[14px] text-muted min-w-0 flex-1">
               <Link href="/" className="relative shrink-0 md:hidden" aria-label={t('nav.home_label')}>
                 <Image src={logo} width={30} height={30} alt="" />
-                <SantaHat className="-left-[9px] -top-[11px] w-[25px] -rotate-[20deg]" />
+                <SeasonHat className="-left-[9px] -top-[11px] w-[25px] -rotate-[20deg]" />
               </Link>
               <span className="relative hidden shrink-0 lg:inline">
                 Sonli Usullar
-                <SantaHat className="-left-[10px] -top-[9px] w-[21px] -rotate-[20deg]" />
+                <SeasonHat className="-left-[10px] -top-[9px] w-[21px] -rotate-[20deg]" />
               </span>
               <b className="font-normal text-line-2 hidden lg:inline">/</b>
               <strong className="font-[650] text-ink truncate text-[13px] sm:text-[14.5px] leading-normal whitespace-nowrap min-w-0 block">
@@ -81,12 +81,12 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
               <span>v2</span>
               <ArrowUpRight size={12} className="opacity-60" />
             </ExternalLink>
-            <SnowButton />
+            <SeasonButton />
             <UpdateCheckButton />
             <LangToggle />
             <ThemeToggle />
           </div>
-          <Garland />
+          <SeasonRibbon />
         </header>
 
         <main className="w-full max-w-[1420px] mx-auto flex-1 p-3 sm:p-5 md:p-8 lg:p-10 max-md:pb-[calc(92px+var(--sab))]">

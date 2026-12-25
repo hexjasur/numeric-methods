@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Errors of three methods fall at different speeds">
+  <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/></pattern></defs>
+  <rect width="240" height="160" rx="14" fill="#fbfbfc"/>
+  <rect width="240" height="160" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="239" height="159" rx="13.5" stroke="#d5d9de"/>
+  <path d="M30 136H222M216 132.5L222 136L216 139.5M34 146V14M30.5 20L34 14L37.5 20" stroke="#3b4855" stroke-width="2"/>
+  <path d="M42 34L74 46L106 60L138 72L170 86L202 98" stroke="#0891b2" stroke-width="2.5"/>
+  <path d="M42 34L74 58L106 80L138 104L170 126" stroke="#7c5cd6" stroke-width="2.5"/>
+  <path d="M42 34L74 74L100 126" stroke="#e8480c" stroke-width="3"/>
+  <g stroke="#fbfbfc" stroke-width="2"><g fill="#0891b2"><circle cx="74" cy="46" r="4"/><circle cx="106" cy="60" r="4"/><circle cx="138" cy="72" r="4"/><circle cx="170" cy="86" r="4"/><circle cx="202" cy="98" r="4"/></g><g fill="#7c5cd6"><circle cx="74" cy="58" r="4"/><circle cx="106" cy="80" r="4"/><circle cx="138" cy="104" r="4"/><circle cx="170" cy="126" r="4"/></g><g fill="#e8480c"><circle cx="74" cy="74" r="4"/><circle cx="100" cy="126" r="4.5"/></g><circle cx="42" cy="34" r="4.5" fill="#3b4855"/></g>
+</svg>

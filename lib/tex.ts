@@ -310,3 +310,9 @@ export function derivativeOf(formula: Formula, variable = 'x'): Formula | null {
     return null;
   }
 }
+
+export const matrixTex = (matrix: number[][], digits = 6): string =>
+  `\\begin{pmatrix}${matrix.map((row) => row.map((value) => num(value, digits)).join(' & ')).join(' \\\\ ')}\\end{pmatrix}`;
+
+export const vectorTex = (vector: number[], digits = 6): string =>
+  matrixTex(vector.map((value) => [value]), digits);

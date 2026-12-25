@@ -18,6 +18,7 @@ import {
   type NewtonInterpolationResult,
 } from '@/lib/newton-interpolation';
 import { newtonInterpolationNotebook } from '@/lib/notebook/interpolation';
+import { polyValue } from '@/lib/polynomial';
 import { polynomialTex } from '@/lib/tex';
 
 interface Input {
@@ -38,7 +39,9 @@ const solve = ({ points, target, mode }: Input) => calculateNewtonInterpolation(
 
 export function NewtonInterpolationMethod() {
   const { t } = useI18n();
-  const calc = useCalculator(solve, EXAMPLES[0]);
+  const calc = useCalculator(solve, EXAMPLES[0], {
+    accepts: ({ mode }) => mode === 'divided' || mode === 'finite',
+  });
   return (
     <MethodPage
       id="newton-interpolation"
@@ -98,7 +101,7 @@ function Result({ result }: { result: NewtonInterpolationResult }) {
       chart={
         <InterpolationChart
           points={points}
-          polynomial={result.expandedCoefficients}
+          curve={(x) => polyValue(result.expandedCoefficients, x)}
           target={targetX}
           value={interpolatedValue}
         />

@@ -56,16 +56,20 @@
   <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
 </p>
 
-## 🎄 Winter Edition
+## 🍂 Four Seasons
 
-From December to March the app dresses up by itself:
+The app changes with the calendar. Nobody has to switch anything:
 
-- 🎅 **Santa hats** on the site name, on the loading screen and on **Epsi**, the mascot whose tail is the letter ε.
-- ❄️ **Soft snow** that moves away from the pointer and settles into a drift you can sweep.
-- 💡 **A string of lights** under the top bar.
-- 🎄 **A New Year countdown** beside a tree that lights one more lamp every day of December.
+| Season | Months | Hat | Under the top bar | In the air |
+| :--- | :--- | :--- | :--- | :--- |
+| ❄️ Winter | Dec to Feb | Santa hat | String of lights | Snow that settles into a drift you can sweep |
+| 🌸 Spring | Mar to May | Doppi, the Uzbek skullcap | Branch in blossom | Petals |
+| ☀️ Summer | Jun to Aug | Straw hat | Grapevine | Dandelion seeds, fireflies in the dark theme |
+| 🍁 Autumn | Sep to Nov | Graduation cap | Maple leaves and acorns | Falling leaves |
 
-Each part has its own switch in the settings. The snow stops with one button, and it never falls when reduced motion is on.
+The hat is worn by the site name, the loading screen and **Epsi**, the mascot whose tail is the letter ε. The home page shows a landscape of the season with the **problem of the day**, a New Year countdown in December and greetings on Navruz.
+
+Each part has its own switch in the settings, one button stops the motion, and nothing moves when reduced motion is on.
 
 ---
 
@@ -77,8 +81,8 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Package | Architecture / Target | Download Link |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_universal.apk) |
 
 > 💡 **Latest Release Mirror:** You can always find the newest APK releases at the [GitHub Releases page](https://github.com/hexjasur/numeric-methods/releases/latest).
 
@@ -88,11 +92,11 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Platform | Format | Download Link |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64-setup.exe) |
-| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM package (`.rpm`) | [⬇️ Download RPM Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods-3.12.0-1.x86_64.rpm) |
-| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.AppImage) |
+| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64-setup.exe) |
+| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM package (`.rpm`) | [⬇️ Download RPM Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods-3.13.1-1.x86_64.rpm) |
+| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.AppImage) |
 
 ---
 
@@ -106,18 +110,23 @@ Instant access without installation:
 
 ## 🧮 Implemented Numerical Methods
 
-The application includes 16 fundamental applied-mathematics algorithms divided into 6 academic categories:
+The application includes 25 fundamental applied-mathematics algorithms divided into 7 academic categories:
 
 ### 1. Algebraic & Transcendental Equations
 - **Bisection Method (Interval Halving):** Finding roots by iteratively halving an interval $[a, b]$ where $f(a) \cdot f(b) < 0$. Convergence rate: $O(\log_2(1/\varepsilon))$.
 - **Newton-Raphson Method:** Tangent-based root finding with quadratic convergence: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.
+- **Chord Method:** Replaces the curve with the chord through the ends of the interval.
+- **Simple Iteration:** Rewrites $f(x)=0$ as $x=\varphi(x)$ and checks $|\varphi'(x)|\le q<1$ before iterating.
+- **Iteration for Nonlinear Systems:** The same idea for two equations with two unknowns.
 
 ### 2. Systems of Linear Equations
 - **Tridiagonal Matrix Algorithm (Thomas / Sweep Method):** An efficient $O(n)$ elimination solver for tridiagonal systems $a_i x_{i-1} + b_i x_i + c_i x_{i+1} = d_i$.
+- **Jacobi and Seidel Iteration:** Iterative solvers for linear systems with a check of diagonal dominance.
 
 ### 3. Polynomial Interpolation
 - **Lagrange Interpolation:** Constructs the unique lowest-degree polynomial passing through a given set of data points: $L_n(x) = \sum_{i=0}^n y_i \prod_{j \neq i} \frac{x - x_j}{x_i - x_j}$.
 - **Newton Divided Differences Interpolation:** Step-by-step divided difference table construction and polynomial evaluation.
+- **Quadratic and Cubic Splines:** A separate polynomial on every interval, joined smoothly at the nodes.
 
 ### 4. Numerical Quadrature (Definite Integrals)
 - **Rectangle Rule:** Left and right Riemann sums ($O(h)$) and their mean.
@@ -136,8 +145,15 @@ The application includes 16 fundamental applied-mathematics algorithms divided i
 - **Heat Equation (Explicit & Implicit Finite Differences):** Solves $u_t = c^2 u_{xx} + f(x,t)$ with an explicit scheme (stability number $r$ is checked) and an implicit scheme, where each time layer is solved with the sweep method.
 - **Wave Equation:** Solves $u_{tt} = c^2 u_{xx} + f(x,t)$ layer by layer and checks the Courant number.
 
+### 7. Eigenvalues
+- **Danilevsky Method:** Brings the matrix to the Frobenius form and reads the characteristic polynomial from it.
+- **Krylov Method:** Finds the coefficients of the characteristic polynomial from the vectors $A^k y_0$.
+
 ### ✨ Key Features Across All Solvers
 - 📝 **Step-by-Step Solutions:** Formula, numbers put in, arithmetic and result for every step, also on a blackboard or as LaTeX.
+- 🔗 **Examples in the Address:** A problem survives a page refresh and can be shared with a name and a note (all methods except the two grid ones).
+- ⚖️ **Method Comparison:** One equation, integral or Cauchy problem solved by several methods side by side.
+- 📴 **Works Offline:** After the first visit the website opens without a connection and can be installed from the browser.
 - 📈 **Dynamic Interactive Charts:** Lightweight SVG plots with exact values under the pointer.
 - 📐 **Instant Formula Typography:** High-speed client-side math typesetting via KaTeX.
 - 📋 **Audit Tables & Intermediate Steps:** Complete step-by-step arithmetic tables showing residuals, error bounds, and convergence.

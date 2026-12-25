@@ -57,16 +57,20 @@
   <img src="docs/brand/divider-winter.svg" width="100%" alt=""/>
 </p>
 
-## 🎄 Yangi yil bezagi
+## 🍂 To'rt fasl
 
-Dekabrdan martgacha ilova o'zi bezanadi:
+Ilova taqvim bilan birga o'zgaradi, hech narsani almashtirish shart emas:
 
-- 🎅 **Qorbobo shapkasi** sayt nomida, yuklash ekranida va **Epsi**ning boshida. Epsi loyihaning qahramoni, dumi ε harfi shaklida.
-- ❄️ **Mayin qor** kursordan qochadi va pastda uyulib qoladi, uyumni kursor bilan supurish mumkin.
-- 💡 **Chiroqli girlyanda** yuqori panel ostida yonadi.
-- 🎄 **Yangi yilgacha hisoblagich** yonidagi archada dekabrning har kuni yana bitta chiroq yonadi.
+| Fasl | Oylar | Bosh kiyim | Yuqori panel ostida | Havoda |
+| :--- | :--- | :--- | :--- | :--- |
+| ❄️ Qish | dekabr–fevral | Qorbobo shapkasi | Chiroqli girlyanda | Qor, uyumini kursor bilan supurish mumkin |
+| 🌸 Bahor | mart–may | Do'ppi | Gullagan shox | Gulbarglar |
+| ☀️ Yoz | iyun–avgust | Poxol shlyapa | Uzum ishkomi | Momaqaymoq urug'lari, qorong'i mavzuda yaltiroq qo'ng'izlar |
+| 🍁 Kuz | sentabr–noyabr | Bitiruvchi shapkasi | Zarang barglari va eman yong'oqlari | Xazonrezgi |
 
-Har bir bezakning sozlamalarda o'z switchi bor. Qorni bitta tugma to'xtatadi, animatsiyalar o'chirilgan bo'lsa u umuman yog'maydi.
+Bosh kiyim sayt nomida, yuklash ekranida va **Epsi**ning boshida turadi. Epsi loyihaning qahramoni, dumi ε harfi shaklida. Bosh sahifada fasl manzarasi va **kun masalasi** bor, dekabrda yangi yilgacha hisoblagich, martda Navro'z tabrigi chiqadi.
+
+Har bir bezakning sozlamalarda o'z switchi bor. Harakatni bitta tugma to'xtatadi, animatsiyalar o'chirilgan bo'lsa hech narsa qimirlamaydi.
 
 ---
 
@@ -78,8 +82,8 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Versiya / Fayl | Tavsif va Arxitektura | To'g'ridan-to'g'ri havola |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Tavsiya etiladi)* | Zamonaviy 64-bitli Android telefon va planshetlar uchun ixcham, yuqori tezlikda ishlovchi versiya (arm64-v8a). | [⬇️ Yuklab olish (ARM64 APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Barcha Android qurilmalari (arm64-v8a, armeabi-v7a, x86, x86_64) uchun mos keluvchi universal o'rnatuvchi. | [⬇️ Yuklab olish (Universal APK)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_universal.apk) |
 
 > 💡 **Eng so'nggi Android versiyasini olish:**  
 > [GitHub Latest Releases sahifasi](https://github.com/hexjasur/numeric-methods/releases/latest) orqali doimo eng so'nggi `.apk` paketini yuklab olishingiz mumkin.
@@ -90,11 +94,11 @@ Ilova yagona kod bazasidan uch xil muhit uchun quriladi: **Web sayt**, **Windows
 
 | Platforma | Paket formati | Yuklab olish havolasi |
 | :--- | :--- | :--- |
-| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64-setup.exe) |
-| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM paketi (`.rpm`) | [⬇️ Linux .rpm yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods-3.12.0-1.x86_64.rpm) |
-| **Linux (Har qanday tarqatuvchi)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.12.0/Numeric.Methods_3.12.0_amd64.AppImage) |
+| **Windows 10 / 11** | NSIS Installer (`.exe`) | [⬇️ Windows x64 Setup yuklab olish (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64-setup.exe) |
+| **Windows 10 / 11** | MSI Package (`.msi`) | [⬇️ Windows x64 MSI yuklab olish (.msi)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian paketi (`.deb`) | [⬇️ Linux .deb yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM paketi (`.rpm`) | [⬇️ Linux .rpm yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods-3.13.1-1.x86_64.rpm) |
+| **Linux (Har qanday tarqatuvchi)** | Portable AppImage (`.AppImage`) | [⬇️ Linux AppImage yuklab olish](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.AppImage) |
 
 ---
 
@@ -108,42 +112,58 @@ O'rnatishni talab qilmaydigan to'liq onlayn laboratoriya:
 
 ## 🧮 Mavjud Sonli Usullar (Implemented Methods)
 
-Ilova 6 ta ilmiy yo'nalishga bo'lingan 16 ta asosiy hisoblash usulini o'z ichiga oladi:
+Ilova 7 ta ilmiy yo'nalishga bo'lingan 25 ta asosiy hisoblash usulini o'z ichiga oladi:
 
 ### 1. Algebraik va transsendent tenglamalar
 1. **Yarmiga bo'lish (bisektsiya) usuli** — Oraliqni ketma-ket teng ikkiga bo'lish orqali tenglama ildizini topish.
 2. **Nyuton (urinmalar) usuli** — Hosila yordamida kvadratik tezlikda ildizga yaqinlashish.
+3. **Vatar usuli** — Egri chiziqni oraliq uchlaridan o'tgan vatar bilan almashtirib, ildizga yaqinlashish.
+4. **Oddiy iteratsiya usuli** — $f(x)=0$ ni $x=\varphi(x)$ ko'rinishiga keltirish; avval $|\varphi'(x)|\le q<1$ sharti tekshiriladi.
+5. **Nochiziqli sistema uchun iteratsiya** — Shu g'oyaning ikki noma'lumli ikki tenglama uchun ko'rinishi.
 
 ### 2. Chiziqli tenglamalar sistemasi
-3. **Progonka (tridiagonal matritsa) usuli** — Uch diagonalli chiziqli tenglamalar sistemasini $O(n)$ vaqtda yechish.
+6. **Progonka (tridiagonal matritsa) usuli** — Uch diagonalli chiziqli tenglamalar sistemasini $O(n)$ vaqtda yechish.
+7. **Yakobi usuli** — Chiziqli sistemani iteratsiya bilan yechish, diagonal ustunlik tekshiriladi.
+8. **Zeydel usuli** — Yakobi usulining tezroq yaqinlashadigan ko'rinishi: yangi qiymatlar shu zahoti ishlatiladi.
 
 ### 3. Interpolyatsiya
-4. **Lagranj interpolyatsiyasi** — Berilgan nuqtalar to'plami bo'yicha interpolyatsion ko'phad qurish.
-5. **Nyuton interpolyatsiyasi (bo'lingan ayirmalar)** — Bosqichma-bosqich bo'lingan ayirmalar jadvali va ko'phadni qurish.
+9. **Lagranj interpolyatsiyasi** — Berilgan nuqtalar to'plami bo'yicha interpolyatsion ko'phad qurish.
+10. **Nyuton interpolyatsiyasi (bo'lingan ayirmalar)** — Bosqichma-bosqich bo'lingan ayirmalar jadvali va ko'phadni qurish.
+11. **Kvadratik splayn** — Har bir oraliqda alohida parabola, tugunlarda silliq ulanadi.
+12. **Kubik splayn** — Uchinchi darajali ko'phadlar, ikkinchi hosila ham uzluksiz.
 
 ### 4. Sonli integrallash (kvadratura)
-6. **To'g'ri to'rtburchaklar usuli** — Aniq integralni chap va o'ng to'rtburchaklar yig'indisi hamda ularning o'rtachasi bilan taqribiy hisoblash.
-7. **Trapetsiyalar usuli** — Egri chiziqni trapetsiyalar yig'indisi bilan taqribiy hisoblash ($O(h^2)$).
-8. **Simpson (parabolalar) usuli** — Ikkinchi tartibli parabolalar yordamida yuqori aniqlikdagi integrallash ($O(h^4)$).
+13. **To'g'ri to'rtburchaklar usuli** — Aniq integralni chap va o'ng to'rtburchaklar yig'indisi hamda ularning o'rtachasi bilan taqribiy hisoblash.
+14. **Trapetsiyalar usuli** — Egri chiziqni trapetsiyalar yig'indisi bilan taqribiy hisoblash ($O(h^2)$).
+15. **Simpson (parabolalar) usuli** — Ikkinchi tartibli parabolalar yordamida yuqori aniqlikdagi integrallash ($O(h^4)$).
 
 ### 5. Oddiy differensial tenglamalar (Koshi masalasi)
-9. **Eyler usuli** — Birinchi tartibli oddiy differensial tenglamani taqribiy yechish.
-10. **Runge-Kutta usuli (4-tartibli, RK4)** — Oddiy differensial tenglamalar uchun yuqori aniqlikdagi klassik usul.
-11. **Adams ekstrapolyatsiya usuli** — RK4 bilan boshlanib, $q_i = h f(x_i, y_i)$ ning chekli ayirmalari bilan davom etadigan ko'p qadamli usul.
-12. **Chekli ayirmalar usuli (chegaraviy masala)** — $y'' + P(x)y' + Q(x)y = f(x)$ tenglamasini uch diagonalli sistemaga keltirib, progonka bilan yechish.
-13. **Kollokatsiya usuli** — Yechimni tanlangan nuqtalarda tenglamani qanoatlantiradigan bazis funksiyalar bilan ifodalash.
-14. **Galyorkin usuli** — Qoldiqni har bir bazis funksiyaga ortogonal qilib yechimni topish.
+16. **Eyler usuli** — Birinchi tartibli oddiy differensial tenglamani taqribiy yechish.
+17. **Runge-Kutta usuli (4-tartibli, RK4)** — Oddiy differensial tenglamalar uchun yuqori aniqlikdagi klassik usul.
+18. **Adams ekstrapolyatsiya usuli** — RK4 bilan boshlanib, $q_i = h f(x_i, y_i)$ ning chekli ayirmalari bilan davom etadigan ko'p qadamli usul.
+19. **Chekli ayirmalar usuli (chegaraviy masala)** — $y'' + P(x)y' + Q(x)y = f(x)$ tenglamasini uch diagonalli sistemaga keltirib, progonka bilan yechish.
+20. **Kollokatsiya usuli** — Yechimni tanlangan nuqtalarda tenglamani qanoatlantiradigan bazis funksiyalar bilan ifodalash.
+21. **Galyorkin usuli** — Qoldiqni har bir bazis funksiyaga ortogonal qilib yechimni topish.
 
 ### 6. Xususiy hosilali differensial tenglamalar
-15. **Issiqlik tenglamasi (oshkor va oshkormas chekli ayirmalar)** — $u_t = c^2 u_{xx} + f(x,t)$ tenglamasini oshkor sxema (turg'unlik soni $r$ tekshiriladi) va oshkormas sxema bilan yechish; oshkormas sxemada har bir qatlam progonka usulida hisoblanadi.
-16. **To'lqin tenglamasi** — $u_{tt} = c^2 u_{xx} + f(x,t)$ tenglamasini qatlamma-qatlam yechish, Kurant soni tekshiriladi.
+22. **Issiqlik tenglamasi (oshkor va oshkormas chekli ayirmalar)** — $u_t = c^2 u_{xx} + f(x,t)$ tenglamasini oshkor sxema (turg'unlik soni $r$ tekshiriladi) va oshkormas sxema bilan yechish; oshkormas sxemada har bir qatlam progonka usulida hisoblanadi.
+23. **To'lqin tenglamasi** — $u_{tt} = c^2 u_{xx} + f(x,t)$ tenglamasini qatlamma-qatlam yechish, Kurant soni tekshiriladi.
+
+### 7. Xos sonlar
+24. **Danilevskiy usuli** — Matritsani Frobenius ko'rinishiga keltirib, xarakteristik ko'phadni topish.
+25. **Krilov usuli** — Xarakteristik ko'phad koeffitsiyentlarini $A^k y_0$ vektorlari orqali topish.
 
 Har bir usulda:
 - 📝 **Qadamma-qadam yechim**: formula, o'rniga qo'yilgan sonlar, oraliq hisob va natija; doskada ko'rish va LaTeX nusxa olish ham mumkin
+- 🔗 **Misol manzilda saqlanadi**: sahifa yangilansa ham yo'qolmaydi, nom va izoh bilan ulashish mumkin (ikkita to'r usulidan tashqari)
 - 📊 **Interaktiv grafiklar va koordinata o'qlari**
 - 📐 **LaTeX formatdagi matematik formulalar** (KaTeX)
 - 📋 **Bosqichma-bosqich hisoblash jadvali va auditi**
 - 💾 **Natijalarni nusxalash va rasm (PNG) shaklida yuklab olish**
+
+Bundan tashqari:
+- ⚖️ **Usullarni solishtirish**: bitta tenglama, integral yoki Koshi masalasi bir nechta usul bilan yonma-yon yechiladi
+- 📴 **Internetsiz ishlash**: birinchi kirishdan keyin sayt tarmoqsiz ham ochiladi, brauzerdan o'rnatish mumkin
 
 ---
 

@@ -11,7 +11,7 @@
  */
 import { cpSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { isWinterSeason } from '../lib/winter-season';
+import { seasonOf } from '../lib/season';
 
 const ROOT = path.resolve(import.meta.dir, '..', 'src-tauri');
 const SETS_DIR = path.join(ROOT, 'icon-sets');
@@ -19,7 +19,7 @@ const TARGET_DIR = path.join(ROOT, 'icons');
 const DEFAULT_SET = 'default';
 
 const SEASONAL_SETS: readonly { name: string; isActive: (now: Date) => boolean }[] = [
-  { name: 'winter', isActive: isWinterSeason },
+  { name: 'winter', isActive: (now) => seasonOf(now) === 'winter' },
 ];
 
 function pickSet(): string {

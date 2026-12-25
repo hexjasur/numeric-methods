@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="An eigenvector keeps its direction">
+  <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#eceef0" stroke-width="1"/></pattern></defs>
+  <rect width="240" height="160" rx="14" fill="#fbfbfc"/>
+  <rect width="240" height="160" rx="14" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="239" height="159" rx="13.5" stroke="#d5d9de"/>
+  <path d="M22 128H222M216 124.5L222 128L216 131.5" stroke="#3b4855" stroke-width="2"/><path d="M44 146V14M40.5 20L44 14L47.5 20" stroke="#3b4855" stroke-width="2"/><path d="M44 128L150 60M141 60.5L150 60L145.6 68" stroke="#0891b2" stroke-width="3"/><path d="M150 60L204 25.4M195 26L204 25.4L199.4 33.6" stroke="#e8480c" stroke-width="3"/><path d="M44 128L104 104M95.4 103L104 104L98 110.4" stroke="#3b4855" stroke-width="2" opacity=".55"/><path d="M44 128L92 48M83.6 52.4L92 48L91.6 57.6" stroke="#3b4855" stroke-width="2" opacity=".55" stroke-dasharray="5 4"/><circle cx="44.0" cy="128.0" r="4.5" fill="#3b4855" stroke="#fbfbfc" stroke-width="2"/>
+</svg>

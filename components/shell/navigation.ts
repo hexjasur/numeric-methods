@@ -4,20 +4,26 @@ import {
   ArrowUpRight,
   BookOpenText,
   Box,
+  Crosshair,
   Download,
+  Grid3x3,
   Info,
   Layers,
   LayoutDashboard,
   Orbit,
+  Radical,
+  Repeat,
+  Scale,
   Settings,
   Sigma,
+  Slash,
   Spline,
   Split,
   Thermometer,
   Waves,
   type LucideIcon,
 } from 'lucide-react';
-import { METHODS, type MethodId } from '@/lib/methods';
+import { METHODS, type MethodCategory, type MethodId } from '@/lib/methods';
 
 export interface NavItem {
   href: string;
@@ -28,17 +34,28 @@ export interface NavItem {
   /** Hidden in the mobile sheet because the bottom deck already links to it. */
   mobileHidden?: boolean;
   code: string;
+  /** Set for methods; the sidebar starts a new group when it changes. */
+  category?: MethodCategory;
 }
 
 export const METHOD_ICONS: Record<MethodId, LucideIcon> = {
   bisection: Split,
+  chord: Slash,
   newton: ArrowUpRight,
+  iteration: Repeat,
+  'nonlinear-iteration': Crosshair,
   sweep: ArrowRightLeft,
+  jacobi: Grid3x3,
+  seidel: Grid3x3,
   lagrange: Spline,
   'newton-interpolation': Spline,
+  'quadratic-spline': Spline,
+  'cubic-spline': Spline,
   rectangles: Sigma,
   trapezoid: Sigma,
   simpson: Sigma,
+  danilevsky: Radical,
+  krylov: Radical,
   euler: Activity,
   'runge-kutta': Activity,
   'adams-predictor': Activity,
@@ -56,15 +73,17 @@ const PAGES: Omit<NavItem, 'code'>[] = [
   { href: '/settings', label: 'nav.settings', icon: Settings, mobileHidden: true },
   { href: '/docs/syntax', label: 'nav.syntax', icon: BookOpenText },
   { href: '/learn', label: 'nav.learn', icon: BookOpenText },
+  { href: '/compare', label: 'nav.compare', icon: Scale },
   { href: '/3d', label: 'nav.surface3d', icon: Box, badge: 'test' },
 ];
 
 /** Pages first, then the methods in course order. */
 export const NAVIGATION: NavItem[] = [
   ...PAGES,
-  ...METHODS.map(({ id, key, href, secondSemester }) => ({
+  ...METHODS.map(({ id, key, href, category, secondSemester }) => ({
     href,
     label: `nav.${key}`,
+    category,
     icon: METHOD_ICONS[id],
     badge: secondSemester ? ('S2' as const) : undefined,
   })),
