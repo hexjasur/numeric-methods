@@ -4,10 +4,11 @@ import { useMemo } from 'react';
 import { useI18n } from '@/components/i18n-provider';
 import { Solution } from '@/components/method/results';
 import { RootChart } from '@/components/method/root-chart';
-import { RootMethod, type RootInput } from '@/components/method/root-method';
+import { RootMethod } from '@/components/method/root-method';
 import { calculateBisection, type BisectionResult } from '@/lib/bisection';
 import { formatTrimmed } from '@/lib/format';
 import { bisectionNotebook } from '@/lib/notebook/roots';
+import type { RootInput } from '@/lib/root-problem';
 
 const EXAMPLES: RootInput[] = [
   { expression: 'x^3 + x - 1', a: '0', b: '1', epsilon: '0.01' },

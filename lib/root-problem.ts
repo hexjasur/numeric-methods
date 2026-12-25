@@ -3,6 +3,13 @@ import { formatTrimmed } from '@/lib/format';
 import { parseFunction, parseReal } from '@/lib/input';
 import { formulaOf } from '@/lib/tex';
 
+export interface RootInput {
+  expression: string;
+  a: string;
+  b: string;
+  epsilon: string;
+}
+
 /** f(x) = 0 on [a, b]: reads the form and checks that the ends have different signs. */
 export function bracket(expression: string, aInput: string, bInput: string, epsilonInput: string) {
   const a = parseReal(aInput, 'a');

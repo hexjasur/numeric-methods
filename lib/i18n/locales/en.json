@@ -38,7 +38,8 @@
     "quadraticSpline": "Quadratic spline",
     "cubicSpline": "Cubic spline",
     "danilevsky": "Danilevsky method",
-    "krylov": "Krylov method"
+    "krylov": "Krylov method",
+    "compare": "Compare methods"
   },
   "about": {
     "strip": "DOC-002 / ABOUT",
@@ -1031,5 +1032,33 @@
     "map_2_s": "",
     "map_3_t": "Find the roots",
     "map_3_s": ""
+  },
+  "compare": {
+    "eyebrow": "Comparison",
+    "title": "Compare",
+    "highlight": "the methods",
+    "lead": "Solve one problem with several methods and see side by side which one is more accurate and which one is faster.",
+    "tab_equations": "Equations",
+    "tab_quadrature": "Integrals",
+    "tab_odes": "Differential equations",
+    "panel_input": "Enter the problem",
+    "results": "Results side by side",
+    "value": "Result",
+    "error": "Error",
+    "work_equations": "Iterations",
+    "work_quadrature": "Evaluations of f(x)",
+    "work_odes": "Evaluations of f(x, y)",
+    "best_equations": "Fewest iterations",
+    "best_quadrature": "Most accurate method",
+    "best_odes": "Most accurate method",
+    "exact": "Exact value",
+    "failed": "Could not solve this problem",
+    "open": "Open the solution",
+    "chart_equations": "How the error falls with each iteration",
+    "chart_quadrature": "How the error falls with more intervals",
+    "chart_odes": "How the error changes along x",
+    "chart_hint_equations": "The faster a line drops, the faster the method converges. The vertical axis is the decimal logarithm of the error.",
+    "chart_hint_quadrature": "The horizontal axis is k: the interval is split into n = 2ᵏ parts. The vertical axis is the decimal logarithm of the error.",
+    "chart_hint_odes": "A lower line means a more accurate method. The vertical axis is the decimal logarithm of the error."
   }
 }

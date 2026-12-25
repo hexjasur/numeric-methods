@@ -38,7 +38,8 @@
     "quadraticSpline": "Kvadratik splayn",
     "cubicSpline": "Kubik splayn",
     "danilevsky": "Danilevskiy usuli",
-    "krylov": "Krilov usuli"
+    "krylov": "Krilov usuli",
+    "compare": "Usullarni soliştiriş"
   },
   "about": {
     "strip": "DOC-002 / HAQIDA",
@@ -1031,5 +1032,33 @@
     "map_2_s": "",
     "map_3_t": "Ildizlarni toping",
     "map_3_s": ""
+  },
+  "compare": {
+    "eyebrow": "Soliştiriş",
+    "title": "Usullarni",
+    "highlight": "soliştiring",
+    "lead": "Bitta masalani bir neçta usulda yeçing: qaysi biri aniqroq, qaysi biri tezroq ekani yonma-yon körinadi.",
+    "tab_equations": "Tenglamalar",
+    "tab_quadrature": "Integrallar",
+    "tab_odes": "Differensial tenglamalar",
+    "panel_input": "Masalani kiriting",
+    "results": "Natijalar yonma-yon",
+    "value": "Natija",
+    "error": "Xatolik",
+    "work_equations": "Iteratsiyalar",
+    "work_quadrature": "f(x) hisoblandi",
+    "work_odes": "f(x, y) hisoblandi",
+    "best_equations": "Eng kam iteratsiya",
+    "best_quadrature": "Eng aniq usul",
+    "best_odes": "Eng aniq usul",
+    "exact": "Aniq qiymat",
+    "failed": "Bu masalani yeça olmadi",
+    "open": "Yeçimni köriş",
+    "chart_equations": "Xatolik har iteratsiyada qanday kamayadi",
+    "chart_quadrature": "Bölaklar soni oşganda xatolik qanday kamayadi",
+    "chart_odes": "Xatolik x böyiça qanday özgaradi",
+    "chart_hint_equations": "Çiziq qança tez pastga tuşsa, usul şunça tez yaqinlaşadi. Tik öqda xatolikning önli logarifmi.",
+    "chart_hint_quadrature": "Yotiq öqda k: oraliq n = 2ᵏ bölakka bölingan. Tik öqda xatolikning önli logarifmi.",
+    "chart_hint_odes": "Pastdagi çiziq aniqroq usulni bildiradi. Tik öqda xatolikning önli logarifmi."
   }
 }

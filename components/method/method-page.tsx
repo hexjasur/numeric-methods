@@ -10,6 +10,67 @@ import { ShareExample, SharedNote } from '@/components/ui/share-example';
 import { Tex } from '@/components/ui/tex';
 import { METHODS, methodById, type MethodId } from '@/lib/methods';
 
+/** Form on the left, solution on the right. */
+export function Workbench<Input extends object, Output>({
+  calc,
+  title,
+  form,
+  wide = false,
+  children,
+}: {
+  calc: Calculator<Input, Output>;
+  title: string;
+  form: ReactNode;
+  wide?: boolean;
+  children: (input: Input, result: Output) => ReactNode;
+}) {
+  const { solved, error, resultRef } = calc;
+  const { t } = useI18n();
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    calc.run(calc.input);
+  };
+  return (
+    <div
+      className={
+        wide
+          ? 'grid gap-[18px]'
+          : 'grid grid-cols-1 items-start gap-[18px] lg:grid-cols-[minmax(300px,.8fr)_minmax(0,1.4fr)]'
+      }
+    >
+      {calc.linked && <SharedNote />}
+      <div
+        className={
+          wide
+            ? 'mx-auto w-full min-w-0 max-w-3xl'
+            : 'min-w-0 lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1'
+        }
+      >
+        <PsPanel>
+          <PsPanelHead eyebrow={t('nb.input')} title={title} idx="01" />
+          <form onSubmit={submit} noValidate>
+            {form}
+            <button
+              type="submit"
+              className="mt-1.5 flex w-full items-center justify-between gap-3 rounded-lg border border-ink bg-ink px-[18px] py-4 text-[15px] font-[650] text-panel transition-colors hover:border-brand hover:bg-brand hover:text-brand-ink"
+            >
+              {t('nb.solve')} <ArrowUpRight size={20} />
+            </button>
+          </form>
+          {calc.linked && <ShareExample onOpen={calc.saveLink} />}
+        </PsPanel>
+      </div>
+      <div ref={resultRef} className="grid min-w-0 scroll-mt-24 gap-[18px]">
+        {solved ? (
+          children(solved.input, solved.result)
+        ) : (
+          <Placeholder error={error} />
+        )}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Frame of every calculator: strip, title, method map, form on the left, solution on the
  * right. Texts come from the dictionary namespace of the method; `map` holds formulas
@@ -32,18 +93,12 @@ export function MethodPage<Input extends object, Output>({
   /** Draws a solved problem. */
   children: (input: Input, result: Output) => ReactNode;
 }) {
-  const { solved, error, resultRef } = calc;
   const { t } = useI18n();
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    calc.run(calc.input);
-  };
   const { ns, key, number, category, formula } = methodById(id);
   const copy = (name: string) => t(`${ns}.${name}`);
 
   return (
     <div className="mx-auto max-w-[1180px] pb-12">
-      {calc.linked && <SharedNote />}
       <PsStrip eyebrow={`${number} / ${METHODS.length}`} id={t(`dashboard.cat_${category}`)} name={t(`nav.${key}`)} />
       <PsHero
         art={`/illustrations/methods/${id}.svg`}
@@ -63,42 +118,9 @@ export function MethodPage<Input extends object, Output>({
           s: map[n - 1] ? <Tex tex={map[n - 1] as string} /> : copy(`map_${n}_s`),
         }))}
       />
-      <div
-        className={
-          wide
-            ? 'grid gap-[18px]'
-            : 'grid grid-cols-1 items-start gap-[18px] lg:grid-cols-[minmax(300px,.8fr)_minmax(0,1.4fr)]'
-        }
-      >
-        <div
-          className={
-            wide
-              ? 'mx-auto w-full min-w-0 max-w-3xl'
-              : 'min-w-0 lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1'
-          }
-        >
-          <PsPanel>
-            <PsPanelHead eyebrow={t('nb.input')} title={copy('panel_input')} idx="01" />
-            <form onSubmit={submit} noValidate>
-              {form}
-              <button
-                type="submit"
-                className="mt-1.5 flex w-full items-center justify-between gap-3 rounded-lg border border-ink bg-ink px-[18px] py-4 text-[15px] font-[650] text-panel transition-colors hover:border-brand hover:bg-brand hover:text-brand-ink"
-              >
-                {t('nb.solve')} <ArrowUpRight size={20} />
-              </button>
-            </form>
-            {calc.linked && <ShareExample onOpen={calc.saveLink} />}
-          </PsPanel>
-        </div>
-        <div ref={resultRef} className="grid min-w-0 scroll-mt-24 gap-[18px]">
-          {solved ? (
-            children(solved.input, solved.result)
-          ) : (
-            <Placeholder error={error} />
-          )}
-        </div>
-      </div>
+      <Workbench calc={calc} title={copy('panel_input')} form={form} wide={wide}>
+        {children}
+      </Workbench>
     </div>
   );
 }

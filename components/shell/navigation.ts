@@ -13,6 +13,7 @@ import {
   Orbit,
   Radical,
   Repeat,
+  Scale,
   Settings,
   Sigma,
   Slash,
@@ -72,6 +73,7 @@ const PAGES: Omit<NavItem, 'code'>[] = [
   { href: '/settings', label: 'nav.settings', icon: Settings, mobileHidden: true },
   { href: '/docs/syntax', label: 'nav.syntax', icon: BookOpenText },
   { href: '/learn', label: 'nav.learn', icon: BookOpenText },
+  { href: '/compare', label: 'nav.compare', icon: Scale },
   { href: '/3d', label: 'nav.surface3d', icon: Box, badge: 'test' },
 ];
 

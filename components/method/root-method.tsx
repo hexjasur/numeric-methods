@@ -4,16 +4,32 @@ import type { ReactNode } from 'react';
 import { useI18n } from '@/components/i18n-provider';
 import { Examples, ExpressionField, Field, FieldGrid } from '@/components/method/fields';
 import { MethodPage } from '@/components/method/method-page';
-import { useCalculator } from '@/components/method/use-calculator';
+import { useCalculator, type Calculator } from '@/components/method/use-calculator';
+import type { RootInput } from '@/lib/root-problem';
 
-export interface RootInput {
-  expression: string;
-  a: string;
-  b: string;
-  epsilon: string;
+/** Fields of f(x) = 0 on [a, b]. */
+export function RootFields({
+  calc,
+  examples,
+}: {
+  calc: Calculator<RootInput, unknown>;
+  examples: RootInput[];
+}) {
+  const { t } = useI18n();
+  return (
+    <>
+      <Examples items={examples} label={(item) => item.expression} onPick={calc.run} />
+      <ExpressionField label={t('nb.f_x')} symbol="f(x)" {...calc.field('expression')} />
+      <FieldGrid>
+        <Field label={t('nb.f_a')} {...calc.field('a')} />
+        <Field label={t('nb.f_b')} {...calc.field('b')} />
+      </FieldGrid>
+      <Field className="mb-4" label={t('nb.f_eps')} hint="0.01, 1e-6" {...calc.field('epsilon')} />
+    </>
+  );
 }
 
-/** Form of f(x) = 0 on [a, b], shared by the methods that look for one root. */
+/** Page of a method that looks for one root. */
 export function RootMethod<Result>({
   id,
   solve,
@@ -28,24 +44,13 @@ export function RootMethod<Result>({
   map: Array<string | null>;
   children: (input: RootInput, result: Result) => ReactNode;
 }) {
-  const { t } = useI18n();
   const calc = useCalculator(solve, examples[0]);
   return (
     <MethodPage
       id={id}
       calc={calc}
       map={map}
-      form={
-        <>
-          <Examples items={examples} label={(item) => item.expression} onPick={calc.run} />
-          <ExpressionField label={t('nb.f_x')} symbol="f(x)" {...calc.field('expression')} />
-          <FieldGrid>
-            <Field label={t('nb.f_a')} {...calc.field('a')} />
-            <Field label={t('nb.f_b')} {...calc.field('b')} />
-          </FieldGrid>
-          <Field className="mb-4" label={t('nb.f_eps')} hint="0.01, 1e-6" {...calc.field('epsilon')} />
-        </>
-      }
+      form={<RootFields calc={calc} examples={examples} />}
     >
       {children}
     </MethodPage>

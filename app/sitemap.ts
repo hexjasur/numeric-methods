@@ -58,6 +58,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     ...methodRoutes,
+    ...['/compare', '/compare/integrals', '/compare/odes'].map((route) => ({
+      url: `${baseUrl}${route}`,
+      lastModified: getFileMtime(path.join('lib', 'compare.ts')),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/learn`,
       lastModified: getFileMtime(path.join('app', '(workspace)', 'learn', 'page.tsx')),
