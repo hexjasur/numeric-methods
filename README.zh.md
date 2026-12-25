@@ -81,8 +81,8 @@
 
 | 安装包 | CPU 架构 / 适用机型 | 直链下载地址 (Download URL) |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_arm64.apk) |
-| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(强烈推荐)* | 专为现代 64 位主流安卓手机与平板设计 (arm64-v8a)。体积更轻巧，运行性能更高。 | [⬇️ 下载 ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | 通用安装包，兼容所有安卓处理器架构 (arm64-v8a, armeabi-v7a, x86, x86_64)。 | [⬇️ 下载 Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_universal.apk) |
 
 > 💡 **获取最新版本镜像：**  
 > 您可随时访问 [GitHub Releases 页面](https://github.com/hexjasur/numeric-methods/releases/latest) 查看或下载最新的 APK 安装文件。
@@ -93,11 +93,11 @@
 
 | 操作系统 | 安装包格式 | 下载直链 |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64-setup.exe) |
-| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM 软件包 (`.rpm`) | [⬇️ 下载 RPM 软件包 (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods-3.13.1-1.x86_64.rpm) |
-| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.AppImage) |
+| **Windows 10 / 11 (64位)** | NSIS 安装程序 (`.exe`) | [⬇️ 下载 Windows x64 安装程序 (.exe)](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_x64-setup.exe) |
+| **Windows 10 / 11 (64位)** | Windows MSI 程序包 (`.msi`) | [⬇️ 下载 Windows x64 MSI 安装包](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian 软件包 (`.deb`) | [⬇️ 下载 Debian 软件包 (.deb)](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM 软件包 (`.rpm`) | [⬇️ 下载 RPM 软件包 (.rpm)](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods-3.14.0-1.x86_64.rpm) |
+| **Linux (通用免安装)** | 便携式 AppImage (`.AppImage`) | [⬇️ 下载 AppImage 格式](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_amd64.AppImage) |
 
 ---
 
