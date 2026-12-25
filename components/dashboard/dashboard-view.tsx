@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/print-stream';
 import { useI18n } from '@/components/i18n-provider';
 import { WelcomeCard } from '@/components/dashboard/welcome-card';
+import { RecentExamples } from '@/components/dashboard/recent-examples';
 import { SeasonCard } from '@/components/season/season-card';
 import { MethodsHub } from '@/components/dashboard/methods-hub';
 
@@ -38,6 +39,7 @@ export function DashboardView() {
       />
 
       <SeasonCard />
+      <RecentExamples />
       <MethodsHub />
 
       <PsPanel>

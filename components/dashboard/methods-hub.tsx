@@ -89,20 +89,22 @@ export function MethodsHub() {
     <PsPanel className="mb-[18px]">
       <PsPanelHead
         eyebrow={t('dashboard.catalog_eyebrow')}
-        title={t('dashboard.catalog_title')}
+        title={t('dashboard.catalog_title', { count: METHODS.length, topics: METHOD_CATEGORIES.length })}
         idx="HUB"
       />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      {/* A row to swipe on phones, so the methods themselves stay close to the top */}
+      <div className="mb-5 flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] max-lg:-mx-4 max-lg:px-4 lg:grid lg:grid-cols-4 lg:gap-3 lg:overflow-visible lg:pb-0 xl:grid-cols-7">
         {METHOD_CATEGORIES.map((category) => {
           const active = selected === category;
+          const count = METHODS.filter((method) => method.category === category).length;
           return (
             <button
               key={category}
               type="button"
               onClick={() => setSelected(active ? null : category)}
               aria-pressed={active}
-              className={`flex flex-col gap-2 rounded-xl border bg-panel p-2 text-left transition-[transform,border-color] ${
+              className={`relative flex shrink-0 flex-col gap-2 rounded-xl border bg-panel p-2 text-left transition-[transform,border-color] ${
                 active
                   ? 'border-brand shadow-[0_0_0_3px_var(--brand-soft)]'
                   : 'border-line hover:-translate-y-0.5 hover:border-line-2'
@@ -113,13 +115,14 @@ export function MethodsHub() {
                 alt=""
                 width={240}
                 height={160}
-                className="h-auto w-full rounded-lg"
+                className="h-auto w-full rounded-lg max-lg:hidden"
               />
-              <span className="flex items-center gap-1.5 px-1 pb-0.5 text-[13px] font-semibold text-ink">
-                <CategoryIcon id={category} className={`shrink-0 ${ACCENT[category].text}`} />
-                <span className="min-w-0 flex-1 leading-tight">{t(`dashboard.cat_${category}`)}</span>
-                <span className="font-mono text-[12px] text-muted">
-                  {METHODS.filter((method) => method.category === category).length}
+              <span className="flex items-center gap-2 px-1 text-[13px] font-semibold leading-tight text-ink max-lg:whitespace-nowrap lg:pb-1 xl:px-0">
+                <CategoryIcon id={category} className={`shrink-0 lg:hidden ${ACCENT[category].text}`} />
+                {t(`dashboard.cat_${category}`)}
+                {/* Over the corner of the picture, where it can never touch the name */}
+                <span className="rounded-md bg-bg-2 px-1.5 py-0.5 font-mono text-[12px] text-muted lg:absolute lg:right-1.5 lg:top-1.5 lg:border lg:border-line lg:bg-panel">
+                  {count}
                 </span>
               </span>
             </button>

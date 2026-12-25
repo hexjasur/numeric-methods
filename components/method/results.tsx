@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useI18n } from '@/components/i18n-provider';
 import { Epsi } from '@/components/mascot/epsi';
 import { Notebook } from '@/components/notebook/notebook';
@@ -10,6 +10,7 @@ import { ResultTools } from '@/components/ui/result-tools';
 import { Tex } from '@/components/ui/tex';
 import { formatTrimmedSigned } from '@/lib/format';
 import type { Step } from '@/lib/notebook/types';
+import { rememberExample } from '@/lib/recent-examples';
 
 /** Shown in place of the solution: before the first run, or with the reason it failed. */
 export function Placeholder({ error }: { error: string }) {
@@ -82,6 +83,9 @@ export function Solution<Row>({
   chartTitle: string;
   table: Table<Row>;
 }) {
+  // The address already holds the example: it is written before the result is shown
+  useEffect(() => rememberExample(summary), [summary]);
+
   const csv = () => [
     table.columns.map((column) => column.head),
     ...table.rows.map((row) => table.columns.map((column) => String(column.cell(row) ?? ''))),
