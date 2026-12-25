@@ -1,8 +1,11 @@
-import { isWinterSeason } from '@/lib/winter-season';
+import { PREVIEW_KEY, SEASON_BY_MONTH, SEASON_PREVIEW, seasonOf, today } from '@/lib/season';
 
-/** `auto` follows the season, `on` and `off` override it. */
-export type WinterMode = 'auto' | 'on' | 'off';
-export type SnowLevel = 'light' | 'soft' | 'heavy';
+/** How many flakes, petals or leaves are in the air. */
+export type ParticleAmount = 'light' | 'soft' | 'heavy';
+
+/** Parts of the seasonal look that can be switched off one by one. */
+export const DECOR_PARTS = ['hat', 'ribbon', 'particles'] as const;
+export type DecorPart = (typeof DECOR_PARTS)[number];
 
 /** Three steps are enough to feel a difference without needing a free-form slider. */
 export type FontSize = 'normal' | 'large' | 'xl';
@@ -10,11 +13,12 @@ export type FontSize = 'normal' | 'large' | 'xl';
 export interface AppSettings {
   /** Turns off every animation and the splash screen. */
   reduceMotion: boolean;
-  winter: WinterMode;
-  snow: boolean;
-  snowLevel: SnowLevel;
-  garland: boolean;
-  hats: boolean;
+  /** Seasonal look as a whole. Which season it is comes only from the date. */
+  decor: boolean;
+  hat: boolean;
+  ribbon: boolean;
+  particles: boolean;
+  amount: ParticleAmount;
   /** Scales the body text inside the page content only (not the sidebar/navbar). */
   contentFontSize: FontSize;
   /** Scales KaTeX-rendered math on top of the content scale. */
@@ -23,11 +27,11 @@ export interface AppSettings {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   reduceMotion: false,
-  winter: 'auto',
-  snow: true,
-  snowLevel: 'soft',
-  garland: true,
-  hats: true,
+  decor: true,
+  hat: true,
+  ribbon: true,
+  particles: true,
+  amount: 'soft',
   contentFontSize: 'normal',
   mathFontSize: 'normal',
 };
@@ -56,6 +60,20 @@ function oneOf<T extends string>(value: unknown, allowed: readonly T[], fallback
   return allowed.find((item) => item === value) ?? fallback;
 }
 
+/**
+ * Text of a script that puts the season on <html> before the first paint, so the splash
+ * screen is already dressed. Does the same as `parseSettings` and `applySettingsToDocument`.
+ */
+export const SEASON_BOOT_SCRIPT = `
+  const day = ${SEASON_PREVIEW ? `sessionStorage.getItem("${PREVIEW_KEY}")` : 'null'};
+  const month = day ? Number(day.slice(5, 7)) - 1 : new Date().getMonth();
+  const old = { hat: "hats", ribbon: "garland", particles: "snow" };
+  const decor = (settings.decor ?? settings.winter !== "off") !== false;
+  document.documentElement.dataset.season = ${JSON.stringify(SEASON_BY_MONTH)}[month];
+  document.documentElement.dataset.decor = decor
+    ? ${JSON.stringify(DECOR_PARTS)}.filter((part) => (settings[part] ?? settings[old[part]]) !== false).join(" ")
+    : "";`;
+
 /** Parses the stored JSON, falling back to defaults for anything malformed. */
 export function parseSettings(raw: string | null): AppSettings {
   if (!raw) return DEFAULT_SETTINGS;
@@ -65,11 +83,12 @@ export function parseSettings(raw: string | null): AppSettings {
     const obj = parsed as Record<string, unknown>;
     return {
       reduceMotion: obj.reduceMotion === true,
-      winter: oneOf(obj.winter, ['auto', 'on', 'off'], DEFAULT_SETTINGS.winter),
-      snow: obj.snow !== false,
-      snowLevel: oneOf(obj.snowLevel, ['light', 'soft', 'heavy'], DEFAULT_SETTINGS.snowLevel),
-      garland: obj.garland !== false,
-      hats: obj.hats !== false,
+      // Until v3.13 only winter had settings; what was switched off there stays off
+      decor: (obj.decor ?? obj.winter !== 'off') !== false,
+      hat: (obj.hat ?? obj.hats) !== false,
+      ribbon: (obj.ribbon ?? obj.garland) !== false,
+      particles: (obj.particles ?? obj.snow) !== false,
+      amount: oneOf(obj.amount ?? obj.snowLevel, ['light', 'soft', 'heavy'], DEFAULT_SETTINGS.amount),
       contentFontSize: oneOf(obj.contentFontSize, FONT_SIZES, DEFAULT_SETTINGS.contentFontSize),
       mathFontSize: oneOf(obj.mathFontSize, FONT_SIZES, DEFAULT_SETTINGS.mathFontSize),
     };
@@ -78,22 +97,13 @@ export function parseSettings(raw: string | null): AppSettings {
   }
 }
 
-export function isWinterActive({ winter }: AppSettings, now: Date = new Date()): boolean {
-  return winter === 'on' || (winter === 'auto' && isWinterSeason(now));
-}
-
 /** Mirrors settings onto <html> so CSS can react without waiting for React. */
 export function applySettingsToDocument(settings: AppSettings): void {
   const root = document.documentElement;
   root.dataset.reduceMotion = settings.reduceMotion ? 'true' : 'false';
-  // CSS reads the decorations from here: html[data-winter~="hats"]
-  const { snow, garland, hats } = settings;
-  root.dataset.winter = isWinterActive(settings)
-    ? Object.entries({ on: true, snow, garland, hats })
-        .filter(([, shown]) => shown)
-        .map(([name]) => name)
-        .join(' ')
-    : '';
+  // CSS reads the look from here: html[data-season="winter"][data-decor~="hat"]
+  root.dataset.season = seasonOf(today());
+  root.dataset.decor = settings.decor ? DECOR_PARTS.filter((part) => settings[part]).join(' ') : '';
   root.style.setProperty('--content-font-scale', String(CONTENT_FONT_SCALE[settings.contentFontSize]));
   root.style.setProperty('--math-font-scale', String(MATH_FONT_SCALE[settings.mathFontSize]));
 }

@@ -6,9 +6,8 @@ import { TopLoader } from "@/components/top-loader";
 import { SplashScreen } from "@/components/splash-screen";
 import { siteConfig } from "@/lib/config";
 import { RootJsonLd } from "@/components/seo/json-ld";
-import { WinterDecor } from "@/components/winter/winter-decor";
-import { CONTENT_FONT_SCALE, MATH_FONT_SCALE } from "@/lib/settings";
-import { WINTER_MONTHS } from "@/lib/winter-season";
+import { SeasonDecor } from "@/components/season/season-decor";
+import { CONTENT_FONT_SCALE, MATH_FONT_SCALE, SEASON_BOOT_SCRIPT } from "@/lib/settings";
 
 const geistSans = { variable: "--font-geist-sans" };
 const geistMono = { variable: "--font-geist-mono" };
@@ -134,11 +133,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 try {
   const settings = JSON.parse(localStorage.getItem("app-settings") || "{}");
   const reduceMotion = settings.reduceMotion === true;
-  document.documentElement.dataset.reduceMotion = reduceMotion ? "true" : "false";
-  const winterOn = settings.winter === "on" || (settings.winter !== "off" && ${JSON.stringify(WINTER_MONTHS)}.includes(new Date().getMonth() + 1));
-  document.documentElement.dataset.winter = winterOn
-    ? ["on", "snow", "garland", "hats"].filter((name) => settings[name] !== false).join(" ")
-    : "";
+  document.documentElement.dataset.reduceMotion = reduceMotion ? "true" : "false";${SEASON_BOOT_SCRIPT}
   const contentScale = ${JSON.stringify(CONTENT_FONT_SCALE)}[settings.contentFontSize] || 1;
   const mathScale = ${JSON.stringify(MATH_FONT_SCALE)}[settings.mathFontSize] || 1;
   document.documentElement.style.setProperty("--content-font-scale", String(contentScale));
@@ -149,7 +144,7 @@ try {
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <SplashScreen />
-        <WinterDecor />
+        <SeasonDecor />
         <TopLoader />
         <I18nProvider>
           <ToastProvider>{children}</ToastProvider>

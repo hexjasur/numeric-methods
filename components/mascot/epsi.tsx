@@ -1,5 +1,7 @@
+'use client';
+
 import { useId } from 'react';
-import { SantaHatShape } from '@/components/winter/santa-hat';
+import { useDecor, useSeason } from '@/components/season/use-season';
 
 export type EpsiMood = 'idle' | 'point' | 'think' | 'happy' | 'sad';
 
@@ -18,6 +20,8 @@ const MOUTH: Record<EpsiMood, string> = {
 export function Epsi({ mood = 'idle', className = '' }: { mood?: EpsiMood; className?: string }) {
   const id = useId();
   const fur = `url(#${id}-fur)`;
+  const season = useSeason();
+  const dressed = useDecor('hat');
   return (
     <svg viewBox="0 -14 132 132" className={`epsi epsi-${mood} ${className}`} aria-hidden>
       <defs>
@@ -80,9 +84,21 @@ export function Epsi({ mood = 'idle', className = '' }: { mood?: EpsiMood; class
             <path d="M8.5 64 h7 v4 h-7 Z" fill="#ff9d9d" />
           </g>
         </g>
-        <g className="winter-hat" transform="translate(24 -13) rotate(-6 33 40) scale(1.08)">
-          <SantaHatShape />
-        </g>
+        {dressed && season === 'summer' && (
+          <g>
+            <path d="M34 53H54V60C54 67 36 68 34 58ZM66 53H86V58C84 68 66 67 66 60Z" fill="#1c2530" stroke="#0d131a" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M54 55Q60 51.500 66 55M34 54.500 26 52M86 54.500 94 52" fill="none" stroke="#0d131a" strokeWidth="2.600" strokeLinecap="round" />
+            <path d="M38 56.500 43 62M43 56.500 46 60M70 56.500 75 62" stroke="#fff" strokeWidth="1.800" strokeLinecap="round" opacity=".55" />
+          </g>
+        )}
+        {dressed && season && (
+          <image
+            href={`/season/hat-${season}.svg`}
+            width="66"
+            height="50"
+            transform="translate(24 -13) rotate(-6 33 40) scale(1.08)"
+          />
+        )}
         <path d="M93 80 C101 83 103 88 101 92" fill="none" stroke="#ffb21a" strokeWidth="7" strokeLinecap="round" />
       </g>
     </svg>

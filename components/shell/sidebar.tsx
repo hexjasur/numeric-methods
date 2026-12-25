@@ -8,7 +8,7 @@ import { ArrowUpRight, Search } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 import { ExternalLink } from '@/components/shell/external-link';
 import { isActivePath, NAVIGATION } from '@/components/shell/navigation';
-import { SantaHat } from '@/components/winter/santa-hat';
+import { SeasonHat } from '@/components/season/season-hat';
 import { METHODS } from '@/lib/methods';
 import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
@@ -64,7 +64,7 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
             <span className="flex flex-col leading-none">
               <strong className="relative self-start text-[15px] font-bold tracking-[.16em]">
                 {t('app.title')}
-                <SantaHat className="-left-[13px] -top-[15px] w-[27px] -rotate-[20deg]" />
+                <SeasonHat className="-left-[13px] -top-[15px] w-[27px] -rotate-[20deg]" />
               </strong>
               <small className="mt-[7px] font-mono text-[11.5px] font-semibold tracking-[.08em] text-muted">
                 {t('app.subtitle')}
