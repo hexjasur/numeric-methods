@@ -38,16 +38,27 @@ jobs:
           manifest-file: .release-please-manifest.json
 
       # Release Please changes one version per line, but a download link holds two of them.
-      # Runs only while the release PR is prepared, so it can never stop a release itself.
+      # It also leaves its PR alone when the release notes stay the same, so the open PR is
+      # looked up here on every push. Skipped when a release is made, so it can never stop one.
+      - name: Find the open release PR
+        id: release-pr
+        if: steps.release.outputs.release_created != 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          BRANCH=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '[.[] | select(any(.labels[]; .name == "autorelease: pending"))][0].head.ref // empty')
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
       - name: Checkout release PR
-        if: steps.release.outputs.prs_created == 'true'
+        if: steps.release-pr.outputs.branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
+          ref: ${{ steps.release-pr.outputs.branch }}
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Point README download links to the new version
-        if: steps.release.outputs.prs_created == 'true'
+        if: steps.release-pr.outputs.branch
         run: |
           VERSION=$(jq -r .version package.json)
           sed -i -E "/releases\/download\//s/[0-9]+\.[0-9]+\.[0-9]+/$VERSION/g" README*.md
