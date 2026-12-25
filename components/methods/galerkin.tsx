@@ -16,7 +16,9 @@ import { legendreBasis, solveGalerkin, type GalerkinResult } from '@/lib/galerki
 import { galerkinNotebook } from '@/lib/notebook/boundary';
 import { joinSigned, num, polynomialTex } from '@/lib/tex';
 
-type BasisKind = 'auto' | 'legendre' | 'template';
+const BASIS_KINDS = ['auto', 'legendre', 'template'] as const;
+type BasisKind = (typeof BASIS_KINDS)[number];
+const COUNTS = [1, 2, 3, 4, 5, 6];
 
 interface Input extends BoundaryInput {
   phi0: string;
@@ -64,9 +66,11 @@ const solve = (input: Input) =>
     allowNonHomogeneousBasis: input.freeEnds,
   });
 
+const accepts = ({ kind, count }: Input) => BASIS_KINDS.includes(kind) && COUNTS.includes(count);
+
 export function GalerkinMethod() {
   const { t } = useI18n();
-  const calc = useCalculator(solve, EMPTY);
+  const calc = useCalculator(solve, EMPTY, { prepare: complete, accepts });
   const { input } = calc;
   const toggle = (key: 'robin' | 'freeEnds', label: string) => (
     <label className="mb-3 flex items-start gap-2.5 text-[14px] leading-relaxed text-muted">
@@ -84,7 +88,6 @@ export function GalerkinMethod() {
       id="galerkin"
       calc={calc}
       wide
-      prepare={complete}
       map={[
         String.raw`u\approx\varphi_0+\sum c_i\varphi_i`,
         String.raw`a_{ki}=\int\varphi_kL(\varphi_i)\,dx`,
@@ -98,7 +101,7 @@ export function GalerkinMethod() {
             <CountPicker
               label={t('collocation.basis_count').replace('2', '1')}
               value={input.count}
-              options={[1, 2, 3, 4, 5, 6]}
+              options={COUNTS}
               onChange={(count) => calc.change({ count })}
             />
             <div className="mb-4">
@@ -106,7 +109,7 @@ export function GalerkinMethod() {
                 label={t('nb.basis')}
                 value={input.kind}
                 onChange={(kind) => calc.change({ kind })}
-                options={(['auto', 'legendre', 'template'] as const).map((value) => ({
+                options={BASIS_KINDS.map((value) => ({
                   value,
                   label: t(`galerkin.basis_${value}`),
                 }))}

@@ -30,6 +30,9 @@ const EXAMPLES: CollocationInput[] = [
   },
 ];
 
+const COUNTS = [2, 3, 4, 5, 6];
+const accepts = ({ n, points }: CollocationInput) => COUNTS.includes(n) && points.length === n;
+
 /** n inner points that split [a, b] evenly, written as fractions of the interval when possible. */
 function evenPoints(input: CollocationInput, n: number): string[] {
   let bounds: [number, number] = [0, 1];
@@ -46,7 +49,7 @@ function evenPoints(input: CollocationInput, n: number): string[] {
 
 export function CollocationMethod() {
   const { t } = useI18n();
-  const calc = useCalculator(solveCollocation, EXAMPLES[0]);
+  const calc = useCalculator(solveCollocation, EXAMPLES[0], { accepts });
   const { input } = calc;
   return (
     <MethodPage
@@ -61,7 +64,7 @@ export function CollocationMethod() {
             <CountPicker
               label={t('collocation.basis_count')}
               value={input.n}
-              options={[2, 3, 4, 5, 6]}
+              options={COUNTS}
               onChange={(n) => calc.change({ n, points: evenPoints(input, n) })}
             />
             <div className="mb-4 rounded-lg border border-line p-3 sm:p-4">

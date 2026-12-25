@@ -38,7 +38,9 @@ const solve = ({ points, target, mode }: Input) => calculateNewtonInterpolation(
 
 export function NewtonInterpolationMethod() {
   const { t } = useI18n();
-  const calc = useCalculator(solve, EXAMPLES[0]);
+  const calc = useCalculator(solve, EXAMPLES[0], {
+    accepts: ({ mode }) => mode === 'divided' || mode === 'finite',
+  });
   return (
     <MethodPage
       id="newton-interpolation"

@@ -377,8 +377,7 @@
     "map_2_s": "Oxirgi xₙ dan boşlab xᵢ qiymatlari tiklanadi.",
     "map_3_t": "Qoldiq bilan tekşiriş",
     "map_3_s": "Har bir qatorda rᵢ = dᵢ − (aᵢxᵢ₋₁+bᵢxᵢ+cᵢxᵢ₊₁) hisoblanadi.",
-    "label_size": "Sistema ölçami",
-    "err_link": "Linkdagi misol parametrlari notöğri yoki töliq emas."
+    "label_size": "Sistema ölçami"
   },
   "rk4": {
     "eyebrow": "Koşi masalasi",
@@ -501,14 +500,16 @@
   },
   "share": {
     "title": "Misolni ulaşiş",
-    "note_label": "Izoh (ixtiyoriy)",
-    "note_placeholder": "Masalan: Haydaş usuli, 1-qadamda a₃ ni tekşiring",
-    "hint": "Izoh havolaga qöşiladi. Havolani oçgan har kim uni sahifa tepasida köradi.",
+    "note_label": "Misol nomi yoki izohi (ixtiyoriy)",
+    "note_placeholder": "Masalan: 3-variant, 2-qadamga e‘tibor bering",
+    "hint": "Havolani oçgan odam misolni yeçimi bilan, izohingizni esa sahifa tepasida köradi.",
     "copy": "Havolani nusxalaş",
     "copied": "Nusxalandi",
     "close": "Yopiş",
-    "banner_label": "Izoh",
-    "banner_dismiss": "Izohni yopiş"
+    "banner_label": "Misol",
+    "banner_dismiss": "Izohni yopiş",
+    "send": "Yuboriş",
+    "damaged": "Havoladagi misol töliq emas yoki buzilgan. Uni qaytadan nusxalab köring."
   },
   "toast": {
     "close": "Yopiş"

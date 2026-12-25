@@ -377,8 +377,7 @@
     "map_2_s": "Recover xᵢ values from xₙ back to x₁.",
     "map_3_t": "Residual verification",
     "map_3_s": "Evaluate rᵢ = dᵢ − (aᵢxᵢ₋₁+bᵢxᵢ+cᵢxᵢ₊₁) for every row.",
-    "label_size": "System size",
-    "err_link": "The example parameters in the link are invalid or incomplete."
+    "label_size": "System size"
   },
   "rk4": {
     "eyebrow": "ODE / FOURTH-ORDER INTEGRATOR",
@@ -501,14 +500,16 @@
   },
   "share": {
     "title": "Share example",
-    "note_label": "Note (optional)",
-    "note_placeholder": "e.g. Thomas method, check a₃ in step 1",
-    "hint": "The note is added to the link. Everyone who opens it sees it at the top of the page.",
+    "note_label": "Name or note (optional)",
+    "note_placeholder": "e.g. Variant 3, look at step 2",
+    "hint": "Whoever opens the link sees the solved example, with your note at the top of the page.",
     "copy": "Copy link",
     "copied": "Copied",
     "close": "Close",
-    "banner_label": "Note",
-    "banner_dismiss": "Dismiss note"
+    "banner_label": "Example",
+    "banner_dismiss": "Dismiss note",
+    "send": "Send",
+    "damaged": "The example in this link is incomplete or damaged. Try copying the link again."
   },
   "toast": {
     "close": "Close"

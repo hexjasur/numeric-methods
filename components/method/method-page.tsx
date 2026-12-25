@@ -6,8 +6,9 @@ import { useI18n } from '@/components/i18n-provider';
 import { Placeholder } from '@/components/method/results';
 import type { Calculator } from '@/components/method/use-calculator';
 import { PsHero, PsMap, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
+import { ShareExample, SharedNote } from '@/components/ui/share-example';
 import { Tex } from '@/components/ui/tex';
-import { methodById, type MethodId } from '@/lib/methods';
+import { METHODS, methodById, type MethodId } from '@/lib/methods';
 
 /**
  * Frame of every calculator: strip, title, method map, form on the left, solution on the
@@ -20,7 +21,6 @@ export function MethodPage<Input extends object, Output>({
   map = [],
   form,
   wide = false,
-  prepare = (input) => input,
   children,
 }: {
   id: MethodId;
@@ -29,8 +29,6 @@ export function MethodPage<Input extends object, Output>({
   form: ReactNode;
   /** Form above the solution instead of beside it, for problems with many fields. */
   wide?: boolean;
-  /** Last change to the form values before solving. */
-  prepare?: (input: Input) => Input;
   /** Draws a solved problem. */
   children: (input: Input, result: Output) => ReactNode;
 }) {
@@ -38,14 +36,15 @@ export function MethodPage<Input extends object, Output>({
   const { t } = useI18n();
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    calc.run(prepare(calc.input));
+    calc.run(calc.input);
   };
   const { ns, key, number, category, formula } = methodById(id);
   const copy = (name: string) => t(`${ns}.${name}`);
 
   return (
     <div className="mx-auto max-w-[1180px] pb-12">
-      <PsStrip eyebrow={`${number} / 16`} id={t(`dashboard.cat_${category}`)} name={t(`nav.${key}`)} />
+      {calc.linked && <SharedNote />}
+      <PsStrip eyebrow={`${number} / ${METHODS.length}`} id={t(`dashboard.cat_${category}`)} name={t(`nav.${key}`)} />
       <PsHero
         art={`/illustrations/methods/${id}.svg`}
         eyebrow={copy('eyebrow')}
@@ -89,6 +88,7 @@ export function MethodPage<Input extends object, Output>({
                 {t('nb.solve')} <ArrowUpRight size={20} />
               </button>
             </form>
+            {calc.linked && <ShareExample onOpen={calc.saveLink} />}
           </PsPanel>
         </div>
         <div ref={resultRef} className="grid min-w-0 scroll-mt-24 gap-[18px]">
