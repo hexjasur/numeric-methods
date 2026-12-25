@@ -37,6 +37,26 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      # Release Please changes one version per line, but a download link holds two of them.
+      # Runs only while the release PR is prepared, so it can never stop a release itself.
+      - name: Checkout release PR
+        if: steps.release.outputs.prs_created == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Point README download links to the new version
+        if: steps.release.outputs.prs_created == 'true'
+        run: |
+          VERSION=$(jq -r .version package.json)
+          sed -i -E "/releases\/download\//s/[0-9]+\.[0-9]+\.[0-9]+/$VERSION/g" README*.md
+          git diff --quiet && exit 0
+          git config user.name "nm-actions[bot]"
+          git config user.email "nm-actions[bot]@users.noreply.github.com"
+          git commit -am "chore(readme): point download links to v$VERSION 🔧"
+          git push
+
   release:
     name: Build & Publish Assets
     needs: release-please
