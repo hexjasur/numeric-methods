@@ -6,6 +6,7 @@ import { TopLoader } from "@/components/top-loader";
 import { SplashScreen } from "@/components/splash-screen";
 import { siteConfig } from "@/lib/config";
 import { RootJsonLd } from "@/components/seo/json-ld";
+import { Offline } from "@/components/pwa/offline";
 import { SeasonDecor } from "@/components/season/season-decor";
 import { CONTENT_FONT_SCALE, MATH_FONT_SCALE, SEASON_BOOT_SCRIPT } from "@/lib/settings";
 
@@ -146,6 +147,7 @@ try {
         <SplashScreen />
         <SeasonDecor />
         <TopLoader />
+        <Offline />
         <I18nProvider>
           <ToastProvider>{children}</ToastProvider>
         </I18nProvider>

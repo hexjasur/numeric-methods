@@ -15,7 +15,7 @@ export function seasonOf(date: Date): Season {
 
 /**
  * Only for looking at a season before it comes. next.config.ts turns it on for `next dev`
- * and for preview deployments; in production the code below it is removed from the bundle.
+ * and for preview deployments; production builds neither contain the switch nor read the stored date.
  */
 export const SEASON_PREVIEW = process.env.NEXT_PUBLIC_SEASON_PREVIEW === '1';
 /** Holds the pretended date, e.g. 2027-03-21. */
