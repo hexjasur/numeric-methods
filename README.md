@@ -81,8 +81,8 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Package | Architecture / Target | Download Link |
 | :--- | :--- | :--- |
-| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_arm64.apk) |
-| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_universal.apk) |
+| **Numeric Methods APK (ARM64)** <br/> *(Recommended)* | Optimized for modern 64-bit Android smartphones and tablets (arm64-v8a). Smaller file size and best runtime performance. | [⬇️ Download ARM64 APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_arm64.apk) |
+| **Numeric Methods APK (Universal)** | Compatible with all Android CPU architectures (arm64-v8a, armeabi-v7a, x86, x86_64). | [⬇️ Download Universal APK](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_universal.apk) |
 
 > 💡 **Latest Release Mirror:** You can always find the newest APK releases at the [GitHub Releases page](https://github.com/hexjasur/numeric-methods/releases/latest).
 
@@ -92,11 +92,11 @@ Numeric Methods targets three main environments from a single codebase: **Web**,
 
 | Platform | Format | Download Link |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64-setup.exe) |
-| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_x64_en-US.msi) |
-| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.deb) |
-| **Linux (Fedora / RHEL)** | RPM package (`.rpm`) | [⬇️ Download RPM Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods-3.13.1-1.x86_64.rpm) |
-| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.13.1/Numeric.Methods_3.13.1_amd64.AppImage) |
+| **Windows 10 / 11 (64-bit)** | NSIS Setup (`.exe`) | [⬇️ Download Windows Installer](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_x64-setup.exe) |
+| **Windows 10 / 11 (64-bit)** | Windows Installer (`.msi`) | [⬇️ Download Windows MSI](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_x64_en-US.msi) |
+| **Linux (Ubuntu / Debian)** | Debian package (`.deb`) | [⬇️ Download Debian Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_amd64.deb) |
+| **Linux (Fedora / RHEL)** | RPM package (`.rpm`) | [⬇️ Download RPM Package](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods-3.14.0-1.x86_64.rpm) |
+| **Linux (Universal)** | Portable AppImage (`.AppImage`) | [⬇️ Download AppImage](https://github.com/hexjasur/numeric-methods/releases/download/v3.14.0/Numeric.Methods_3.14.0_amd64.AppImage) |
 
 ---
 
