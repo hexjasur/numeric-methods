@@ -1,15 +1,15 @@
 {
-  "version": "v3.13.1",
-  "generatedAt": "2026-12-24T13:02:32.283Z",
+  "version": "v3.14.0",
+  "generatedAt": "2026-12-25T13:20:32.181Z",
   "files": [
     {
-      "name": "Numeric.Methods_3.13.1_universal.apk",
-      "sha256": "686346275bfafb69b4f000ca1fcbcfafe9e57a28f70a2bc67348d7a018fc910e",
+      "name": "Numeric.Methods_3.14.0_universal.apk",
+      "sha256": "284e5ed97a2e08e3570c245ef08094bbf3f3f4fa8acb9084c2871524f1b55a12",
       "detected": 0,
-      "total": 67,
-      "status": "ok",
-      "reportUrl": "https://www.virustotal.com/gui/file/686346275bfafb69b4f000ca1fcbcfafe9e57a28f70a2bc67348d7a018fc910e",
-      "scannedAt": "2026-12-24T13:00:21.973Z"
+      "total": 0,
+      "status": "error",
+      "reportUrl": "https://www.virustotal.com/gui/file/284e5ed97a2e08e3570c245ef08094bbf3f3f4fa8acb9084c2871524f1b55a12",
+      "scannedAt": "2026-12-25T13:20:30.217Z"
     }
   ]
 }
