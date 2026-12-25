@@ -10,6 +10,8 @@ const REPORT_BASE = 'https://www.virustotal.com/gui/file';
 const OUTPUT = 'security.json';
 const POLL_MS = 30_000;
 const POLL_ATTEMPTS = 40;
+// /files refuses anything larger, and /files/upload_url gives an address that takes up to 650 MB
+const DIRECT_UPLOAD_LIMIT = 32_000_000;
 
 type Stats = Record<string, number>;
 
@@ -35,11 +37,11 @@ if (!tag || files.length === 0) {
   process.exit(1);
 }
 
-function vt(path: string, init: RequestInit = {}): Promise<Response> {
-  return fetch(`${API}${path}`, {
-    ...init,
-    headers: { 'x-apikey': apiKey as string, ...(init.headers as Record<string, string> | undefined) },
-  });
+const COUNTED = ['malicious', 'suspicious', 'undetected', 'harmless'];
+const counted = (stats: Stats) => COUNTED.reduce((sum, key) => sum + (stats[key] ?? 0), 0);
+
+function vt(path: string): Promise<Response> {
+  return fetch(`${API}${path}`, { headers: { 'x-apikey': apiKey as string } });
 }
 
 async function existingStats(sha: string): Promise<Stats | null> {
@@ -47,13 +49,23 @@ async function existingStats(sha: string): Promise<Stats | null> {
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`files/${sha} returned ${response.status}`);
   const body = (await response.json()) as { data: { attributes: { last_analysis_stats: Stats } } };
-  return body.data.attributes.last_analysis_stats;
+  const stats = body.data.attributes.last_analysis_stats;
+  // A file whose first scan is still running is known already, but without any results
+  return counted(stats) > 0 ? stats : null;
+}
+
+async function largeUploadUrl(): Promise<string> {
+  const response = await vt('/files/upload_url');
+  if (!response.ok) throw new Error(`files/upload_url returned ${response.status}`);
+  return ((await response.json()) as { data: string }).data;
 }
 
 async function upload(path: string): Promise<string> {
+  const file = Bun.file(path);
+  const url = file.size > DIRECT_UPLOAD_LIMIT ? await largeUploadUrl() : `${API}/files`;
   const form = new FormData();
-  form.append('file', Bun.file(path));
-  const response = await vt('/files', { method: 'POST', body: form });
+  form.append('file', file);
+  const response = await fetch(url, { method: 'POST', body: form, headers: { 'x-apikey': apiKey as string } });
   if (!response.ok) throw new Error(`upload returned ${response.status}`);
   const body = (await response.json()) as { data: { id: string } };
   return body.data.id;
@@ -70,8 +82,6 @@ async function waitForAnalysis(id: string): Promise<Stats> {
   throw new Error('analysis did not complete in time');
 }
 
-const COUNTED = ['malicious', 'suspicious', 'undetected', 'harmless'];
-
 const entries: ScanEntry[] = [];
 for (const file of files) {
   const name = basename(file);
@@ -80,7 +90,7 @@ for (const file of files) {
   const scannedAt = new Date().toISOString();
   try {
     const stats = (await existingStats(sha256)) ?? (await waitForAnalysis(await upload(file)));
-    const total = COUNTED.reduce((sum, key) => sum + (stats[key] ?? 0), 0);
+    const total = counted(stats);
     const detected = (stats.malicious ?? 0) + (stats.suspicious ?? 0);
     entries.push({ name, sha256, detected, total, status: 'ok', reportUrl, scannedAt });
     console.log(`${name}: ${detected}/${total} flagged`);
