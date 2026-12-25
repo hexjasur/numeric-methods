@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.14.0](https://github.com/hexjasur/numeric-methods/compare/v3.13.1...v3.14.0) (2026-12-25)
+
+
+### ✨ Features
+
+* **calculations:** solve chord, iteration, spline and eigenvalue problems 🧮 ([7b9999a](https://github.com/hexjasur/numeric-methods/commit/7b9999a6b65fe6a85557a87c72cc08dde80591a6))
+* **compare:** solve one problem with several methods side by side ⚖️ ([3922067](https://github.com/hexjasur/numeric-methods/commit/39220674e5d99c54e2b3a974c17b5d8e4964ff98))
+* **dashboard:** replace the status panel with the last solved examples 🗂️ ([64ce535](https://github.com/hexjasur/numeric-methods/commit/64ce53568de8cce2bc20594781f1b4f287f7c382))
+* four seasons, nine new methods, sharing and offline use ✨ ([d6f0089](https://github.com/hexjasur/numeric-methods/commit/d6f0089fb894dae0a8fe02adba49a772e25c12f2))
+* **methods:** keep every example in the address and share it with a name 🔗 ([348a11d](https://github.com/hexjasur/numeric-methods/commit/348a11d6278365cfab1fbc7603f742ce63feffc5))
+* **methods:** open pages for the nine methods from the v2 course ✨ ([556b8f9](https://github.com/hexjasur/numeric-methods/commit/556b8f999beb93a9eb7e968f610d87212be694a8))
+* **notebook:** write out every step of the nine new methods 📒 ([4d30a67](https://github.com/hexjasur/numeric-methods/commit/4d30a67443800a1af519b0e333e7cb9cb57c3081))
+* **pwa:** open the website without a connection ✨ ([874c1c3](https://github.com/hexjasur/numeric-methods/commit/874c1c337a54e1ce4029877a5b30b41261329794))
+* **season:** dress the site for winter, spring, summer and autumn by date 🍂 ([cc23b3f](https://github.com/hexjasur/numeric-methods/commit/cc23b3f78c43fdc776c2a3d6f6fb5f6bb2ce2294))
+
+
+### 🐛 Bug Fixes
+
+* **boundary:** ask what is given at each end 🐛 ([b5da958](https://github.com/hexjasur/numeric-methods/commit/b5da95847a5a577cdaafb205ea230572e4db9496))
+* **boundary:** ask what is given at each end instead of raw coefficients 🐛 ([2f53fe5](https://github.com/hexjasur/numeric-methods/commit/2f53fe536b9bae6cc3e7c2e21b0dc9a1567cd99f))
+* **learn:** keep the step list inside the page on tablets 🐛 ([d048e57](https://github.com/hexjasur/numeric-methods/commit/d048e57c6782c5724c82e40f814ab9c0053df097))
+* **pwa:** make offline use reach production 🐛 ([2156153](https://github.com/hexjasur/numeric-methods/commit/2156153422d9a34bb8a04a4dd2302abda64347fa))
+* **pwa:** write the service worker inside next build so Vercel ships it 🐛 ([a7b266b](https://github.com/hexjasur/numeric-methods/commit/a7b266ba9a43b2cbe275b6ddb4a86a261886327b))
+
+
+### ⚡️ Performance
+
+* **methods:** show the answer first and draw the long solution after it ⚡️ ([5d2dde0](https://github.com/hexjasur/numeric-methods/commit/5d2dde07fcb33a744921a467c98587bf9e274784))
+
 ## [3.13.1](https://github.com/hexjasur/numeric-methods/compare/v3.13.0...v3.13.1) (2026-12-24)
 
 
