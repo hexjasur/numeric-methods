@@ -1,0 +1,93 @@
+name: VirusTotal Scan
+
+# Part of every release. Started by hand, it scans the latest release again without a new build.
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: 'Version to scan, without the v'
+        required: true
+        type: string
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    name: Scan Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Generate NM Actions token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: numeric-methods
+
+      - name: Choose the release
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          TAG="${VERSION:+v$VERSION}"
+          echo "TAG=${TAG:-$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)}" >> "$GITHUB_ENV"
+
+      - name: Download Android APK
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          mkdir -p scan
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*universal.apk' --dir scan
+
+      - name: Scan files with VirusTotal
+        env:
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+        run: bun run scripts/virustotal-scan.ts "$TAG" scan/*universal.apk
+
+      - name: Upload security report
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: gh release upload "$TAG" security.json --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Publish security report for the website
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          report="$RUNNER_TEMP/security.json"
+          cp security.json "$report"
+          # Untracked copy would block checkout of security-reports, which tracks the same file.
+          rm -f security.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+
+          if git ls-remote --exit-code --heads origin security-reports >/dev/null 2>&1; then
+            git fetch origin security-reports
+            git switch --track origin/security-reports
+          else
+            git switch --orphan security-reports
+            git rm -rf --ignore-unmatch .
+          fi
+
+          cp "$report" security.json
+          git add security.json
+          if git diff --cached --quiet; then
+            echo "Security report is already current."
+            exit 0
+          fi
+
+          git commit -m "chore(security): update VirusTotal report"
+          git push origin HEAD:security-reports
