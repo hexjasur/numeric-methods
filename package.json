@@ -6,7 +6,7 @@
     "td": "tauri dev",
     "dev": "next dev --webpack",
     "tb": "tauri build",
-    "build": "bun run scripts/generate-og-images.ts && next build --webpack && bun run scripts/generate-service-worker.ts",
+    "build": "bun run scripts/generate-og-images.ts && next build --webpack",
     "og:generate": "bun run scripts/generate-og-images.ts",
     "og:force": "bun run scripts/generate-og-images.ts --force",
     "start": "bunx serve out",

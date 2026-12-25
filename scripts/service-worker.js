@@ -1,6 +1,6 @@
 /* global VERSION, FILES */
-// Opens the site without a connection. scripts/generate-service-worker.ts writes VERSION
-// and FILES (every page and file of this build) above this code into out/sw.js.
+// Opens the site without a connection. scripts/service-worker-plugin.ts writes VERSION
+// and FILES (every page and file of this build) above this code into public/sw.js.
 
 const CACHE = `sonli-${VERSION}`;
 /** A connection that answers slower than this is treated as missing. */
