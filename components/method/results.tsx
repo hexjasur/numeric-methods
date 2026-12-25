@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useDeferredValue, useEffect, useState, type ReactNode } from 'react';
 import { useI18n } from '@/components/i18n-provider';
 import { Epsi } from '@/components/mascot/epsi';
 import { Notebook } from '@/components/notebook/notebook';
@@ -86,6 +86,17 @@ export function Solution<Row>({
   // The address already holds the example: it is written before the result is shown
   useEffect(() => rememberExample(summary), [summary]);
 
+  // Writing out every formula takes longer than a click may wait on a slow device. The answer
+  // is shown at once; React draws the rest in small pieces, and until then the last one stays.
+  const details = useDeferredValue<ReactNode>(
+    <>
+      <Notebook steps={steps} controls={notebookControls} />
+      <ChartPanel title={chartTitle}>{chart}</ChartPanel>
+      <DataTable {...table} />
+    </>,
+    <NotebookPlace />,
+  );
+
   const csv = () => [
     table.columns.map((column) => column.head),
     ...table.rows.map((row) => table.columns.map((column) => String(column.cell(row) ?? ''))),
@@ -123,10 +134,18 @@ export function Solution<Row>({
           ))}
         </div>
       )}
-      <Notebook steps={steps} controls={notebookControls} />
-      <ChartPanel title={chartTitle}>{chart}</ChartPanel>
-      <DataTable {...table} />
+      {details}
     </>
+  );
+}
+
+/** Keeps room for the solution, so the page can already scroll to the answer. */
+function NotebookPlace() {
+  const { t } = useI18n();
+  return (
+    <PsPanel className="min-h-screen">
+      <PsPanelHead eyebrow={t('nb.eyebrow')} title={t('nb.title')} idx="02" />
+    </PsPanel>
   );
 }
 

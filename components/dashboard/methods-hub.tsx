@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { memo, useDeferredValue, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Search, X } from 'lucide-react';
@@ -29,7 +29,7 @@ const ACCENT: Record<MethodCategory, { text: string; pill: string }> = {
 };
 
 /** Link to a calculator with its formula. Also used on the 404 page. */
-export function MethodCard({ method }: { method: Method }) {
+export const MethodCard = memo(function MethodCard({ method }: { method: Method }) {
   const { t } = useI18n();
   const Icon = METHOD_ICONS[method.id];
   return (
@@ -69,14 +69,14 @@ export function MethodCard({ method }: { method: Method }) {
       </div>
     </Link>
   );
-}
+});
 
 export function MethodsHub() {
   const { t } = useI18n();
   const [selected, setSelected] = useState<MethodCategory | null>(null);
   const [query, setQuery] = useState('');
 
-  const visible = useMemo(() => {
+  const matching = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return METHODS.filter(
       ({ category, key }) =>
@@ -84,6 +84,8 @@ export function MethodsHub() {
         `${t(`nav.${key}`)} ${t(`dashboard.desc_${key}`)}`.toLowerCase().includes(needle),
     );
   }, [selected, query, t]);
+  // The pressed button and the typed letter are shown first, the cards right after them
+  const visible = useDeferredValue(matching);
 
   return (
     <PsPanel className="mb-[18px]">
