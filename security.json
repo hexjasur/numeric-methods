@@ -1,15 +1,15 @@
 {
   "version": "v3.14.0",
-  "generatedAt": "2026-12-25T13:20:32.181Z",
+  "generatedAt": "2026-12-25T13:30:58.701Z",
   "files": [
     {
       "name": "Numeric.Methods_3.14.0_universal.apk",
       "sha256": "284e5ed97a2e08e3570c245ef08094bbf3f3f4fa8acb9084c2871524f1b55a12",
       "detected": 0,
-      "total": 0,
-      "status": "error",
+      "total": 62,
+      "status": "ok",
       "reportUrl": "https://www.virustotal.com/gui/file/284e5ed97a2e08e3570c245ef08094bbf3f3f4fa8acb9084c2871524f1b55a12",
-      "scannedAt": "2026-12-25T13:20:30.217Z"
+      "scannedAt": "2026-12-25T13:28:25.196Z"
     }
   ]
 }
