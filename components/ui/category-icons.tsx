@@ -33,6 +33,13 @@ const PATHS: Record<MethodCategory, React.ReactNode> = {
       <path d="M8 19v-6M12 19v-8M16 19v-4" opacity=".5" />
     </>
   ),
+  eigen: (
+    <>
+      <path d="M4 20L19 5M13 5h6v6" />
+      <path d="M4 20l6-1.5" opacity=".45" />
+      <path d="M4 4v16h16" opacity=".45" />
+    </>
+  ),
   odes: (
     <>
       <path d="M3 17c5-1 6-9 12-9" />

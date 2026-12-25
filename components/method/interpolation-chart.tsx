@@ -3,18 +3,20 @@
 import { useMemo } from 'react';
 import { useI18n } from '@/components/i18n-provider';
 import { Chart, sampleCurve, type Series } from '@/components/ui/chart';
-import { polyValue, type Polynomial } from '@/lib/polynomial';
 
-/** The polynomial through the nodes, the wanted point and f(x) when it is known. */
+/** The curve through the nodes, the wanted point and f(x) when it is known. */
 export function InterpolationChart({
   points,
-  polynomial,
+  curve,
+  name = 'P(x)',
   target,
   value,
   exact,
 }: {
   points: Array<{ x: number; y: number }>;
-  polynomial: Polynomial;
+  /** Interpolating function. */
+  curve: (x: number) => number;
+  name?: string;
   target: number;
   value: number;
   exact?: (x: number) => number;
@@ -24,12 +26,12 @@ export function InterpolationChart({
     const xs = [...points.map((point) => point.x), target];
     const [low, high] = [Math.min(...xs), Math.max(...xs)];
     const pad = (high - low) * 0.08;
-    const curve = (f: (x: number) => number) => sampleCurve(f, low - pad, high + pad);
+    const draw = (f: (x: number) => number) => sampleCurve(f, low - pad, high + pad);
     return [
-      { label: 'P(x)', color: 1, points: curve((x) => polyValue(polynomial, x)) },
-      ...(exact ? [{ label: 'f(x)', color: 3 as const, dashed: true, points: curve(exact) }] : []),
+      { label: name, color: 1, points: draw(curve) },
+      ...(exact ? [{ label: 'f(x)', color: 3 as const, dashed: true, points: draw(exact) }] : []),
     ];
-  }, [points, polynomial, target, exact]);
+  }, [points, curve, name, target, exact]);
   return (
     <Chart
       series={series}

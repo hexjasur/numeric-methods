@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -96,45 +96,52 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
           </div>
 
           <nav className="flex flex-col gap-[6px] w-full min-w-0">
-            {visibleNavigation.map((item) => {
+            {visibleNavigation.map((item, index) => {
               const active = isActivePath(item.href, pathname);
+              const startsGroup = item.category && item.category !== visibleNavigation[index - 1]?.category;
               return (
-                <Link
-                  key={item.href}
-                  ref={active ? activeLinkRef : undefined}
-                  href={item.href}
-                  prefetch={false}
-                  onClick={onNavigate}
-                  className={`${item.mobileHidden ? 'max-md:hidden ' : ''}group relative flex items-center gap-[10px] min-h-[46px] px-[12px] w-full min-w-0 overflow-hidden border border-transparent rounded-[9px] text-[14.5px] font-semibold transition-colors duration-150 ${
-                    active
-                      ? 'bg-ink text-panel border-ink font-bold shadow-[0_10px_22px_-14px_var(--ink)] before:content-[""] before:absolute before:left-0 before:top-[10px] before:bottom-[10px] before:w-[3px] before:rounded-r-[3px] before:bg-brand'
-                      : 'text-muted hover:bg-bg-2 hover:text-ink hover:border-line'
-                  }`}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  <item.icon
-                    size={19}
-                    strokeWidth={active ? 2.4 : 2}
-                    className={`shrink-0 ${active ? 'text-brand' : ''}`}
-                  />
-                  <span className="flex-1 min-w-0 truncate pr-1">{t(item.label)}</span>
-                  <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-                    {item.badge && (
-                      <span
-                        className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider ${
-                          item.badge === 'test' ? 'border-cyan/30 bg-cyan/15 text-cyan' : 'border-brand/30 bg-brand/15 text-brand'
-                        }`}
+                <Fragment key={item.href}>
+                  {startsGroup && (
+                    <span className="flex items-center gap-1.5 px-[12px] pb-0.5 pt-3 font-mono text-[11px] font-semibold uppercase tracking-[.1em] text-muted">
+                      {t(`dashboard.cat_${item.category}`)}
+                    </span>
+                  )}
+                  <Link
+                    ref={active ? activeLinkRef : undefined}
+                    href={item.href}
+                    prefetch={false}
+                    onClick={onNavigate}
+                    className={`${item.mobileHidden ? 'max-md:hidden ' : ''}group relative flex items-center gap-[10px] min-h-[46px] px-[12px] w-full min-w-0 overflow-hidden border border-transparent rounded-[9px] text-[14.5px] font-semibold transition-colors duration-150 ${
+                      active
+                        ? 'bg-ink text-panel border-ink font-bold shadow-[0_10px_22px_-14px_var(--ink)] before:content-[""] before:absolute before:left-0 before:top-[10px] before:bottom-[10px] before:w-[3px] before:rounded-r-[3px] before:bg-brand'
+                        : 'text-muted hover:bg-bg-2 hover:text-ink hover:border-line'
+                    }`}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <item.icon
+                      size={19}
+                      strokeWidth={active ? 2.4 : 2}
+                      className={`shrink-0 ${active ? 'text-brand' : ''}`}
+                    />
+                    <span className="flex-1 min-w-0 truncate pr-1">{t(item.label)}</span>
+                    <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                      {item.badge && (
+                        <span
+                          className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider ${
+                            item.badge === 'test' ? 'border-cyan/30 bg-cyan/15 text-cyan' : 'border-brand/30 bg-brand/15 text-brand'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                      <em
+                        className={`font-mono text-[11.5px] font-semibold not-italic ${active ? 'text-brand opacity-100' : 'opacity-60'}`}
                       >
-                        {item.badge}
-                      </span>
-                    )}
-                    <em
-                      className={`font-mono text-[11.5px] font-semibold not-italic ${active ? 'text-brand opacity-100' : 'opacity-60'}`}
-                    >
-                      {item.code}
-                    </em>
-                  </div>
-                </Link>
+                        {item.code}
+                      </em>
+                    </div>
+                  </Link>
+                </Fragment>
               );
             })}
           </nav>

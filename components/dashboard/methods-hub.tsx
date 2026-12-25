@@ -20,6 +20,10 @@ const ACCENT: Record<MethodCategory, { text: string; pill: string }> = {
   },
   interpolation: { text: 'text-cyan', pill: 'border-cyan/25 bg-cyan-soft text-cyan' },
   quadrature: { text: 'text-pos', pill: 'border-pos/25 bg-pos/10 text-pos' },
+  eigen: {
+    text: 'text-violet-600 dark:text-violet-400',
+    pill: 'border-violet-500/25 bg-violet-500/10 text-violet-600 dark:text-violet-400',
+  },
   odes: { text: 'text-brand', pill: 'border-brand/25 bg-brand-soft text-brand' },
   pdes: { text: 'text-brand', pill: 'border-brand/25 bg-brand-soft text-brand' },
 };

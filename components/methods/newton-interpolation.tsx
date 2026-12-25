@@ -18,6 +18,7 @@ import {
   type NewtonInterpolationResult,
 } from '@/lib/newton-interpolation';
 import { newtonInterpolationNotebook } from '@/lib/notebook/interpolation';
+import { polyValue } from '@/lib/polynomial';
 import { polynomialTex } from '@/lib/tex';
 
 interface Input {
@@ -100,7 +101,7 @@ function Result({ result }: { result: NewtonInterpolationResult }) {
       chart={
         <InterpolationChart
           points={points}
-          polynomial={result.expandedCoefficients}
+          curve={(x) => polyValue(result.expandedCoefficients, x)}
           target={targetX}
           value={interpolatedValue}
         />

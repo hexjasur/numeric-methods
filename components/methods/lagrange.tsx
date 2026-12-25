@@ -12,6 +12,7 @@ import { Tex } from '@/components/ui/tex';
 import { formatTrimmed } from '@/lib/format';
 import { calculateLagrange, type InputPoint, type LagrangeResult } from '@/lib/lagrange';
 import { lagrangeNotebook } from '@/lib/notebook/interpolation';
+import { polyValue } from '@/lib/polynomial';
 import { polynomialTex } from '@/lib/tex';
 
 interface Input {
@@ -75,7 +76,7 @@ function Result({ result }: { result: LagrangeResult }) {
       chart={
         <InterpolationChart
           points={result.points}
-          polynomial={result.polynomial}
+          curve={(x) => polyValue(result.polynomial, x)}
           target={target}
           value={value}
           exact={exact ? (x) => exact.formula.value({ x }) : undefined}
