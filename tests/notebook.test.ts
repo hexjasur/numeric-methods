@@ -2,7 +2,9 @@ import { describe, expect, test } from 'bun:test';
 import katex from 'katex';
 import { calculateBisection } from '@/lib/bisection';
 import { solveBvp } from '@/lib/bvp-finite-difference';
+import { calculateChord } from '@/lib/chord';
 import { solveCollocation } from '@/lib/collocation';
+import { solveDanilevsky, solveKrylov } from '@/lib/eigen';
 import { solveEuler } from '@/lib/euler';
 import { findExactSolution } from '@/lib/exact-ode';
 import { solveGalerkin } from '@/lib/galerkin';
@@ -10,19 +12,26 @@ import { HEAT_PRESETS, solveHeat } from '@/lib/heat-equation';
 import en from '@/lib/i18n/locales/en.json';
 import ru from '@/lib/i18n/locales/ru.json';
 import uz from '@/lib/i18n/locales/uz.json';
+import { calculateIteration } from '@/lib/iteration';
 import { calculateLagrange } from '@/lib/lagrange';
+import { solveLinearIteration } from '@/lib/linear-iteration';
 import { calculateNewton } from '@/lib/newton';
 import { calculateNewtonInterpolation } from '@/lib/newton-interpolation';
+import { solveNonlinear } from '@/lib/nonlinear-iteration';
 import { collocationNotebook, galerkinNotebook } from '@/lib/notebook/boundary';
+import { danilevskyNotebook, krylovNotebook } from '@/lib/notebook/eigen';
 import { rectangleNotebook, simpsonNotebook, trapezoidNotebook } from '@/lib/notebook/integrals';
 import { lagrangeNotebook, newtonInterpolationNotebook } from '@/lib/notebook/interpolation';
 import { bvpNotebook, sweepNotebook } from '@/lib/notebook/linear';
 import { adamsNotebook, eulerNotebook, rungeKuttaNotebook } from '@/lib/notebook/ode';
 import { heatNotebook, waveNotebook } from '@/lib/notebook/pde';
-import { bisectionNotebook, newtonNotebook } from '@/lib/notebook/roots';
+import { bisectionNotebook, chordNotebook, iterationNotebook, newtonNotebook } from '@/lib/notebook/roots';
+import { cubicSplineNotebook, quadraticSplineNotebook } from '@/lib/notebook/spline';
+import { linearIterationNotebook, nonlinearNotebook } from '@/lib/notebook/systems';
 import type { Step } from '@/lib/notebook/types';
 import { parseOde, solveAdams, solveRungeKutta } from '@/lib/ode';
 import { solveRectangle, solveSimpson, solveTrapezoid } from '@/lib/quadrature';
+import { solveCubicSpline, solveQuadraticSpline } from '@/lib/spline';
 import { calculateSweep } from '@/lib/sweep';
 import { solveWave, WAVE_PRESETS } from '@/lib/wave-equation';
 
@@ -83,10 +92,14 @@ describe('every method writes a complete solution', () => {
   test.each(['x^3 + x - 1', 'cos(x) - x', 'exp(x) - 3*x'])('roots of %s', (expression) => {
     check(bisectionNotebook(calculateBisection(expression, '0', '1', '0.01'), translate));
     check(newtonNotebook(calculateNewton(expression, '0', '1', '1e-6'), translate));
+    check(chordNotebook(calculateChord(expression, '0', '1', '1e-4'), translate));
+    check(iterationNotebook(calculateIteration(expression, '0', '1', '1e-3'), translate));
   });
   test('a root at the end of the interval', () => {
     check(bisectionNotebook(calculateBisection('x^2 - 1', '1', '2', '0.01'), translate));
     check(newtonNotebook(calculateNewton('x^2 - 1', '1', '2', '0.01'), translate));
+    check(chordNotebook(calculateChord('x^2 - 1', '1', '2', '0.01'), translate));
+    check(iterationNotebook(calculateIteration('x^2 - 1', '1', '2', '0.01'), translate));
   });
   test.each([
     ['dx/sqrt(1+2*x^2)', '0.6', '1.6', '8'],
@@ -97,6 +110,30 @@ describe('every method writes a complete solution', () => {
     check(rectangleNotebook(solveRectangle(input), translate));
     check(trapezoidNotebook(solveTrapezoid(input), translate));
     check(simpsonNotebook(solveSimpson(input), translate));
+  });
+  test('systems by iteration', () => {
+    const matrix = [['5', '-1', '1'], ['1', '4', '0'], ['1', '-1', '8']];
+    const input = { matrix, rhs: ['7', '0', '10'], epsilon: '0.001' };
+    check(linearIterationNotebook(solveLinearIteration(input, 'jacobi'), translate));
+    check(linearIterationNotebook(solveLinearIteration(input, 'seidel'), translate));
+    const system = { f: 'sin(y-1)+x-1.3', g: 'y-sin(x+1)-0.8', x0: '0.6', y0: '1.8', epsilon: '0.001' };
+    check(nonlinearNotebook(solveNonlinear(system), translate));
+  });
+  test('splines', () => {
+    const points = [['-0.6', '-1.4'], ['-1.4', '-2.2'], ['0', '-2.8'], ['2', '1']].map(([x, y]) => ({ x, y }));
+    for (const target of ['-1', '0', '5']) {
+      check(quadraticSplineNotebook(solveQuadraticSpline(points, '-1.2', target), translate));
+      check(cubicSplineNotebook(solveCubicSpline(points, target), translate));
+    }
+    check(cubicSplineNotebook(solveCubicSpline(points.slice(0, 3), '-1'), translate));
+  });
+  test.each([
+    [[['16', '13', '18'], ['23', '24', '24'], ['23', '25', '25']]],
+    [[['1', '2', '3'], ['4', '5', '6'], ['7', '0', '9']]],
+    [[['0', '1'], ['-1', '0']]],
+  ])('eigenvalues of %j', (matrix) => {
+    check(danilevskyNotebook(solveDanilevsky({ matrix }), translate));
+    check(krylovNotebook(solveKrylov({ matrix }), translate));
   });
   test('interpolation', () => {
     const points = [
