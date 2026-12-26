@@ -322,7 +322,7 @@ export default function LearningGuideIndexPage() {
               Foydalanilgan akademik adabiyotlar bazasi
             </h2>
             <p className="mt-1 text-sm text-muted">
-              Ushbu platforma va qo‘llanmalarni tuzishda foydalanilgan asosiy darsliklar (v2/adabiyotlar kolleksiyasi):
+              Ushbu platforma va qo‘llanmalarni tuzishda foydalanilgan asosiy darsliklar:
             </p>
           </div>
         </div>
