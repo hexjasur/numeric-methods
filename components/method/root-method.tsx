@@ -20,11 +20,11 @@ export function RootFields({
     <>
       <Examples items={examples} label={(item) => item.expression} onPick={calc.run} />
       <ExpressionField label={t('nb.f_x')} symbol="f(x)" {...calc.field('expression')} />
-      <FieldGrid>
+      <FieldGrid columns={3}>
         <Field label={t('nb.f_a')} {...calc.field('a')} />
         <Field label={t('nb.f_b')} {...calc.field('b')} />
+        <Field className="col-span-2 sm:col-span-1" label={t('nb.f_eps')} hint="0.01, 1e-6" {...calc.field('epsilon')} />
       </FieldGrid>
-      <Field className="mb-4" label={t('nb.f_eps')} hint="0.01, 1e-6" {...calc.field('epsilon')} />
     </>
   );
 }

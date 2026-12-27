@@ -9,6 +9,7 @@ export const METHOD_CATEGORIES = [
   'eigen',
   'odes',
   'pdes',
+  'integral',
 ] as const;
 export type MethodCategory = (typeof METHOD_CATEGORIES)[number];
 
@@ -37,7 +38,10 @@ export type MethodId =
   | 'collocation'
   | 'galerkin'
   | 'heat'
-  | 'wave';
+  | 'wave'
+  | 'elliptic'
+  | 'fredholm'
+  | 'volterra';
 
 export interface Method {
   id: MethodId;
@@ -50,6 +54,8 @@ export interface Method {
   order: string;
   /** Second-semester topic, marked in the sidebar. */
   secondSemester: boolean;
+  /** Not covered in class yet: shown with a “test” label. */
+  testing: boolean;
   /** Position in the course: 01, 02, … */
   number: string;
   href: string;
@@ -83,7 +89,13 @@ const ROWS: Row[] = [
   ['galerkin', 'galerkin', 'galerkin', 'odes', String.raw`\int_a^b\varphi_k L(u_n)\,dx=\int_a^b\varphi_k f\,dx`, 'n'],
   ['heat', 'heat', 'heat', 'pdes', 'u_t=c^2u_{xx}+f(x,t)', String.raw`O(\tau+h^2)`],
   ['wave', 'wave', 'wave', 'pdes', 'u_{tt}=c^2u_{xx}+f(x,t)', String.raw`O(\tau^2+h^2)`],
+  ['elliptic', 'elliptic', 'elliptic', 'pdes', 'u_{xx}+u_{yy}=f(x,y)', 'O(h^2+l^2)'],
+  ['fredholm', 'fredholm', 'fredholm', 'integral', String.raw`u(x)=f(x)+\lambda\int_a^bK(x,s)\,u(s)\,ds`, 'O(q^k)'],
+  ['volterra', 'volterra', 'volterra', 'integral', String.raw`u(x)=f(x)+\lambda\int_a^xK(x,s)\,u(s)\,ds`, String.raw`O\left(\frac{M^k}{k!}\right)`],
 ];
+
+/** Remove a method from this list when it has been covered in class. */
+const TESTING: MethodId[] = ['elliptic', 'fredholm', 'volterra'];
 
 export const METHODS: Method[] = ROWS.map(([id, ns, key, category, formula, order], index) => ({
   id,
@@ -92,7 +104,8 @@ export const METHODS: Method[] = ROWS.map(([id, ns, key, category, formula, orde
   category,
   formula,
   order,
-  secondSemester: category === 'odes' || category === 'pdes',
+  secondSemester: ['odes', 'pdes', 'integral'].includes(category),
+  testing: TESTING.includes(id),
   number: String(index + 1).padStart(2, '0'),
   href: `/methods/${id}`,
 }));

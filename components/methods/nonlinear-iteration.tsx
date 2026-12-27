@@ -31,13 +31,19 @@ export function NonlinearIterationMethod() {
       form={
         <>
           <Examples items={EXAMPLES} label={(_, i) => t('nb.example_n', { n: i + 1 })} onPick={calc.run} />
-          <ExpressionField label="F(x, y) = 0" symbol="F(x,y)" {...calc.field('f')} />
-          <ExpressionField label="G(x, y) = 0" symbol="G(x,y)" {...calc.field('g')} />
-          <FieldGrid>
+          <div className="grid gap-x-3 sm:grid-cols-2">
+            <div className="min-w-0">
+              <ExpressionField label="F(x, y) = 0" symbol="F(x,y)" {...calc.field('f')} />
+            </div>
+            <div className="min-w-0">
+              <ExpressionField label="G(x, y) = 0" symbol="G(x,y)" {...calc.field('g')} />
+            </div>
+          </div>
+          <FieldGrid columns={3}>
             <Field label={t('nb.f_start_x')} {...calc.field('x0')} />
             <Field label={t('nb.f_start_y')} {...calc.field('y0')} />
+            <Field className="col-span-2 sm:col-span-1" label={t('nb.f_eps')} hint="0.01, 1e-6" {...calc.field('epsilon')} />
           </FieldGrid>
-          <Field className="mb-4" label={t('nb.f_eps')} hint="0.01, 1e-6" {...calc.field('epsilon')} />
         </>
       }
     >

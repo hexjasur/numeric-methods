@@ -63,7 +63,6 @@ export function BvpFiniteDifferenceMethod() {
     <MethodPage
       id="bvp"
       calc={calc}
-      wide
       map={[
         String.raw`y''\approx\frac{y_{i+1}-2y_i+y_{i-1}}{h^2}`,
         String.raw`u_i=-\frac{c_i}{m_i},\;v_i=\frac{d_i-a_iv_{i-1}}{m_i}`,

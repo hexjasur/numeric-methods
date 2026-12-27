@@ -42,15 +42,11 @@ export function QuadratureFields({
         preview={integralTex(calc.input)}
         {...calc.field('expression')}
       />
-      <FieldGrid>
+      <FieldGrid columns={3}>
         <Field label={t('nb.f_a')} {...calc.field('a')} />
         <Field label={t('nb.f_b')} {...calc.field('b')} />
+        <Field className="col-span-2 sm:col-span-1" label={t(even ? 'nb.f_n_even' : 'nb.f_n')} {...calc.field('n')} />
       </FieldGrid>
-      <Field
-        className="mb-4"
-        label={t(even ? 'nb.f_n_even' : 'nb.f_n')}
-        {...calc.field('n')}
-      />
     </>
   );
 }

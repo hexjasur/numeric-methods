@@ -7,6 +7,7 @@ import { ArrowUpRight, Search, X } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 import { METHOD_ICONS } from '@/components/shell/navigation';
 import { CategoryIcon } from '@/components/ui/category-icons';
+import { TestBadge } from '@/components/method/test-badge';
 import { TOOL_BUTTON } from '@/components/ui/copy-button';
 import { PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { Tex } from '@/components/ui/tex';
@@ -26,6 +27,7 @@ const ACCENT: Record<MethodCategory, { text: string; pill: string }> = {
   },
   odes: { text: 'text-brand', pill: 'border-brand/25 bg-brand-soft text-brand' },
   pdes: { text: 'text-brand', pill: 'border-brand/25 bg-brand-soft text-brand' },
+  integral: { text: 'text-pos', pill: 'border-pos/25 bg-pos/10 text-pos' },
 };
 
 /** Link to a calculator with its formula. Also used on the 404 page. */
@@ -40,6 +42,7 @@ export const MethodCard = memo(function MethodCard({ method }: { method: Method 
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[12px] font-bold text-muted">{method.number}</span>
+        {method.testing && <TestBadge className="ml-auto" />}
         <span className={`rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${ACCENT[method.category].pill}`}>
           {t(`dashboard.cat_${method.category}`)}
         </span>
@@ -96,7 +99,7 @@ export function MethodsHub() {
       />
 
       {/* A row to swipe on phones, so the methods themselves stay close to the top */}
-      <div className="mb-5 flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] max-lg:-mx-4 max-lg:px-4 lg:grid lg:grid-cols-4 lg:gap-3 lg:overflow-visible lg:pb-0 xl:grid-cols-7">
+      <div className="mb-5 flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] max-lg:-mx-4 max-lg:px-4 lg:grid lg:grid-cols-4 lg:gap-3 lg:overflow-visible lg:pb-0 xl:grid-cols-8">
         {METHOD_CATEGORIES.map((category) => {
           const active = selected === category;
           const count = METHODS.filter((method) => method.category === category).length;

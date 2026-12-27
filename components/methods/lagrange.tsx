@@ -47,8 +47,10 @@ export function LagrangeMethod() {
             onPick={calc.run}
           />
           <PointsEditor points={calc.input.points} onChange={(points) => calc.change({ points })} />
-          <Field className="mb-4" label={t('nb.f_target')} {...calc.field('target')} />
-          <Field className="mb-4" label={t('nb.f_exact_optional')} hint="f(x)" {...calc.field('exact')} />
+          <div className="mb-4 grid items-end gap-3 sm:grid-cols-2">
+            <Field label={t('nb.f_target')} {...calc.field('target')} />
+            <Field label={t('nb.f_exact_optional')} hint="f(x)" {...calc.field('exact')} />
+          </div>
         </>
       }
     >

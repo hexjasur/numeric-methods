@@ -55,7 +55,6 @@ export function CollocationMethod() {
     <MethodPage
       id="collocation"
       calc={calc}
-      wide
       map={[String.raw`u\approx\varphi_0+\sum c_i\varphi_i`, 'L(u)(x_k)=f(x_k)', null]}
       form={
         <>

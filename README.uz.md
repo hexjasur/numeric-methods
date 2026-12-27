@@ -112,7 +112,7 @@ O'rnatishni talab qilmaydigan to'liq onlayn laboratoriya:
 
 ## 🧮 Mavjud Sonli Usullar (Implemented Methods)
 
-Ilova 7 ta ilmiy yo'nalishga bo'lingan 25 ta asosiy hisoblash usulini o'z ichiga oladi:
+Ilova 8 ta ilmiy yo'nalishga bo'lingan 28 ta asosiy hisoblash usulini o'z ichiga oladi:
 
 ### 1. Algebraik va transsendent tenglamalar
 1. **Yarmiga bo'lish (bisektsiya) usuli** — Oraliqni ketma-ket teng ikkiga bo'lish orqali tenglama ildizini topish.
@@ -148,10 +148,15 @@ Ilova 7 ta ilmiy yo'nalishga bo'lingan 25 ta asosiy hisoblash usulini o'z ichiga
 ### 6. Xususiy hosilali differensial tenglamalar
 22. **Issiqlik tenglamasi (oshkor va oshkormas chekli ayirmalar)** — $u_t = c^2 u_{xx} + f(x,t)$ tenglamasini oshkor sxema (turg'unlik soni $r$ tekshiriladi) va oshkormas sxema bilan yechish; oshkormas sxemada har bir qatlam progonka usulida hisoblanadi.
 23. **To'lqin tenglamasi** — $u_{tt} = c^2 u_{xx} + f(x,t)$ tenglamasini qatlamma-qatlam yechish, Kurant soni tekshiriladi.
+24. **Elliptik tenglama (test)** — $u_{xx} + u_{yy} = f(x,y)$ uçun Dirixle masalasini beş nuqtali sxema, Libman yoki Zeydel iteratsiyasi bilan yeçiş.
 
 ### 7. Xos sonlar
-24. **Danilevskiy usuli** — Matritsani Frobenius ko'rinishiga keltirib, xarakteristik ko'phadni topish.
-25. **Krilov usuli** — Xarakteristik ko'phad koeffitsiyentlarini $A^k y_0$ vektorlari orqali topish.
+25. **Danilevskiy usuli** — Matritsani Frobenius ko'rinishiga keltirib, xarakteristik ko'phadni topish.
+26. **Krilov usuli** — Xarakteristik ko'phad koeffitsiyentlarini $A^k y_0$ vektorlari orqali topish.
+
+### 8. Integral tenglamalar
+27. **Fredgolm tenglamasi (test)** — $u(x) = f(x) + \lambda\int_a^b K(x,s)u(s)ds$ ni ajralgan yadro, ketma-ket yaqinlaşiş yoki kvadraturalar usuli bilan yeçiş.
+28. **Volterra tenglamasi (test)** — Ketma-ket yaqinlaşiş usuli, har bir qadamning integrali töliq yoziladi.
 
 Har bir usulda:
 - 📝 **Qadamma-qadam yechim**: formula, o'rniga qo'yilgan sonlar, oraliq hisob va natija; doskada ko'rish va LaTeX nusxa olish ham mumkin

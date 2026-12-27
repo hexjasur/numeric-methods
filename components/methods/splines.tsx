@@ -68,13 +68,10 @@ function Form<Input extends CubicInput, Output>({
         onPick={calc.run}
       />
       <PointsEditor points={calc.input.points} onChange={(next) => set({ points: next })} />
-      {children}
-      <Field
-        className="mb-4"
-        label={t('nb.f_target')}
-        value={calc.input.target}
-        onChange={(target) => set({ target })}
-      />
+      <div className="mb-4 grid gap-3 sm:auto-cols-fr sm:grid-flow-col">
+        {children}
+        <Field label={t('nb.f_target')} value={calc.input.target} onChange={(target) => set({ target })} />
+      </div>
     </>
   );
 }
@@ -89,7 +86,7 @@ export function QuadraticSplineMethod() {
       map={['(x_i,\\,y_i),\\; f\'(x_0)', 'S_i(x)=a_0+a_1x+a_2x^2', "m_{i+1}=S_i'(x_{i+1})"]}
       form={
         <Form calc={calc} examples={QUADRATIC}>
-          <Field className="mb-4" label={t('nb.f_slope0')} {...calc.field('slope')} />
+          <Field label={t('nb.f_slope0')} {...calc.field('slope')} />
         </Form>
       }
     >

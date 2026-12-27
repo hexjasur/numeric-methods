@@ -65,9 +65,12 @@ export function ExpressionField({
   );
 }
 
-export function FieldGrid({ children, columns = 2 }: { children: ReactNode; columns?: 2 | 3 }) {
+const COLUMNS = { 2: '', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4' };
+
+/** Fields in one row; phones get two per row. */
+export function FieldGrid({ children, columns = 2 }: { children: ReactNode; columns?: 2 | 3 | 4 }) {
   return (
-    <div className={`mb-4 grid grid-cols-2 gap-3 ${columns === 3 ? 'sm:grid-cols-3' : ''}`}>
+    <div className={`mb-4 grid grid-cols-2 items-end gap-3 ${COLUMNS[columns]}`}>
       {children}
     </div>
   );

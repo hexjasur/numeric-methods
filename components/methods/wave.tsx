@@ -29,7 +29,6 @@ export function WaveEquationMethod() {
     <MethodPage
       id="wave"
       calc={calc}
-      wide
       map={[String.raw`u_i^1=u_i^0+\tau\varphi_2(x_i)`, String.raw`u_i^{j+1}=2u_i^j-u_i^{j-1}+\sigma^2\delta^2u_i^j+\tau^2f_i^j`, String.raw`\sigma=\frac{c\tau}{h}\le 1`]}
       form={
         <>

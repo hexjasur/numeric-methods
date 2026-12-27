@@ -48,7 +48,8 @@ export function PointsEditor({
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-[2rem_1fr_1fr] items-center gap-2 font-mono text-[13px]">
+      {/* Phones list the points; wider screens show the x and y rows of a textbook table */}
+      <div className="grid grid-cols-[2rem_1fr_1fr] items-center gap-2 overflow-x-auto p-0.5 pb-1 font-mono text-[13px] sm:auto-cols-[minmax(4.5rem,1fr)] sm:grid-flow-col sm:grid-cols-[1.5rem] sm:grid-rows-[auto_auto_auto] sm:text-center">
         <span />
         <b>x</b>
         <b>y</b>

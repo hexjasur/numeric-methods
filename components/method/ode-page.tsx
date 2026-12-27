@@ -35,7 +35,7 @@ export function OdeFields({ calc }: { calc: Calculator<OdeInput, unknown> }) {
         preview={`y' = ${fieldTerm(expression, 'f(x,y)').tex},\\quad y(${fieldTerm(x0, 'x_0').tex}) = ${fieldTerm(y0, 'y_0').tex}`}
         {...calc.field('expression')}
       />
-      <FieldGrid>
+      <FieldGrid columns={4}>
         <Field label="x₀" hint={t('nb.f_a')} {...calc.field('x0')} />
         <Field label="b" hint={t('nb.f_b')} {...calc.field('xEnd')} />
         <Field label="y₀" hint="y(x₀)" {...calc.field('y0')} />
