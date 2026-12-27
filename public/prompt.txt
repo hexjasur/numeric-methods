@@ -90,3 +90,21 @@ https://www.sonli-usullar.uz/methods/heat?c2=1&a=0&b=1&T=1&n=5&m=10&f=2*t-2&u0=1
 ### Tölqin tenglamasi u_tt = c^2*u_xx + f(x,t): c, a, b, T, n, m, f, phi1, phi2, left, right, exact
 Nom: wave. c: tezlik (c^2 emas, c ning özi). phi1 = u(x,0), phi2 = u_t(x,0), left = u(a,t), right = u(b,t).
 https://www.sonli-usullar.uz/methods/wave?c=1&a=0&b=1&T=1&n=5&m=10&f=0&phi1=sin%28pi*x%29&phi2=0&left=0&right=0&exact=
+
+### Elliptik tenglama, Dirixle masalasi: u_xx + u_yy = f(x,y)
+Nom: elliptic. Kalitlar: scheme, f, a, b, c, d, n, m, left, right, bottom, top, epsilon, exact.
+x a dan b gaça, y c dan d gaça. left = u(a,y), right = u(b,y), bottom = u(x,c), top = u(x,d). scheme=libman (örtalaş) yoki seidel. n: h=(b-a)/n, m: l=(d-c)/m (2 dan 20 gaça). Laplas tenglamasida f=0. exact: aniq yeçim berilsa, aks holda böş.
+https://www.sonli-usullar.uz/methods/elliptic?scheme=libman&f=0&a=0&b=1&c=0&d=1&n=4&m=4&left=-y%5E3&right=1%20-%20y%5E3&bottom=x%5E3&top=x%5E3%20-%201&epsilon=0.001&exact=
+
+### Fredgolm integral tenglamasi: u(x) = f(x) + lambda * integral(a..b) kernel(x,s)*u(s) ds
+Nom: fredholm. Kalitlar: method, f, kernel, lambda, a, b, terms, u0, epsilon, rule, n, exact.
+Avval tenglamani şu körinişga keltir: u(x) + integral ... = f(x) bölsa, lambda=-1. Integral oldidagi son lambda ga, yadro kernel ga yoziladi (özgaruvçilari x va s, tg emas tan).
+method=degenerate (yadroni ajralgan yadroga almaştiriş; terms: Teylor hadlari soni 1..6, odatda 3), iteration (ketma-ket yaqinlaşiş; u0: boşlanğiç yaqinlaşiş, böş bölsa f olinadi; epsilon), quadrature (kvadraturalar; rule=simpson yoki trapezoid; n: bölinişlar soni 1..12, simpson uçun juft).
+Keraksiz kalitlarga ham quyidagi namunadagi qiymatni yoz.
+https://www.sonli-usullar.uz/methods/fredholm?method=degenerate&f=sin%28x%29&kernel=2%20-%201%2F%281%20-%20x*s%29&lambda=1&a=0&b=1&terms=3&u0=&epsilon=0.001&rule=simpson&n=2&exact=
+https://www.sonli-usullar.uz/methods/fredholm?method=iteration&f=5%2F6*x&kernel=x*s&lambda=1%2F2&a=0&b=1&terms=3&u0=0&epsilon=0.001&rule=simpson&n=2&exact=x
+https://www.sonli-usullar.uz/methods/fredholm?method=quadrature&f=cos%28pi*x%29&kernel=1%2F%284%20%2B%20tan%28x%20%2B%20s%29%29&lambda=-1&a=0&b=0.5&terms=3&u0=&epsilon=0.001&rule=simpson&n=2&exact=
+
+### Volterra integral tenglamasi: u(x) = f(x) + lambda * integral(a..x) kernel(x,s)*u(s) ds
+Nom: volterra. Kalitlar: f, kernel, lambda, a, b, u0, epsilon, exact. Ketma-ket yaqinlaşiş usuli. b: x ning grafikdagi oxirgi qiymati (berilmasa 1). Integral oldida minus bölsa lambda=-1. Bir misolda a), b), c) boşlanğiç yaqinlaşişlar berilsa, har biriga alohida havola ber.
+https://www.sonli-usullar.uz/methods/volterra?f=1&kernel=x%20-%20s&lambda=-1&a=0&b=1&u0=0&epsilon=0.001&exact=cos%28x%29
