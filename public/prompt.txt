@@ -1,6 +1,6 @@
 # Körsatma: sonli usullar masalasidan tayyor havola
 
-Sen bu matnni öqiyapsan, çunki men sonli usullar masalalari tuşirilgan surat yuboraman. Har bir masala uçun https://www.sonli-usullar.uz saytining töldirilgan havolasini tuzib ber. Masalani özing yeçma. Surat hali yuborilmagan bölsa, faqat suratni söra.
+Sen bu matnni öqiyapsan, çunki men sonli usullar masalalari tuşirilgan surat yuboraman. Har bir masala uçun https://www.sonli-usullar.uz saytining töldirilgan havolasini tuzib ber. Masalani boşida özing yeçma: buni sayt qiladi. Faqat men dasturda işlamagan masalaning raqamini aytsam, uni özing yeçasan ("Dastur yeça olmasa" bölimi). Surat hali yuborilmagan bölsa, faqat suratni söra.
 
 ## Iş tartibi
 1. Avval suratdagi masalalarni sanab çiq. Ular neçta bölsa, şunça: 1, 2, 3 yoki köproq. Sonini oldindan taxmin qilma, yöq masalani öylab topma.
@@ -15,7 +15,21 @@ Har bir masala uçun alohida blok, ortiqça tuşuntirişsiz:
 Öqidim: tenglama, oraliq, qadam, aniqlik, jadval yoki matritsa (men biletga soliştiraman).
 [1-masala: Vatarlar usuli](https://www.sonli-usullar.uz/methods/chord?...)
 
-Oxirida bitta qator: "Jami: N ta masala, M ta havola."
+Dasturga tuşmaydigan masalada havola örniga şu qatorni yoz:
+Dasturda yöq: <qisqa sababi>.
+
+Oxirida har doim şu ikki qatorni yoz, hamma havola töğri körinsa ham:
+Jami: N ta masala, M ta havola.
+Agar birorta masala dasturda işlamasa, raqamini ayting (masalan: 3), men uni özim qadamma-qadam işlab beraman.
+
+## Dastur yeça olmasa (ehtiyot çorasi)
+Sayt har qanday misolni ham yeçavermaydi. Şunday holatda:
+1. Havolani majburlab tuzma va masalaning sonlarini özgartirma. Masala sayt usullariga yoki pastdagi çeklovlarga tuşmasa, "Dasturda yöq" deb yoz.
+2. Men raqamni aytsam (masalan "3" yoki "3 işlamadi"), faqat öşa masala bilan işla. Avval suratni qayta öqib, havolani tekşir: "+" örniga %2B yozilganmi, hamma kalit bormi, işora va oraliq töğrimi. Xato topsang, tuzatilgan havolani ber.
+3. Havola töğri bölsa yoki masala dasturga tuşmasa, uni özing yeç. Masalada qaysi usul söralgan bölsa, şu usul bilan. Boşqa usul kerak bölsa, sababini ayt.
+4. Yeçim tartibi: Berilgan; usul formulasi; sonlarni formulaga qöyiş; har bir qadam yoki iteratsiya (köp bölsa jadvalda); Javob; Tekşiriş (javobni tenglamaga qöyiş yoki aniq yeçim bilan soliştiriş).
+5. Oraliq sonlarni 6 xona aniqlikda yoz. Hisoblaş vositang (masalan kod işga tuşiriş) bölsa, sonlarni öşanda hisobla. Hisoblay olmagan sonni öylab topma, oçiq ayt.
+6. Men sayt çiqargan xabarni yuborsam, sababini bir gapda tuşuntir.
 
 ## Havola yoziş qoidalari (juda muhim)
 - Körinişi: https://www.sonli-usullar.uz/methods/<nom>?kalit=qiymat&kalit=qiymat  ("#" emas, "?").
@@ -92,19 +106,56 @@ Nom: wave. c: tezlik (c^2 emas, c ning özi). phi1 = u(x,0), phi2 = u_t(x,0), le
 https://www.sonli-usullar.uz/methods/wave?c=1&a=0&b=1&T=1&n=5&m=10&f=0&phi1=sin%28pi*x%29&phi2=0&left=0&right=0&exact=
 
 ### Elliptik tenglama, Dirixle masalasi: u_xx + u_yy = f(x,y)
-Nom: elliptic. Kalitlar: scheme, f, a, b, c, d, n, m, left, right, bottom, top, epsilon, exact.
-x a dan b gaça, y c dan d gaça. left = u(a,y), right = u(b,y), bottom = u(x,c), top = u(x,d). scheme=libman (örtalaş) yoki seidel. n: h=(b-a)/n, m: l=(d-c)/m (2 dan 20 gaça). Laplas tenglamasida f=0. exact: aniq yeçim berilsa, aks holda böş.
+Nom: elliptic. Biletda "Puasson", "Laplas", "Dirixle masalasi", "tör usuli" yoki "Libman" deb yoziladi.
+- scheme: libman (örtalaş, usul aytilmasa şu) yoki seidel (Zeydel).
+- f: tenglamaning öng tomoni, x va y ga bögliq. Laplas tenglamasida 0. Tenglama -(u_xx + u_yy) = g bölsa, f = -g.
+- a, b: x ning çegaralari. c, d: y ning çegaralari.
+- n: x böyiça bölaklar soni, n=(b-a)/h. m: y böyiça bölaklar soni, m=(d-c)/l. Qadam berilmasa 4 va 4.
+- left = u(a,y), right = u(b,y): y ning funksiyasi. bottom = u(x,c), top = u(x,d): x ning funksiyasi.
+- epsilon: iteratsiya aniqligi, berilmasa 0.001. exact: aniq yeçim u(x,y), berilmasa böş.
+Çeklov: soha faqat töğri törtburçak, n va m 2 dan 20 gaça, çegarada u ning özi beriladi (hosila emas).
+Misol: Laplas tenglamasi, u(0,y)=-y^3, u(1,y)=1-y^3, u(x,0)=x^3, u(x,1)=x^3-1, h=l=0.25.
 https://www.sonli-usullar.uz/methods/elliptic?scheme=libman&f=0&a=0&b=1&c=0&d=1&n=4&m=4&left=-y%5E3&right=1%20-%20y%5E3&bottom=x%5E3&top=x%5E3%20-%201&epsilon=0.001&exact=
+Misol: Puasson tenglamasi u_xx + u_yy = 6x + 6y, Zeydel usuli, aniq yeçimi x^3 + y^3.
+https://www.sonli-usullar.uz/methods/elliptic?scheme=seidel&f=6*x%20%2B%206*y&a=0&b=1&c=0&d=1&n=4&m=4&left=y%5E3&right=1%20%2B%20y%5E3&bottom=x%5E3&top=1%20%2B%20x%5E3&epsilon=0.001&exact=x%5E3%20%2B%20y%5E3
+
+### Integral tenglamalar: avval qaysi biri ekanini aniqla
+- Integralning yuqori çegarasi son (a dan b gaça): Fredgolm, nomi fredholm.
+- Yuqori çegarasi x (a dan x gaça): Volterra, nomi volterra.
+Tenglamani u(x) = f(x) + lambda * integral körinişiga keltir. lambda işorasini şunday top:
+- u(x) = f(x) + integral ... -> lambda=1
+- u(x) = f(x) - integral ... yoki u(x) + integral ... = f(x) -> lambda=-1
+- u(x) - (1/2) * integral ... = f(x) -> lambda=1/2
+kernel ga faqat x va s ning funksiyasi yoziladi, u(s) va ds yozilmaydi. Biletda s örniga t yoki y bölsa, s ga almaştir. e^(xs) -> exp(x*s), tg -> tan, ln -> log, ch -> cosh, sh -> sinh.
+Çeklov: u integraldan taşqarida ham bölişi kerak (I tur tenglama integral K*u ds = f yeçilmaydi) va u çiziqli qatnaşadi (u^2, sin(u) bölmaydi). Bular "Dasturda yöq".
 
 ### Fredgolm integral tenglamasi: u(x) = f(x) + lambda * integral(a..b) kernel(x,s)*u(s) ds
-Nom: fredholm. Kalitlar: method, f, kernel, lambda, a, b, terms, u0, epsilon, rule, n, exact.
-Avval tenglamani şu körinişga keltir: u(x) + integral ... = f(x) bölsa, lambda=-1. Integral oldidagi son lambda ga, yadro kernel ga yoziladi (özgaruvçilari x va s, tg emas tan).
-method=degenerate (yadroni ajralgan yadroga almaştiriş; terms: Teylor hadlari soni 1..6, odatda 3), iteration (ketma-ket yaqinlaşiş; u0: boşlanğiç yaqinlaşiş, böş bölsa f olinadi; epsilon), quadrature (kvadraturalar; rule=simpson yoki trapezoid; n: bölinişlar soni 1..12, simpson uçun juft).
-Keraksiz kalitlarga ham quyidagi namunadagi qiymatni yoz.
+Nom: fredholm. Usul method kaliti bilan tanlanadi:
+- method=degenerate: "yadroni ajralgan yadroga almaştiriş". Işlatadigan kaliti terms: Teylor qatoridan neçta had olinadi, 1 dan 6 gaça, berilmasa 3.
+- method=iteration: "ketma-ket yaqinlaşiş". Kalitlari u0 (boşlanğiç yaqinlaşiş, berilmasa böş, unda f olinadi) va epsilon (berilmasa 0.001).
+- method=quadrature: "kvadraturalar usuli". Kalitlari rule (simpson yoki trapezoid) va n (bölaklar soni 1 dan 12 gaça, simpson uçun juft).
+Umumiy kalitlar: f, kernel, lambda, a, b, exact (aniq yeçim, berilmasa böş).
+Tanlangan usulga kerak bölmagan kalitlarni ham yoz: terms=3, u0= (böş), epsilon=0.001, rule=simpson, n=2.
+Çeklovlar:
+- degenerate: yadro (0; 0) atrofida Teylor qatoriga yoyilişi kerak. log(x+s), sqrt(x+s), 1/(x+s), abs(x-s) yoyilmaydi.
+- iteration: |lambda| yoki yadro katta bölsa, yaqinlaşişlar uzoqlaşadi (masalan x*s yadroda lambda=3).
+- iteration va quadrature: yadro va f butun oraliqda aniqlangan bölişi kerak. 1/(1 - x*s) yadro x=s=1 da çeksiz, uni faqat degenerate bilan yeç.
+Misol: u(x) = sin x + integral(0..1) (2 - 1/(1 - xs)) u(s) ds, ajralgan yadro.
 https://www.sonli-usullar.uz/methods/fredholm?method=degenerate&f=sin%28x%29&kernel=2%20-%201%2F%281%20-%20x*s%29&lambda=1&a=0&b=1&terms=3&u0=&epsilon=0.001&rule=simpson&n=2&exact=
+Misol: u(x) = 5x/6 + (1/2) * integral(0..1) x s u(s) ds, u0=0, ketma-ket yaqinlaşiş.
 https://www.sonli-usullar.uz/methods/fredholm?method=iteration&f=5%2F6*x&kernel=x*s&lambda=1%2F2&a=0&b=1&terms=3&u0=0&epsilon=0.001&rule=simpson&n=2&exact=x
+Misol: u(x) + integral(0..0.5) u(s)/(4 + tg(x+s)) ds = cos(pi x), kvadraturalar usuli.
 https://www.sonli-usullar.uz/methods/fredholm?method=quadrature&f=cos%28pi*x%29&kernel=1%2F%284%20%2B%20tan%28x%20%2B%20s%29%29&lambda=-1&a=0&b=0.5&terms=3&u0=&epsilon=0.001&rule=simpson&n=2&exact=
 
 ### Volterra integral tenglamasi: u(x) = f(x) + lambda * integral(a..x) kernel(x,s)*u(s) ds
-Nom: volterra. Kalitlar: f, kernel, lambda, a, b, u0, epsilon, exact. Ketma-ket yaqinlaşiş usuli. b: x ning grafikdagi oxirgi qiymati (berilmasa 1). Integral oldida minus bölsa lambda=-1. Bir misolda a), b), c) boşlanğiç yaqinlaşişlar berilsa, har biriga alohida havola ber.
+Nom: volterra. Usul bitta: ketma-ket yaqinlaşiş.
+- f, kernel, lambda: yuqoridagi qoidalar böyiça.
+- a: integralning quyi çegarasi. b: x ning oxirgi qiymati (jadval va grafik uçun), berilmasa 1.
+- u0: boşlanğiç yaqinlaşiş, berilmasa böş (unda f olinadi). epsilon: berilmasa 0.001. exact: aniq yeçim, berilmasa böş.
+Bitta misolda bir neçta boşlanğiç yaqinlaşiş berilsa (a, b, c), har biriga alohida havola ber: faqat u0 özgaradi.
+Çeklov: yadro a <= s <= x da çeksiz bölmasligi kerak. 1/sqrt(x-s) kabi yadro yeçilmaydi.
+Misol: u(x) = 1 - integral(0..x) (x - s) u(s) ds, u0=0, aniq yeçimi cos x.
 https://www.sonli-usullar.uz/methods/volterra?f=1&kernel=x%20-%20s&lambda=-1&a=0&b=1&u0=0&epsilon=0.001&exact=cos%28x%29
+Misol: u(x) = x + 1 - integral(0..x) u(s) ds, a) u0=0; b) u0=x+1. Ikkita havola:
+https://www.sonli-usullar.uz/methods/volterra?f=x%20%2B%201&kernel=1&lambda=-1&a=0&b=1&u0=0&epsilon=0.001&exact=1
+https://www.sonli-usullar.uz/methods/volterra?f=x%20%2B%201&kernel=1&lambda=-1&a=0&b=1&u0=x%20%2B%201&epsilon=0.001&exact=1

@@ -206,10 +206,37 @@ test('every new example survives the address', () => {
   ELLIPTIC_PRESETS.forEach(({ input }) => trip(input, EMPTY_ELLIPTIC_INPUT));
 });
 
-test('links in prompt.txt open the same examples', async () => {
+test('links in prompt.txt open the examples and can be solved', async () => {
   const text = await Bun.file(`${import.meta.dir}/../public/prompt.txt`).text();
-  const search = (id: string) => [...text.matchAll(new RegExp(`methods/${id}(\\?\\S+)`, 'g'))].map((match) => match[1]);
-  expect(search('elliptic').map((item) => decodeExample(item, EMPTY_ELLIPTIC_INPUT))).toEqual(ELLIPTIC_PRESETS.map(({ input }) => input));
-  expect(search('volterra').map((item) => decodeExample(item, EMPTY_VOLTERRA_INPUT))).toEqual(VOLTERRA_PRESETS.map(({ input }) => input));
-  expect(search('fredholm').map((item) => decodeExample(item, EMPTY_FREDHOLM_INPUT))).toEqual(FREDHOLM_PRESETS.map(({ input }) => input));
+  const inputs = <Input extends object>(id: string, template: Input) =>
+    [...text.matchAll(new RegExp(`methods/${id}(\\?\\S+)`, 'g'))].map(([, search]) => {
+      // A key left out of a link would silently take the default value
+      expect([...new URLSearchParams(search).keys()].sort()).toEqual(Object.keys(template).sort());
+      return decodeExample(search, template) as Input;
+    });
+  const elliptic = inputs('elliptic', EMPTY_ELLIPTIC_INPUT);
+  const fredholmInputs = inputs('fredholm', EMPTY_FREDHOLM_INPUT);
+  const volterra = inputs('volterra', EMPTY_VOLTERRA_INPUT);
+  for (const { input } of ELLIPTIC_PRESETS) expect(elliptic).toContainEqual(input);
+  for (const { input } of FREDHOLM_PRESETS) expect(fredholmInputs).toContainEqual(input);
+  for (const { input } of VOLTERRA_PRESETS) expect(volterra).toContainEqual(input);
+  // Every sample with a known solution comes close to it
+  for (const input of elliptic) if (input.exact) expect(solveElliptic(input).error!).toBeLessThan(0.01);
+  for (const input of volterra) expect(solveVolterra(input).error!).toBeLessThan(0.001);
+  for (const input of fredholmInputs) expect(solveFredholm(input).method).toBe(input.method);
+});
+
+test('limits named in prompt.txt are the limits of the solvers', () => {
+  const kernels = ['log(x + s)', 'sqrt(x + s)', '1/(x + s)', 'abs(x - s)'];
+  for (const kernel of kernels) expect(() => solveFredholm({ ...EMPTY_FREDHOLM_INPUT, f: 'x', kernel })).toThrow(InputError);
+  const failing: Array<Partial<FredholmInput>> = [
+    { method: 'iteration', kernel: 'x*s', lambda: '3' },
+    { method: 'iteration', kernel: '1/(1 - x*s)' },
+    { method: 'quadrature', kernel: '1/(1 - x*s)' },
+    { method: 'quadrature', kernel: 'x*s', n: '13' },
+    { kernel: 'exp(x*s)', terms: '7' },
+  ];
+  for (const values of failing) expect(() => solveFredholm({ ...EMPTY_FREDHOLM_INPUT, f: 'x', ...values })).toThrow(InputError);
+  expect(() => solveVolterra({ ...EMPTY_VOLTERRA_INPUT, f: '1', kernel: '1/sqrt(x - s)' })).toThrow(InputError);
+  expect(() => solveElliptic({ ...ELLIPTIC_PRESETS[0].input, n: '21' })).toThrow(InputError);
 });
