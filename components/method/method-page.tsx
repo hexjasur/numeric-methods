@@ -4,6 +4,7 @@ import type { FormEvent, ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 import { Placeholder } from '@/components/method/results';
+import { TestBadge } from '@/components/method/test-badge';
 import type { Calculator } from '@/components/method/use-calculator';
 import { PsHero, PsMap, PsPanel, PsPanelHead, PsStrip } from '@/components/ui/print-stream';
 import { ShareExample, SharedNote } from '@/components/ui/share-example';
@@ -94,12 +95,17 @@ export function MethodPage<Input extends object, Output>({
   children: (input: Input, result: Output) => ReactNode;
 }) {
   const { t } = useI18n();
-  const { ns, key, number, category, formula } = methodById(id);
+  const { ns, key, number, category, formula, testing } = methodById(id);
   const copy = (name: string) => t(`${ns}.${name}`);
 
   return (
     <div className="mx-auto max-w-[1180px] pb-12">
       <PsStrip eyebrow={`${number} / ${METHODS.length}`} id={t(`dashboard.cat_${category}`)} name={t(`nav.${key}`)} />
+      {testing && (
+        <p className="mt-3 flex items-center gap-2.5 text-[13.5px] text-muted">
+          <TestBadge /> {t('nb.testing_note')}
+        </p>
+      )}
       <PsHero
         art={`/illustrations/methods/${id}.svg`}
         eyebrow={copy('eyebrow')}

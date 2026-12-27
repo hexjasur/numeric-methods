@@ -47,6 +47,12 @@ const PATHS: Record<MethodCategory, React.ReactNode> = {
       <path d="M4 20l3-3M10 20l5-5" opacity=".4" />
     </>
   ),
+  integral: (
+    <>
+      <path d="M12 4c-2.5 0-2.5 3-2.5 8s0 8-2.5 8" />
+      <path d="M14 9h6M14 14h4" opacity=".45" />
+    </>
+  ),
   pdes: (
     <>
       <path d="M4 4v16h16" />

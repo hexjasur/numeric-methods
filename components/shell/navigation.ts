@@ -6,7 +6,9 @@ import {
   Box,
   Crosshair,
   Download,
+  Grid2x2,
   Grid3x3,
+  Infinity as InfinityIcon,
   Info,
   Layers,
   LayoutDashboard,
@@ -20,6 +22,7 @@ import {
   Spline,
   Split,
   Thermometer,
+  Triangle,
   Waves,
   type LucideIcon,
 } from 'lucide-react';
@@ -64,6 +67,9 @@ export const METHOD_ICONS: Record<MethodId, LucideIcon> = {
   galerkin: Layers,
   heat: Thermometer,
   wave: Waves,
+  elliptic: Grid2x2,
+  fredholm: InfinityIcon,
+  volterra: Triangle,
 };
 
 const PAGES: Omit<NavItem, 'code'>[] = [
@@ -80,12 +86,12 @@ const PAGES: Omit<NavItem, 'code'>[] = [
 /** Pages first, then the methods in course order. */
 export const NAVIGATION: NavItem[] = [
   ...PAGES,
-  ...METHODS.map(({ id, key, href, category, secondSemester }) => ({
+  ...METHODS.map(({ id, key, href, category, secondSemester, testing }) => ({
     href,
     label: `nav.${key}`,
     category,
     icon: METHOD_ICONS[id],
-    badge: secondSemester ? ('S2' as const) : undefined,
+    badge: testing ? ('test' as const) : secondSemester ? ('S2' as const) : undefined,
   })),
 ].map((item, index) => ({ ...item, code: String(index + 1).padStart(2, '0') }));
 

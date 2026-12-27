@@ -316,3 +316,13 @@ export const matrixTex = (matrix: number[][], digits = 6): string =>
 
 export const vectorTex = (vector: number[], digits = 6): string =>
   matrixTex(vector.map((value) => [value]), digits);
+
+/** Live preview of u(x) = f(x) + λ∫K(x, s)u(s)ds while the fields are being filled. */
+export function integralEquationPreview(input: Record<'f' | 'kernel' | 'lambda' | 'a' | 'b', string>): string {
+  const f = fieldTerm(input.f, 'f(x)').tex;
+  const kernel = fieldTerm(input.kernel, 'K(x,s)');
+  const K = kernel.atomic && !kernel.tex.startsWith('-') ? kernel.tex : `\\left(${kernel.tex}\\right)`;
+  const integral = `\\int_{${fieldTerm(input.a, 'a').tex}}^{${fieldTerm(input.b, 'b').tex}}${K}\\,u(s)\\,ds`;
+  const lambda = fieldTerm(input.lambda, '\\lambda');
+  return `u(x) = ${joinSigned([f === '0' ? '' : f, coefficientOf(lambda, integral)])}`;
+}
