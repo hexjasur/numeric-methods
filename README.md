@@ -110,7 +110,7 @@ Instant access without installation:
 
 ## 🧮 Implemented Numerical Methods
 
-The application includes 25 fundamental applied-mathematics algorithms divided into 7 academic categories:
+The application includes 28 fundamental applied-mathematics algorithms divided into 8 academic categories:
 
 ### 1. Algebraic & Transcendental Equations
 - **Bisection Method (Interval Halving):** Finding roots by iteratively halving an interval $[a, b]$ where $f(a) \cdot f(b) < 0$. Convergence rate: $O(\log_2(1/\varepsilon))$.
@@ -144,10 +144,15 @@ The application includes 25 fundamental applied-mathematics algorithms divided i
 ### 6. Partial Differential Equations (PDEs)
 - **Heat Equation (Explicit & Implicit Finite Differences):** Solves $u_t = c^2 u_{xx} + f(x,t)$ with an explicit scheme (stability number $r$ is checked) and an implicit scheme, where each time layer is solved with the sweep method.
 - **Wave Equation:** Solves $u_{tt} = c^2 u_{xx} + f(x,t)$ layer by layer and checks the Courant number.
+- **Elliptic Equation (test):** Solves the Dirichlet problem for $u_{xx} + u_{yy} = f(x,y)$ with the five-point scheme and Liebmann or Seidel iteration.
 
 ### 7. Eigenvalues
 - **Danilevsky Method:** Brings the matrix to the Frobenius form and reads the characteristic polynomial from it.
 - **Krylov Method:** Finds the coefficients of the characteristic polynomial from the vectors $A^k y_0$.
+
+### 8. Integral Equations
+- **Fredholm Equation (test):** Solves $u(x) = f(x) + \lambda\int_a^b K(x,s)u(s)ds$ with a degenerate kernel, successive approximations or a quadrature formula.
+- **Volterra Equation (test):** Successive approximations with the integral of every step written out.
 
 ### ✨ Key Features Across All Solvers
 - 📝 **Step-by-Step Solutions:** Formula, numbers put in, arithmetic and result for every step, also on a blackboard or as LaTeX.
