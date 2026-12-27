@@ -874,7 +874,6 @@
     "coefficients": "Bölaklar koeffitsiyentlari",
     "table_vectors": "Xos sonlar va xos vektorlar",
     "testing": "Test rejimi",
-    "testing_note": "Bu mavzu hali darsda ötilmagan. Yeçim tartibi keyin aniqlaştirilişi mumkin.",
     "f_free": "f(x), ozod had",
     "f_kernel": "K(x, s), yadro",
     "f_lambda": "λ, parametr",

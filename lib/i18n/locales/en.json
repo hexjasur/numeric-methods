@@ -874,7 +874,6 @@
     "coefficients": "Coefficients of the pieces",
     "table_vectors": "Eigenvalues and eigenvectors",
     "testing": "Test mode",
-    "testing_note": "This topic has not been covered in class yet. The order of the solution may still change.",
     "f_free": "f(x), free term",
     "f_kernel": "K(x, s), kernel",
     "f_lambda": "λ, parameter",

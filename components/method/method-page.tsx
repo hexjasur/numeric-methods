@@ -101,11 +101,7 @@ export function MethodPage<Input extends object, Output>({
   return (
     <div className="mx-auto max-w-[1180px] pb-12">
       <PsStrip eyebrow={`${number} / ${METHODS.length}`} id={t(`dashboard.cat_${category}`)} name={t(`nav.${key}`)} />
-      {testing && (
-        <p className="mt-3 flex items-center gap-2.5 text-[13.5px] text-muted">
-          <TestBadge /> {t('nb.testing_note')}
-        </p>
-      )}
+      {testing && <TestBadge className="mt-3 inline-block" />}
       <PsHero
         art={`/illustrations/methods/${id}.svg`}
         eyebrow={copy('eyebrow')}
