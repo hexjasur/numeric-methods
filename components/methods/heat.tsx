@@ -27,7 +27,6 @@ export function HeatEquationMethod() {
     <MethodPage
       id="heat"
       calc={calc}
-      wide
       map={[null, String.raw`u_i^{j+1}=u_i^j+r\,\delta^2u_i^j+\tau f_i^j`, String.raw`-ru_{i-1}+(1+2r)u_i-ru_{i+1}=d_i`]}
       form={
         <>

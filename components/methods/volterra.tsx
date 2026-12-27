@@ -24,17 +24,17 @@ export function VolterraMethod() {
         <>
           <Examples items={VOLTERRA_PRESETS} label={({ task }) => t('volterra.preset', { n: task })} onPick={({ input }) => calc.run(input)} />
           <Preview tex={integralEquationPreview({ ...calc.input, b: 'x' })} />
-          <div className="mb-4 grid gap-3">
+          <div className="mb-4 grid items-end gap-3 sm:grid-cols-2">
             <Field label={t('nb.f_free')} placeholder="1" {...calc.field('f')} />
             <Field label={t('nb.f_kernel')} placeholder="x - s" {...calc.field('kernel')} />
           </div>
-          <FieldGrid>
+          <FieldGrid columns={4}>
             <Field label={t('nb.f_lambda')} placeholder="-1" {...calc.field('lambda')} />
             <Field label={t('nb.f_int_a')} placeholder="0" {...calc.field('a')} />
             <Field label={t('nb.f_view_b')} placeholder="1" {...calc.field('b')} />
             <Field label={t('nb.f_eps')} placeholder="0.001" {...calc.field('epsilon')} />
           </FieldGrid>
-          <div className="mb-4 grid gap-3">
+          <div className="mb-4 grid items-end gap-3 sm:grid-cols-2">
             <Field label={t('nb.f_u0')} hint={t('nb.f_u0_hint')} placeholder="0" {...calc.field('u0')} />
             <Field label={t('nb.f_exact_u')} {...calc.field('exact')} />
           </div>

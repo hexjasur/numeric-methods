@@ -87,7 +87,6 @@ export function GalerkinMethod() {
     <MethodPage
       id="galerkin"
       calc={calc}
-      wide
       map={[
         String.raw`u\approx\varphi_0+\sum c_i\varphi_i`,
         String.raw`a_{ki}=\int\varphi_kL(\varphi_i)\,dx`,

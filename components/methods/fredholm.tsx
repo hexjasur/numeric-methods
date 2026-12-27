@@ -57,36 +57,40 @@ export function FredholmMethod() {
             <p className="mt-2 text-[13.5px] text-muted">{t(`fredholm.${input.method}_hint`)}</p>
           </div>
           <Preview tex={integralEquationPreview(input)} />
-          <div className="mb-4 grid gap-3">
+          <div className="mb-4 grid items-end gap-3 sm:grid-cols-2">
             <Field label={t('nb.f_free')} placeholder="sin(x)" {...calc.field('f')} />
             <Field label={t('nb.f_kernel')} placeholder="2 - x*exp(x*s)" {...calc.field('kernel')} />
           </div>
-          <FieldGrid columns={3}>
-            <Field label="λ" placeholder="1" {...calc.field('lambda')} />
-            <Field label="a" placeholder="0" {...calc.field('a')} />
-            <Field label="b" placeholder="1" {...calc.field('b')} />
-          </FieldGrid>
-          {input.method === 'degenerate' && (
-            <Field className="mb-4" label={t('nb.f_terms')} hint="1 … 6" {...calc.field('terms')} />
-          )}
-          {input.method === 'iteration' && (
-            <div className="mb-4 grid gap-3">
-              <Field label={t('nb.f_u0')} hint={t('nb.f_u0_hint')} {...calc.field('u0')} />
-              <Field label={t('nb.f_eps')} hint="0.01, 1e-6" {...calc.field('epsilon')} />
-            </div>
-          )}
           {input.method === 'quadrature' && (
-            <div className="mb-4 grid gap-3">
+            <div className="mb-4">
               <Segmented
                 label={t('fredholm.rule')}
                 value={input.rule}
                 onChange={(rule) => calc.change({ rule })}
                 options={QUADRATURE_RULES.map((value) => ({ value, label: t(`fredholm.${value}`) }))}
               />
-              <Field label={t(input.rule === 'simpson' ? 'nb.f_n_even' : 'nb.f_n')} hint="1 … 12" {...calc.field('n')} />
             </div>
           )}
-          <Field className="mb-4" label={t('nb.f_exact_u')} {...calc.field('exact')} />
+          <FieldGrid columns={4}>
+            <Field label={t('nb.f_lambda')} placeholder="1" {...calc.field('lambda')} />
+            <Field label={t('nb.f_int_a')} placeholder="0" {...calc.field('a')} />
+            <Field label={t('nb.f_int_b')} placeholder="1" {...calc.field('b')} />
+            {input.method === 'degenerate' && <Field label={t('nb.f_terms')} {...calc.field('terms')} />}
+            {input.method === 'iteration' && <Field label={t('nb.f_eps')} {...calc.field('epsilon')} />}
+            {input.method === 'quadrature' && (
+              <Field label={t(input.rule === 'simpson' ? 'nb.f_n_even' : 'nb.f_n')} {...calc.field('n')} />
+            )}
+          </FieldGrid>
+          <div className="mb-4 grid items-end gap-3 sm:grid-cols-2">
+            {input.method === 'iteration' && (
+              <Field label={t('nb.f_u0')} hint={t('nb.f_u0_hint')} {...calc.field('u0')} />
+            )}
+            <Field
+              className={input.method === 'iteration' ? '' : 'sm:col-span-2'}
+              label={t('nb.f_exact_u')}
+              {...calc.field('exact')}
+            />
+          </div>
         </>
       }
     >

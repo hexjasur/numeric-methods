@@ -35,7 +35,6 @@ export function EllipticEquationMethod() {
     <MethodPage
       id="elliptic"
       calc={calc}
-      wide
       map={[null, String.raw`u_{i,j}=\tfrac14\left(u_{i-1,j}+u_{i+1,j}+u_{i,j-1}+u_{i,j+1}-h^2f_{i,j}\right)`]}
       form={
         <>
