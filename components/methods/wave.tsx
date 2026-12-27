@@ -24,7 +24,7 @@ const problemTex = ({ c, f, a, b, phi1, phi2, left, right }: WaveInput) => {
 
 export function WaveEquationMethod() {
   const { t } = useI18n();
-  const calc = useCalculator(solveWave, EMPTY_WAVE_INPUT, { linked: false });
+  const calc = useCalculator(solveWave, EMPTY_WAVE_INPUT);
   return (
     <MethodPage
       id="wave"

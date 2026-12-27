@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { decodeExample, encodeExample } from '@/lib/example-link';
+import { EMPTY_HEAT_INPUT, HEAT_PRESETS } from '@/lib/heat-equation';
+import { EMPTY_WAVE_INPUT, WAVE_PRESETS } from '@/lib/wave-equation';
 
 const roundTrip = <Input extends object>(input: Input, template: Input) =>
   decodeExample(`?${encodeExample(input)}`, template);
@@ -22,6 +24,10 @@ describe('examples in the address', () => {
       matrix: [['4', 'max(1,2)'], ['1', '3']],
     };
     expect(roundTrip(input, template)).toEqual(input);
+  });
+  test('heat and wave problems', () => {
+    for (const { input } of HEAT_PRESETS) expect(roundTrip(input, EMPTY_HEAT_INPUT)).toEqual(input);
+    for (const { input } of WAVE_PRESETS) expect(roundTrip(input, EMPTY_WAVE_INPUT)).toEqual(input);
   });
   test('links to the sweep method made by earlier versions still open', () => {
     const template = { rows: [{ a: '', b: '', c: '', d: '' }] };

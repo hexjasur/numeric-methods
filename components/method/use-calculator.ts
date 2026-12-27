@@ -21,8 +21,6 @@ interface Run<Input, Output> {
 interface Options<Input> {
   /** Last change to the form values before solving. */
   prepare?: (input: Input) => Input;
-  /** Keeps the example in the address, so it survives a refresh and can be shared. */
-  linked?: boolean;
   /** Checks choices that come from a link; numbers and formulas are checked while solving. */
   accepts?: (input: Input) => boolean;
 }
@@ -36,7 +34,7 @@ const TYPING_PAUSE_MS = 400;
 export function useCalculator<Input extends object, Output>(
   solve: (input: Input) => Output,
   initial: Input,
-  { prepare = (input) => input, linked = true, accepts = () => true }: Options<Input> = {},
+  { prepare = (input) => input, accepts = () => true }: Options<Input> = {},
 ) {
   const { t } = useI18n();
   const { showToast } = useToast();
@@ -48,7 +46,7 @@ export function useCalculator<Input extends object, Output>(
   const run = (form: Input) => {
     const values = { ...prepare(form) };
     setInput(values);
-    if (linked) writeExample(values);
+    writeExample(values);
     try {
       setState({ input: values, output: solve(values), cause: null });
     } catch (cause) {
@@ -73,17 +71,16 @@ export function useCalculator<Input extends object, Output>(
     }
   });
   useEffect(() => {
-    if (!linked) return;
     // After hydration, so the first client render matches the static page
     const timer = window.setTimeout(() => openLink(), 0);
     return () => window.clearTimeout(timer);
-  }, [linked]);
+  }, []);
 
   useEffect(() => {
-    if (!linked || input === start) return;
+    if (input === start) return;
     const timer = window.setTimeout(() => writeExample(input), TYPING_PAUSE_MS);
     return () => window.clearTimeout(timer);
-  }, [linked, input, start]);
+  }, [input, start]);
 
   return {
     input,
@@ -99,7 +96,6 @@ export function useCalculator<Input extends object, Output>(
     solved: state && state.output !== null ? { input: state.input, result: state.output } : null,
     error: state?.cause ? describeError(state.cause, t, 'errors.general') : '',
     resultRef,
-    linked,
     /** Puts the form into the address now, without waiting for a pause in typing. */
     saveLink: useCallback(() => writeExample(input), [input]),
   };

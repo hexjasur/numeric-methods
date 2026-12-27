@@ -38,7 +38,7 @@ export function Workbench<Input extends object, Output>({
           : 'grid grid-cols-1 items-start gap-[18px] lg:grid-cols-[minmax(300px,.8fr)_minmax(0,1.4fr)]'
       }
     >
-      {calc.linked && <SharedNote />}
+      <SharedNote />
       <div
         className={
           wide
@@ -57,7 +57,7 @@ export function Workbench<Input extends object, Output>({
               {t('nb.solve')} <ArrowUpRight size={20} />
             </button>
           </form>
-          {calc.linked && <ShareExample onOpen={calc.saveLink} />}
+          <ShareExample onOpen={calc.saveLink} />
         </PsPanel>
       </div>
       <div ref={resultRef} className="grid min-w-0 scroll-mt-24 gap-[18px]">
