@@ -4,6 +4,13 @@
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
   "outputDirectory": null,
+  "rewrites": [{ "source": "/prompt", "destination": "/prompt.txt" }],
+  "headers": [
+    {
+      "source": "/prompt",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "v2": false
