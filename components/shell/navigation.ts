@@ -37,7 +37,7 @@ export interface NavItem {
   /** Hidden in the mobile sheet because the bottom deck already links to it. */
   mobileHidden?: boolean;
   code: string;
-  /** Set for methods; the sidebar starts a new group when it changes. */
+  /** Set for methods; the sidebar puts them in an accordion per category. */
   category?: MethodCategory;
 }
 
