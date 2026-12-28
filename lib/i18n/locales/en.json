@@ -93,8 +93,7 @@
   },
   "app": {
     "title": "SONLI",
-    "subtitle": "USULLAR / 3.0",
-    "env": "Compute Engine"
+    "subtitle": "USULLAR / 3.0"
   },
   "dashboard": {
     "strip": "DASHBOARD / MK-1",

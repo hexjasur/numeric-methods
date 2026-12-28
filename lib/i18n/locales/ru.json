@@ -93,8 +93,7 @@
   },
   "app": {
     "title": "SONLI",
-    "subtitle": "USULLAR / 3.0",
-    "env": "Среда вычислений"
+    "subtitle": "USULLAR / 3.0"
   },
   "dashboard": {
     "strip": "РАБОЧАЯ СРЕДА / МК-1",

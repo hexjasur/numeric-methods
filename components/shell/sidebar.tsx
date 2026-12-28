@@ -1,15 +1,15 @@
 'use client';
 
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Search } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Search } from 'lucide-react';
 import { useI18n } from '@/components/i18n-provider';
 import { ExternalLink } from '@/components/shell/external-link';
-import { isActivePath, NAVIGATION } from '@/components/shell/navigation';
+import { isActivePath, NAVIGATION, type NavItem } from '@/components/shell/navigation';
 import { SeasonHat } from '@/components/season/season-hat';
-import { METHODS } from '@/lib/methods';
+import { METHOD_CATEGORIES, METHODS, type MethodCategory } from '@/lib/methods';
 import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
 import logo from '@/public/logo.webp';
@@ -23,6 +23,24 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   const { t } = useI18n();
   const [query, setQuery] = useState('');
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const activeCategory = NAVIGATION.find((item) => isActivePath(item.href, pathname))?.category;
+  const [openCategories, setOpenCategories] = useState<ReadonlySet<MethodCategory>>(
+    () => new Set(activeCategory ? [activeCategory] : []),
+  );
+  const [seenPathname, setSeenPathname] = useState(pathname);
+
+  // Opening another method must reveal it, so expand its category.
+  if (seenPathname !== pathname) {
+    setSeenPathname(pathname);
+    if (activeCategory) setOpenCategories((open) => new Set(open).add(activeCategory));
+  }
+
+  const toggleCategory = (category: MethodCategory) =>
+    setOpenCategories((open) => {
+      const next = new Set(open);
+      if (!next.delete(category)) next.add(category);
+      return next;
+    });
 
   const visibleNavigation = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -35,6 +53,50 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   useEffect(() => {
     activeLinkRef.current?.scrollIntoView({ block: 'nearest' });
   }, [pathname]);
+
+  const searching = query.trim() !== '';
+
+  const renderLink = (item: NavItem) => {
+    const active = isActivePath(item.href, pathname);
+    return (
+      <Link
+        key={item.href}
+        ref={active ? activeLinkRef : undefined}
+        href={item.href}
+        prefetch={false}
+        onClick={onNavigate}
+        className={`${item.mobileHidden ? 'max-md:hidden ' : ''}group relative flex items-center gap-[10px] min-h-[46px] px-[12px] w-full min-w-0 overflow-hidden border border-transparent rounded-[9px] text-[14.5px] font-semibold transition-colors duration-150 ${
+          active
+            ? 'bg-ink text-panel border-ink font-bold shadow-[0_10px_22px_-14px_var(--ink)] before:content-[""] before:absolute before:left-0 before:top-[10px] before:bottom-[10px] before:w-[3px] before:rounded-r-[3px] before:bg-brand'
+            : 'text-muted hover:bg-bg-2 hover:text-ink hover:border-line'
+        }`}
+        aria-current={active ? 'page' : undefined}
+      >
+        <item.icon
+          size={19}
+          strokeWidth={active ? 2.4 : 2}
+          className={`shrink-0 ${active ? 'text-brand' : ''}`}
+        />
+        <span className="flex-1 min-w-0 truncate pr-1">{t(item.label)}</span>
+        <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+          {item.badge && (
+            <span
+              className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider ${
+                item.badge === 'test' ? 'border-cyan/30 bg-cyan/15 text-cyan' : 'border-brand/30 bg-brand/15 text-brand'
+              }`}
+            >
+              {item.badge}
+            </span>
+          )}
+          <em
+            className={`font-mono text-[11.5px] font-semibold not-italic ${active ? 'text-brand opacity-100' : 'opacity-60'}`}
+          >
+            {item.code}
+          </em>
+        </div>
+      </Link>
+    );
+  };
 
   return (
       <aside
@@ -96,52 +158,37 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
           </div>
 
           <nav className="flex flex-col gap-[6px] w-full min-w-0">
-            {visibleNavigation.map((item, index) => {
-              const active = isActivePath(item.href, pathname);
-              const startsGroup = item.category && item.category !== visibleNavigation[index - 1]?.category;
+            {visibleNavigation.filter((item) => !item.category).map(renderLink)}
+
+            {METHOD_CATEGORIES.map((category) => {
+              const items = visibleNavigation.filter((item) => item.category === category);
+              if (items.length === 0) return null;
+              // Search results are always shown, whatever was collapsed before.
+              const expanded = searching || openCategories.has(category);
+              const panelId = `sidebar-${category}`;
               return (
-                <Fragment key={item.href}>
-                  {startsGroup && (
-                    <span className="flex items-center gap-1.5 px-[12px] pb-0.5 pt-3 font-mono text-[11px] font-semibold uppercase tracking-[.1em] text-muted">
-                      {t(`dashboard.cat_${item.category}`)}
-                    </span>
-                  )}
-                  <Link
-                    ref={active ? activeLinkRef : undefined}
-                    href={item.href}
-                    prefetch={false}
-                    onClick={onNavigate}
-                    className={`${item.mobileHidden ? 'max-md:hidden ' : ''}group relative flex items-center gap-[10px] min-h-[46px] px-[12px] w-full min-w-0 overflow-hidden border border-transparent rounded-[9px] text-[14.5px] font-semibold transition-colors duration-150 ${
-                      active
-                        ? 'bg-ink text-panel border-ink font-bold shadow-[0_10px_22px_-14px_var(--ink)] before:content-[""] before:absolute before:left-0 before:top-[10px] before:bottom-[10px] before:w-[3px] before:rounded-r-[3px] before:bg-brand'
-                        : 'text-muted hover:bg-bg-2 hover:text-ink hover:border-line'
+                <div key={category} className="flex flex-col min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleCategory(category)}
+                    disabled={searching}
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    className={`flex items-center justify-between gap-2 min-h-[42px] w-full px-[12px] rounded-[9px] text-left font-mono text-[11px] font-semibold uppercase tracking-[.1em] transition-colors hover:bg-bg-2 hover:text-ink ${
+                      category === activeCategory ? 'text-ink' : 'text-muted'
                     }`}
-                    aria-current={active ? 'page' : undefined}
                   >
-                    <item.icon
-                      size={19}
-                      strokeWidth={active ? 2.4 : 2}
-                      className={`shrink-0 ${active ? 'text-brand' : ''}`}
+                    <span className="min-w-0 truncate">{t(`dashboard.cat_${category}`)}</span>
+                    <ChevronDown
+                      size={15}
+                      className={`shrink-0 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
+                      aria-hidden
                     />
-                    <span className="flex-1 min-w-0 truncate pr-1">{t(item.label)}</span>
-                    <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-                      {item.badge && (
-                        <span
-                          className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider ${
-                            item.badge === 'test' ? 'border-cyan/30 bg-cyan/15 text-cyan' : 'border-brand/30 bg-brand/15 text-brand'
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
-                      <em
-                        className={`font-mono text-[11.5px] font-semibold not-italic ${active ? 'text-brand opacity-100' : 'opacity-60'}`}
-                      >
-                        {item.code}
-                      </em>
-                    </div>
-                  </Link>
-                </Fragment>
+                  </button>
+                  <div id={panelId} hidden={!expanded} className="flex flex-col gap-[6px] min-w-0 pt-1">
+                    {items.map(renderLink)}
+                  </div>
+                </div>
               );
             })}
           </nav>
@@ -172,25 +219,14 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
           </div>
         </div>
 
-        {/* Bottom footer: "Hisoblash muhiti" + Version */}
-        <div className="relative z-10 mt-auto pt-3 shrink-0 grid gap-[14px]">
-          <div className="flex items-center gap-[12px] p-[14px] border border-line rounded-[9px] bg-bg-2">
-            <span className="w-2 h-2 rounded-full bg-ok shadow-[0_0_0_4px_color-mix(in_srgb,var(--ok)_18%,transparent)] motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]" />
-            <div>
-              <strong className="block text-[13.5px]">{t('app.env')}</strong>
-              <small className="block mt-[3px] font-mono text-[12px] font-medium text-muted">
-                Math.js + KaTeX
-              </small>
-            </div>
-          </div>
-          <div
-            className="flex items-center gap-[10px] font-mono text-[11.5px] font-semibold tracking-[.14em] text-muted"
-            aria-hidden
-          >
-            <span>v{packageJson.version}</span>
-            <i className="ps-barcode flex-1 h-[12px] opacity-50" />
-            <span>MK-1</span>
-          </div>
+        {/* Bottom footer: version */}
+        <div
+          className="relative z-10 mt-auto pt-3 shrink-0 flex items-center gap-[10px] font-mono text-[11.5px] font-semibold tracking-[.14em] text-muted"
+          aria-hidden
+        >
+          <span>v{packageJson.version}</span>
+          <i className="ps-barcode flex-1 h-[12px] opacity-50" />
+          <span>MK-1</span>
         </div>
       </aside>
   );
