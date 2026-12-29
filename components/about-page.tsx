@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Atom, Binary, Calculator, CheckCircle2, Code2, Cpu, ExternalLink, FileCode2, Globe, Layers, LineChart, Mail, MonitorSmartphone, Palette, Send, Shapes, Sparkles, Zap, Download } from 'lucide-react';
+import { ArrowUpRight, Atom, Binary, Box, Calculator, CheckCircle2, Code2, Cpu, ExternalLink, FileCode2, Globe, Layers, Mail, MonitorSmartphone, Palette, Send, Shapes, Sparkles, Zap, Download } from 'lucide-react';
 import Link from 'next/link';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { ExternalLink as OutLink } from '@/components/shell/external-link';
@@ -18,19 +18,19 @@ export function AboutPage() {
       icon: Zap,
       title: t('about.feat_1_title'),
       desc: t('about.feat_1_desc'),
-      badge: 'REALTIME',
+      badge: 'MATH.JS',
     },
     {
       icon: Layers,
       title: t('about.feat_2_title'),
       desc: t('about.feat_2_desc'),
-      badge: 'AUDIT',
+      badge: 'STEPS',
     },
     {
       icon: Sparkles,
       title: t('about.feat_3_title'),
       desc: t('about.feat_3_desc'),
-      badge: 'LATEX',
+      badge: 'KATEX',
     },
     {
       icon: Globe,
@@ -42,7 +42,7 @@ export function AboutPage() {
       icon: CheckCircle2,
       title: t('about.feat_5_title'),
       desc: t('about.feat_5_desc'),
-      badge: 'I18N (UZ/RU/EN)',
+      badge: 'UZ/RU/EN',
     },
     {
       icon: Cpu,
@@ -56,7 +56,7 @@ export function AboutPage() {
     {
       name: 'Next.js 16',
       cat: 'Framework',
-      desc: 'App Router · Turbopack · Static Export',
+      desc: 'App Router · Static Export',
       icon: Globe,
       color: 'text-brand bg-brand-soft border-brand/20',
       tag: 'Core',
@@ -118,12 +118,12 @@ export function AboutPage() {
       tag: 'Tooling',
     },
     {
-      name: 'Recharts',
-      cat: 'Visualization',
-      desc: 'Dynamic SVG function graphs & traces',
-      icon: LineChart,
+      name: 'Three.js',
+      cat: '3D Graphics',
+      desc: '3D surfaces and the logo model',
+      icon: Box,
       color: 'text-cyan bg-cyan-soft border-cyan/20',
-      tag: 'Charts',
+      tag: '3D',
     },
     {
       name: 'Lucide Icons',
@@ -167,11 +167,7 @@ export function AboutPage() {
       <PsHero
         eyebrow={t('about.hero_eyebrow')}
         title={t('about.hero_title')}
-        titleHighlight={
-          <span className="bg-gradient-to-r from-brand via-cyan to-brand bg-clip-text text-transparent underline decoration-brand/40 decoration-2 underline-offset-4">
-            {t('about.hero_titleHighlight')}
-          </span>
-        }
+        titleHighlight={t('about.hero_titleHighlight')}
         lead={t('about.hero_lead')}
         aside={
           <ModelViewer
@@ -180,6 +176,8 @@ export function AboutPage() {
             alt="Sonli Usullar"
             className="w-full max-w-[170px] justify-self-center sm:max-w-[260px] min-[1180px]:w-[260px]"
           />
+        }
+      />
 
 
       {/* ── 01: MUALLIF VA KONSEPSIYA ── */}
