@@ -57,7 +57,7 @@ export class ServiceWorkerPlugin {
         .map((name) => `/_next/${name}`);
       // Pictures for link previews are not shown on the site
       const fixed = filesIn(path.join(this.root, 'public'))
-        .filter((file) => /\.(woff2|svg|png|webp|jpg)$/.test(file) && !file.startsWith('images/og'))
+        .filter((file) => /\.(woff2|svg|png|webp|jpg|glb)$/.test(file) && !file.startsWith('images/og'))
         .map((file) => `/${file}`);
       const files = [...pages(this.root), ...built, ...fixed].map((file) => encodeURI(file)).sort();
       const code = readFileSync(path.join(this.root, 'scripts', 'service-worker.js'), 'utf8');

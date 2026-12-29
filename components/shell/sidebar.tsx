@@ -17,7 +17,7 @@ import logo from '@/public/logo.webp';
 export const V2_URL = 'https://v2.sonli-usullar.uz';
 
 /** Left column on wide screens, a sheet above the bottom deck on phones. */
-export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
+export function Sidebar({ open, collapsed, onNavigate }: { open: boolean; collapsed: boolean; onNavigate: () => void }) {
   const pathname = usePathname();
   const isTauri = useIsTauri();
   const { t } = useI18n();
@@ -101,9 +101,9 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   return (
       <aside
         id="app-sidebar"
-        className={`ps-side-panel fixed inset-y-0 left-0 z-30 w-[272px] flex flex-col p-[26px_18px_18px] bg-panel border-r border-line transition-[transform,visibility] duration-300 ease-out overflow-hidden max-md:inset-x-0 max-md:top-auto max-md:bottom-[calc(68px+var(--sab))] max-md:h-[min(72vh,580px)] max-md:w-auto max-md:p-[10px_16px_16px] max-md:rounded-t-[24px] max-md:border-r-0 max-md:border-t max-md:border-line-2 max-md:shadow-[0_-28px_56px_-28px_rgba(0,0,0,.6)] ${
+        className={`ps-side-panel select-none fixed inset-y-0 left-0 z-30 w-[272px] flex flex-col p-[26px_18px_18px] bg-panel border-r border-line transition-[transform,visibility] duration-300 ease-out overflow-hidden max-md:inset-x-0 max-md:top-auto max-md:bottom-[calc(68px+var(--sab))] max-md:h-[min(72vh,580px)] max-md:w-auto max-md:p-[10px_16px_16px] max-md:rounded-t-[24px] max-md:border-r-0 max-md:border-t max-md:border-line-2 max-md:shadow-[0_-28px_56px_-28px_rgba(0,0,0,.6)] ${
           open ? 'max-md:translate-y-0 max-md:visible' : 'max-md:translate-y-[110%] max-md:invisible'
-        }`}
+        } ${collapsed ? 'md:-translate-x-full md:invisible' : ''}`}
         aria-label={t('nav.main_label')}
       >
         <span className="hidden max-md:block mx-auto mb-3 h-1.5 w-12 rounded-full bg-line-2" aria-hidden />

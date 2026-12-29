@@ -1,35 +1,39 @@
 'use client';
 
-import { ArrowUpRight, Atom, Binary, Calculator, CheckCircle2, Code2, Cpu, ExternalLink, FileCode2, Globe, Layers, LineChart, Mail, MonitorSmartphone, Palette, Send, Shapes, Sparkles, Zap, Download } from 'lucide-react';
+import { ArrowUpRight, Atom, Binary, Box, Calculator, CheckCircle2, Code2, Cpu, ExternalLink, FileCode2, Globe, Layers, Mail, MonitorSmartphone, Palette, Send, Shapes, Sparkles, Zap, Download } from 'lucide-react';
 import Link from 'next/link';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { ExternalLink as OutLink } from '@/components/shell/external-link';
+import { DoomBadge } from '@/components/ui/doom-badge';
+import { ModelViewer } from '@/components/ui/model-viewer';
 import { useI18n } from '@/components/i18n-provider';
+import { METHODS } from '@/lib/methods';
 import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
 
 export function AboutPage() {
   const isTauri = useIsTauri();
   const { t } = useI18n();
+  const [university, major] = t('about.author_role').split(' · ');
 
   const features = [
     {
       icon: Zap,
       title: t('about.feat_1_title'),
       desc: t('about.feat_1_desc'),
-      badge: 'REALTIME',
+      badge: 'MATH.JS',
     },
     {
       icon: Layers,
       title: t('about.feat_2_title'),
       desc: t('about.feat_2_desc'),
-      badge: 'AUDIT',
+      badge: 'STEPS',
     },
     {
       icon: Sparkles,
       title: t('about.feat_3_title'),
       desc: t('about.feat_3_desc'),
-      badge: 'LATEX',
+      badge: 'KATEX',
     },
     {
       icon: Globe,
@@ -41,7 +45,7 @@ export function AboutPage() {
       icon: CheckCircle2,
       title: t('about.feat_5_title'),
       desc: t('about.feat_5_desc'),
-      badge: 'I18N (UZ/RU/EN)',
+      badge: 'UZ/RU/EN',
     },
     {
       icon: Cpu,
@@ -55,7 +59,7 @@ export function AboutPage() {
     {
       name: 'Next.js 16',
       cat: 'Framework',
-      desc: 'App Router · Turbopack · Static Export',
+      desc: 'App Router · Static Export',
       icon: Globe,
       color: 'text-brand bg-brand-soft border-brand/20',
       tag: 'Core',
@@ -117,12 +121,12 @@ export function AboutPage() {
       tag: 'Tooling',
     },
     {
-      name: 'Recharts',
-      cat: 'Visualization',
-      desc: 'Dynamic SVG function graphs & traces',
-      icon: LineChart,
+      name: 'Three.js',
+      cat: '3D Graphics',
+      desc: '3D surfaces and the logo model',
+      icon: Box,
       color: 'text-cyan bg-cyan-soft border-cyan/20',
-      tag: 'Charts',
+      tag: '3D',
     },
     {
       name: 'Lucide Icons',
@@ -166,12 +170,16 @@ export function AboutPage() {
       <PsHero
         eyebrow={t('about.hero_eyebrow')}
         title={t('about.hero_title')}
-        titleHighlight={
-          <span className="bg-gradient-to-r from-brand via-cyan to-brand bg-clip-text text-transparent underline decoration-brand/40 decoration-2 underline-offset-4">
-            {t('about.hero_titleHighlight')}
-          </span>
-        }
+        titleHighlight={t('about.hero_titleHighlight')}
         lead={t('about.hero_lead')}
+        aside={
+          <ModelViewer
+            src="/models/logo.glb"
+            poster="/logo.webp"
+            alt="Sonli Usullar"
+            className="w-full max-w-[170px] justify-self-center sm:max-w-[260px] min-[1180px]:w-[260px]"
+          />
+        }
       />
 
 
@@ -206,12 +214,14 @@ export function AboutPage() {
                 </span>
               </div>
               <p className="mt-1 text-sm font-semibold text-brand">
-                {t('about.author_role')}
+                {university} ·{' '}
+                {/* Doom green: Victor studied applied mathematics too */}
+                <DoomBadge>{major}</DoomBadge>
               </p>
             </div>
 
             <p className="text-[14.5px] leading-relaxed text-ink/90 max-w-2xl">
-              {t('about.author_bio')}
+              {t('about.author_bio', { count: METHODS.length })}
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-2 border-t border-line">
@@ -351,10 +361,7 @@ export function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-8 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-xs text-muted">
-            {t('about.footer_univ')}
-          </span>
+        <div className="mt-8 pt-5 border-t border-line flex flex-wrap items-center justify-end gap-4">
           <Link
             href="/methods/bisection"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-brand-ink font-semibold text-xs transition-colors hover:brightness-110"

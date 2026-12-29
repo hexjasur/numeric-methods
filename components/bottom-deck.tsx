@@ -60,7 +60,7 @@ export function BottomDeck({ menuOpen, onToggleMenu, onNavigate }: BottomDeckPro
   return (
     <nav
       aria-label={t('deck.label')}
-      className="fixed inset-x-0 bottom-0 z-[31] md:hidden border-t border-line bg-head-bg backdrop-blur-[12px] shadow-[var(--shadow)]"
+      className="select-none fixed inset-x-0 bottom-0 z-[31] md:hidden border-t border-line bg-head-bg backdrop-blur-[12px] shadow-[var(--shadow)]"
     >
       <ul className="grid grid-cols-[repeat(4,minmax(0,1fr))] gap-1 px-2 pt-2 pb-[calc(8px+var(--sab))]">
         {leftItems.map((item) => (

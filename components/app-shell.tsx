@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { BackToTop } from '@/components/back-to-top';
 import { BottomDeck } from '@/components/bottom-deck';
 import { useI18n } from '@/components/i18n-provider';
@@ -25,6 +25,19 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useI18n();
+  // Desktop only: phones open the menu from the bottom deck
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      // The physical key, so the shortcut also works on a Cyrillic layout
+      if (event.code !== 'KeyB' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (!event.repeat) setCollapsed((value) => !value);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -36,7 +49,7 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
   return (
     <UpdateProvider>
       <div className="flex min-h-screen text-ink font-sans text-[15px] leading-[1.5]">
-      <Sidebar open={mobileOpen} onNavigate={() => setMobileOpen(false)} />
+      <Sidebar open={mobileOpen} collapsed={collapsed} onNavigate={() => setMobileOpen(false)} />
 
       {mobileOpen && (
         <button
@@ -53,9 +66,21 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
       />
 
       {/* ───────── CONTENT ───────── */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen md:ml-[272px] print:ml-0">
-        <header className="sticky top-0 z-20 flex items-center justify-between h-[60px] sm:h-[72px] px-3 sm:px-6 md:px-8 bg-head-bg backdrop-blur-[12px] border-b border-line gap-2 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[1px] after:h-[1px] after:bg-[linear-gradient(90deg,var(--brand)_0_64px,transparent_64px)]">
+      <div className={`flex-1 min-w-0 flex flex-col min-h-screen transition-[margin] duration-300 ease-out print:ml-0 ${collapsed ? '' : 'md:ml-[272px]'}`}>
+        <header className="select-none sticky top-0 z-20 flex items-center justify-between h-[60px] sm:h-[72px] px-3 sm:px-6 md:px-8 bg-head-bg backdrop-blur-[12px] border-b border-line gap-2 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[1px] after:h-[1px] after:bg-[linear-gradient(90deg,var(--brand)_0_64px,transparent_64px)]">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 mr-1">
+            <button
+              type="button"
+              onClick={() => setCollapsed((value) => !value)}
+              className="hidden md:inline-grid place-items-center shrink-0 size-9 rounded-lg border border-line bg-panel text-muted hover:text-ink hover:border-brand/40 transition-colors"
+              aria-label={t('nav.toggle_sidebar')}
+              aria-expanded={!collapsed}
+              aria-controls="app-sidebar"
+              aria-keyshortcuts="Control+B"
+              title={`${t('nav.toggle_sidebar')} (Ctrl+B)`}
+            >
+              {collapsed ? <PanelLeftOpen size={18} aria-hidden /> : <PanelLeftClose size={18} aria-hidden />}
+            </button>
             <div className="flex items-center gap-2 text-[13px] sm:text-[14px] text-muted min-w-0 flex-1">
               <Link href="/" className="relative shrink-0 md:hidden" aria-label={t('nav.home_label')}>
                 <Image src={logo} width={30} height={30} alt="" />
