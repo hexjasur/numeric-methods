@@ -4,7 +4,7 @@ import Image from 'next/image';
 // Barcode strip component
 export function PsStrip({ eyebrow, id, name }: { eyebrow: string; id: string; name: string }) {
   return (
-    <div className="flex items-center gap-2 sm:gap-3.5 font-mono text-[11px] sm:text-xs font-semibold tracking-[.1em] sm:tracking-[.14em] uppercase text-muted py-2 px-3 sm:py-2.5 sm:px-3.5 border border-line rounded-lg bg-panel shadow-[var(--shadow)] overflow-hidden">
+    <div className="select-none flex items-center gap-2 sm:gap-3.5 font-mono text-[11px] sm:text-xs font-semibold tracking-[.1em] sm:tracking-[.14em] uppercase text-muted py-2 px-3 sm:py-2.5 sm:px-3.5 border border-line rounded-lg bg-panel shadow-[var(--shadow)] overflow-hidden">
       <span className="shrink-0">{eyebrow}</span>
       <i className="ps-barcode flex-1 h-[12px] sm:h-[14px] opacity-55 min-w-[20px]" aria-hidden />
       <span className="shrink-0 truncate text-right max-w-[200px] sm:max-w-none">{id} · {name}</span>

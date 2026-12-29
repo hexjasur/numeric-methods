@@ -90,7 +90,7 @@ export function ModelViewer({ src, poster, alt, className = '' }: ModelViewerPro
   }, [src]);
 
   return (
-    <div ref={mountRef} role="img" aria-label={alt} className={`relative aspect-square cursor-grab active:cursor-grabbing ${className}`}>
+    <div ref={mountRef} role="img" aria-label={alt} className={`relative aspect-square select-none cursor-grab active:cursor-grabbing ${className}`}>
       {/* Static export serves the poster from public/, so a plain img is used */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {!ready && <img src={poster} alt="" className="absolute inset-0 h-full w-full p-4" />}
