@@ -4,6 +4,7 @@ import { ArrowUpRight, Atom, Binary, Box, Calculator, CheckCircle2, Code2, Cpu, 
 import Link from 'next/link';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { ExternalLink as OutLink } from '@/components/shell/external-link';
+import { DoomBadge } from '@/components/ui/doom-badge';
 import { ModelViewer } from '@/components/ui/model-viewer';
 import { useI18n } from '@/components/i18n-provider';
 import { useIsTauri } from '@/lib/use-is-tauri';
@@ -12,6 +13,7 @@ import packageJson from '@/package.json';
 export function AboutPage() {
   const isTauri = useIsTauri();
   const { t } = useI18n();
+  const [university, major] = t('about.author_role').split(' · ');
 
   const features = [
     {
@@ -211,7 +213,9 @@ export function AboutPage() {
                 </span>
               </div>
               <p className="mt-1 text-sm font-semibold text-brand">
-                {t('about.author_role')}
+                {university} ·{' '}
+                {/* Doom green: Victor studied applied mathematics too */}
+                <DoomBadge>{major}</DoomBadge>
               </p>
             </div>
 

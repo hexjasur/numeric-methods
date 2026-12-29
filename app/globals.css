@@ -513,6 +513,20 @@ html[data-season="winter"][data-theme="dark"] .season-splash-air > i { backgroun
   .season-steam { transform-box: fill-box; animation: season-steam 3.4s ease-in-out infinite; }
   .splash-hat { animation: splash-hat .55s cubic-bezier(.3,1.4,.5,1) .62s both; }
 }
+/* DoomBadge: a flare of green light, then the sparks fly apart */
+@media (prefers-reduced-motion: no-preference) {
+  .doom-badge { animation: doom-flare 3.2s ease-out infinite; }
+  .doom-spark { animation: doom-scatter 3.2s cubic-bezier(.15,.7,.3,1) infinite; box-shadow: 0 0 6px #39ff7a; }
+}
+@keyframes doom-flare {
+  0%, 55%, 100% { box-shadow: 0 0 4px rgb(57 255 122 / .25); }
+  8% { box-shadow: 0 0 22px 4px rgb(57 255 122 / .85); }
+}
+@keyframes doom-scatter {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  6% { opacity: 1; }
+  55%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(220deg) scale(.2); }
+}
 @keyframes season-fall { to { transform: translate(40px, 105vh) rotate(300deg); } }
 @keyframes season-glow { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @keyframes season-globe { 50% { transform: translateY(2.5px); } }
