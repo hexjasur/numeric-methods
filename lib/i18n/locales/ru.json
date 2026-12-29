@@ -1,5 +1,6 @@
 {
   "nav": {
+    "toggle_sidebar": "Показать или скрыть боковую панель",
     "dashboard": "Workspace",
     "workspace": "Workspace",
     "about": "О проекте",

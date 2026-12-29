@@ -1,5 +1,6 @@
 {
   "nav": {
+    "toggle_sidebar": "Show or hide the sidebar",
     "dashboard": "Workspace",
     "workspace": "Workspace",
     "about": "About",
