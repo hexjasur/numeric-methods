@@ -148,7 +148,7 @@ export function SplashScreen() {
               style={{ '--d': '0.87s' } as React.CSSProperties}
             />
           </svg>
-          <SeasonHat className="splash-hat left-[-4%] top-[-12%] w-[51%] -rotate-[24deg]" />
+          <SeasonHat className="splash-hat left-[-6%] top-[-7%] w-[51%] -rotate-[36deg]" />
         </div>
 
         <p
