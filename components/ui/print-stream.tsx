@@ -36,7 +36,8 @@ export function PsHero({
   lead,
   conditionMain,
   conditionSub,
-  art
+  art,
+  aside
 }: {
   eyebrow: React.ReactNode;
   title: React.ReactNode;
@@ -46,14 +47,16 @@ export function PsHero({
   conditionSub?: React.ReactNode;
   /** Optional illustration (public path) shown beside the hero text on large screens. */
   art?: string;
+  /** Optional content beside the hero text on wide screens, below it otherwise; the title is smaller to stay on one line. */
+  aside?: React.ReactNode;
 }) {
   return (
-    <section className={`my-4 sm:my-8 grid gap-4 sm:gap-8 items-center ${art ? "xl:grid-cols-[minmax(0,1fr)_auto]" : ""}`}>
+    <section className={`my-4 sm:my-8 grid gap-4 sm:gap-8 items-center ${art ? "xl:grid-cols-[minmax(0,1fr)_auto]" : ""} ${aside ? "min-[1180px]:grid-cols-[minmax(0,1fr)_auto]" : ""}`}>
       <div className="min-w-0 max-w-full">
         <span className="block font-mono text-[11px] sm:text-xs font-semibold tracking-[.12em] sm:tracking-[.14em] uppercase text-muted leading-[1.2]">
           {eyebrow}
         </span>
-        <h1 className="my-2.5 sm:my-5 text-[clamp(28px,6.5vw,72px)] font-bold leading-[1.05] tracking-[-.04em] sm:tracking-[-.06em] break-words">
+        <h1 className={`my-2.5 sm:my-5 ${aside ? "text-[clamp(28px,6.5vw,56px)]" : "text-[clamp(28px,6.5vw,72px)]"} font-bold leading-[1.05] tracking-[-.04em] sm:tracking-[-.06em] break-words`}>
           {title} <em className="not-italic text-cyan relative after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[.06em] after:h-[.07em] after:bg-brand">{titleHighlight}</em>
         </h1>
         <p className="m-0 text-muted text-[14px] sm:text-[17px] max-w-[520px] leading-relaxed">
@@ -61,6 +64,7 @@ export function PsHero({
         </p>
       </div>
       {art && <PsArt src={art} />}
+      {aside}
       {conditionMain && (
         <div className="border border-line bg-panel rounded-[10px] py-2.5 px-3 sm:py-3.5 sm:px-4.5 shadow-[var(--shadow)] relative overflow-x-auto overflow-y-hidden max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden whitespace-nowrap before:content-[''] before:absolute before:inset-0 before:bg-[var(--stripe)] before:pointer-events-none mt-2 sm:mt-5">
           <span className="relative block font-mono text-base sm:text-lg md:text-xl font-semibold text-ink [&>b]:text-brand [&_.katex]:font-normal [&_.katex]:text-[0.92em]">

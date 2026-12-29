@@ -4,6 +4,7 @@ import { ArrowUpRight, Atom, Binary, Calculator, CheckCircle2, Code2, Cpu, Exter
 import Link from 'next/link';
 import { PsHero, PsStrip, PsPanel, PsPanelHead } from '@/components/ui/print-stream';
 import { ExternalLink as OutLink } from '@/components/shell/external-link';
+import { ModelViewer } from '@/components/ui/model-viewer';
 import { useI18n } from '@/components/i18n-provider';
 import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
@@ -172,7 +173,13 @@ export function AboutPage() {
           </span>
         }
         lead={t('about.hero_lead')}
-      />
+        aside={
+          <ModelViewer
+            src="/models/logo.glb"
+            poster="/logo.webp"
+            alt="Sonli Usullar"
+            className="w-full max-w-[170px] justify-self-center sm:max-w-[260px] min-[1180px]:w-[260px]"
+          />
 
 
       {/* ── 01: MUALLIF VA KONSEPSIYA ── */}
