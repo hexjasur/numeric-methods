@@ -55,7 +55,7 @@
     "author_eyebrow": "Muallif",
     "author_name": "Haydarov Jasurbek",
     "author_role": "Qarşi Davlat Universiteti talabasi · Amaliy Matematika",
-    "author_bio": "Men amaliy matematika yönalişida öqiyman. Sonli Usullar laboratoriya işlarini qölda qayta-qayta hisoblamaslik va algoritmlarning har bir iteratsiyasini köriş ehtiyojidan boşlangan. Hozir u 28 ta usulni qadamma-qadam yeçim va grafiklar bilan qamrab olgan kross-platforma loyiha. Next.js, TypeScript va Tauri asosidagi yagona kod bazasidan veb-versiya hamda Windows, Linux va Android ilovalari yiğiladi.",
+    "author_bio": "Amaliy matematika talabasi sifatida laboratoriya hisoblarini avtomatlaştiriş va algoritmlarning har bir iteratsiyasini tekşiriş uçun Sonli Usullarni işlab çiqdim. Bugun u {count} ta usulni qamrab olgan kross-platforma loyiha: Next.js, TypeScript va Tauri asosidagi bitta kod bazasi veb, Windows, Linux va Android versiyalarini beradi.",
     "contact_tg": "Telegram",
     "contact_github": "GitHub",
     "features_title": "Bu yerda nima qila olasiz",

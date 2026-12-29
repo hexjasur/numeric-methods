@@ -55,7 +55,7 @@
     "author_eyebrow": "Author",
     "author_name": "Jasurbek Haydarov",
     "author_role": "Karshi State University Student · Applied Mathematics",
-    "author_bio": "I study applied mathematics. Sonli Usullar started from wanting to stop redoing lab assignments by hand and to see every iteration of an algorithm. Today it is a cross-platform project covering 28 methods with step-by-step solutions and graphs. A single Next.js, TypeScript and Tauri codebase builds the web version and the Windows, Linux and Android apps.",
+    "author_bio": "As an applied mathematics student, I built Sonli Usullar to automate lab calculations and to check every iteration of the algorithms. Today it is a cross-platform project covering {count} methods: one Next.js, TypeScript and Tauri codebase produces the web, Windows, Linux and Android versions.",
     "contact_tg": "Telegram",
     "contact_github": "GitHub",
     "features_title": "What you can do here",

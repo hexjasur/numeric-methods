@@ -7,6 +7,7 @@ import { ExternalLink as OutLink } from '@/components/shell/external-link';
 import { DoomBadge } from '@/components/ui/doom-badge';
 import { ModelViewer } from '@/components/ui/model-viewer';
 import { useI18n } from '@/components/i18n-provider';
+import { METHODS } from '@/lib/methods';
 import { useIsTauri } from '@/lib/use-is-tauri';
 import packageJson from '@/package.json';
 
@@ -220,7 +221,7 @@ export function AboutPage() {
             </div>
 
             <p className="text-[14.5px] leading-relaxed text-ink/90 max-w-2xl">
-              {t('about.author_bio')}
+              {t('about.author_bio', { count: METHODS.length })}
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-2 border-t border-line">
