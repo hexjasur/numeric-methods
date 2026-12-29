@@ -360,10 +360,7 @@ export function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-8 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-xs text-muted">
-            {t('about.footer_univ')}
-          </span>
+        <div className="mt-8 pt-5 border-t border-line flex flex-wrap items-center justify-end gap-4">
           <Link
             href="/methods/bisection"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-brand-ink font-semibold text-xs transition-colors hover:brightness-110"
