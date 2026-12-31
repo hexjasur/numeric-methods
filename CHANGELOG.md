@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.15.0](https://github.com/hexjasur/numeric-methods/compare/v3.14.0...v3.15.0) (2026-12-29)
+
+
+### ✨ Features
+
+* **about:** 3D logo, rewritten texts and sidebar toggle ([f21e151](https://github.com/hexjasur/numeric-methods/commit/f21e15199f04120180427faf896f769e11da3cac))
+* **about:** flare and scatter green sparks around the major ✨ ([92e488b](https://github.com/hexjasur/numeric-methods/commit/92e488b8e450c94a67d404a20a5a2a29ce8bcc83))
+* **about:** show the logo as a 3D model ✨ ([6731f21](https://github.com/hexjasur/numeric-methods/commit/6731f21bc66592863257ca1dd48e9a27230e8bdd))
+* **methods:** add elliptic, Fredholm and Volterra equations ✨ ([99ac6aa](https://github.com/hexjasur/numeric-methods/commit/99ac6aac86eaa536777864d0a79ebf453d9c1018))
+* **methods:** add elliptic, Fredholm and Volterra equations with a test label ✨ ([178f442](https://github.com/hexjasur/numeric-methods/commit/178f442eabc5f085d0f7b555fe87269dab3a6083))
+* **methods:** keep heat and wave problems in the address 🔗 ([e2a50c9](https://github.com/hexjasur/numeric-methods/commit/e2a50c930e182a8a886cb2671691022e35d60c7d))
+* **prompt:** describe query links of the new methods and test them 🧪 ([6a80216](https://github.com/hexjasur/numeric-methods/commit/6a8021616a4704d1eba53e916fbdf0568b362ac1))
+* **prompt:** explain the new query keys and add a fallback for unsolved tasks ✨ ([711726b](https://github.com/hexjasur/numeric-methods/commit/711726bef034bff4cbca5e05a2050b47ffa1f7d5))
+* **prompt:** serve the ticket prompt at /prompt ✨ ([b7079af](https://github.com/hexjasur/numeric-methods/commit/b7079af08f66beb57198a12bb51142f470ebb7f5))
+* **shell:** hide the sidebar with a button or Ctrl+B ✨ ([968aa6b](https://github.com/hexjasur/numeric-methods/commit/968aa6b9a8f01257eb80a4791a493522d2d012e3))
+* **sidebar:** accordion for method categories ✨ ([fa3f3f4](https://github.com/hexjasur/numeric-methods/commit/fa3f3f42c293f45806cbad53aceba7aa8413ead8))
+* **sidebar:** accordion for method categories ✨ ([0d564e5](https://github.com/hexjasur/numeric-methods/commit/0d564e5adab24882b4f7c9ba1d5b2b319c19a8b7))
+
+
+### 🐛 Bug Fixes
+
+* **about:** count the methods from the list 🐛 ([e3acb4a](https://github.com/hexjasur/numeric-methods/commit/e3acb4afdaa5bc418c1ad7ab59b0f7ead9437281))
+* **about:** describe the project as cross-platform 📝 ([3aa7029](https://github.com/hexjasur/numeric-methods/commit/3aa70297d4c5dcc69b7d67ffe8a50214738e613d))
+* **about:** rewrite the page texts in plain language 📝 ([e4696bd](https://github.com/hexjasur/numeric-methods/commit/e4696bda8204f423255c0798770e826e9c16f054))
+* **methods:** remove the note under the test label 🧹 ([5b193d0](https://github.com/hexjasur/numeric-methods/commit/5b193d009c2589dc71f690d4803ec939be400566))
+* **splash:** keep the hat tilted on the logo corner 🐛 ([815ebab](https://github.com/hexjasur/numeric-methods/commit/815ebab3af5fe6452607de7eb8597ce57a49830e))
+* **ui:** put every form above its solution and drop the inner scroll 🐛 ([52bfbb2](https://github.com/hexjasur/numeric-methods/commit/52bfbb2698726acc11b6b2ed70eed9251ede0919))
+
 ## [3.14.0](https://github.com/hexjasur/numeric-methods/compare/v3.13.1...v3.14.0) (2026-12-25)
 
 
