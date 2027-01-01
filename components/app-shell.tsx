@@ -48,7 +48,7 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
 
   return (
     <UpdateProvider>
-      <div className="flex min-h-screen text-ink font-sans text-[15px] leading-[1.5]">
+      <div className="flex min-h-[calc(100vh-var(--titlebar-h))] text-ink font-sans text-[15px] leading-[1.5]">
       <Sidebar open={mobileOpen} collapsed={collapsed} onNavigate={() => setMobileOpen(false)} />
 
       {mobileOpen && (
@@ -66,8 +66,8 @@ export function AppShell({ children }: Readonly<{ children: React.ReactNode }>) 
       />
 
       {/* ───────── CONTENT ───────── */}
-      <div className={`flex-1 min-w-0 flex flex-col min-h-screen transition-[margin] duration-300 ease-out print:ml-0 ${collapsed ? '' : 'md:ml-[272px]'}`}>
-        <header className="select-none sticky top-0 z-20 flex items-center justify-between h-[60px] sm:h-[72px] px-3 sm:px-6 md:px-8 bg-head-bg backdrop-blur-[12px] border-b border-line gap-2 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[1px] after:h-[1px] after:bg-[linear-gradient(90deg,var(--brand)_0_64px,transparent_64px)]">
+      <div className={`flex-1 min-w-0 flex flex-col min-h-[calc(100vh-var(--titlebar-h))] transition-[margin] duration-300 ease-out print:ml-0 ${collapsed ? '' : 'md:ml-[272px]'}`}>
+        <header className="select-none sticky top-[var(--titlebar-h)] z-20 flex items-center justify-between h-[60px] sm:h-[72px] px-3 sm:px-6 md:px-8 bg-head-bg backdrop-blur-[12px] border-b border-line gap-2 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[1px] after:h-[1px] after:bg-[linear-gradient(90deg,var(--brand)_0_64px,transparent_64px)]">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 mr-1">
             <button
               type="button"

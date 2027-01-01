@@ -43,7 +43,7 @@ export function SharedNote() {
   return (
     <div
       role="note"
-      className="fixed inset-x-4 top-20 z-40 mx-auto flex max-w-md items-start gap-3 overflow-hidden rounded-xl border border-line px-4 py-3 shadow-xl bg-[linear-gradient(135deg,color-mix(in_srgb,var(--brand)_10%,var(--panel)),color-mix(in_srgb,var(--cyan)_10%,var(--panel)))]"
+      className="fixed inset-x-4 top-[calc(80px+var(--titlebar-h))] z-40 mx-auto flex max-w-md items-start gap-3 overflow-hidden rounded-xl border border-line px-4 py-3 shadow-xl bg-[linear-gradient(135deg,color-mix(in_srgb,var(--brand)_10%,var(--panel)),color-mix(in_srgb,var(--cyan)_10%,var(--panel)))]"
     >
       <span
         aria-hidden="true"

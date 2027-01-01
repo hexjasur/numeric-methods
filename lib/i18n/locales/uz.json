@@ -1208,5 +1208,11 @@
     "map_2_t": "Keyingi yaqinlaşiş",
     "map_3_t": "Töxtaş şarti",
     "preset": "{n}-misol"
+  },
+  "titlebar": {
+    "minimize": "Yig‘ish",
+    "maximize": "Kattalashtirish",
+    "restore": "Asl o‘lchamga qaytarish",
+    "close": "Yopish"
   }
 }

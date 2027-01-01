@@ -1208,5 +1208,11 @@
     "map_2_t": "Next approximation",
     "map_3_t": "Stopping rule",
     "preset": "Example {n}"
+  },
+  "titlebar": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close"
   }
 }

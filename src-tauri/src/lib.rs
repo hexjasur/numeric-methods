@@ -8,8 +8,17 @@ pub fn run() {
 
     #[cfg(desktop)]
     {
+        let window_state = tauri_plugin_window_state::Builder::default();
+        // Windows draws its own title bar: a saved `decorated: true` from an older
+        // version must not bring the native one back.
+        #[cfg(windows)]
+        let window_state = window_state.with_state_flags(
+            tauri_plugin_window_state::StateFlags::all()
+                - tauri_plugin_window_state::StateFlags::DECORATIONS,
+        );
+
         builder = builder
-            .plugin(tauri_plugin_window_state::Builder::default().build())
+            .plugin(window_state.build())
             .plugin(tauri_plugin_updater::Builder::new().build());
     }
 

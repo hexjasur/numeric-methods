@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/config";
 import { RootJsonLd } from "@/components/seo/json-ld";
 import { Offline } from "@/components/pwa/offline";
 import { SeasonDecor } from "@/components/season/season-decor";
+import { TitleBar } from "@/components/shell/title-bar";
 import { CONTENT_FONT_SCALE, MATH_FONT_SCALE, SEASON_BOOT_SCRIPT } from "@/lib/settings";
 
 const geistSans = { variable: "--font-geist-sans" };
@@ -131,6 +132,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 } catch {
   document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
+if ("__TAURI_INTERNALS__" in window && /Windows/.test(navigator.userAgent)) {
+  document.documentElement.dataset.titlebar = "true";
+}
 try {
   const settings = JSON.parse(localStorage.getItem("app-settings") || "{}");
   const reduceMotion = settings.reduceMotion === true;
@@ -149,6 +153,7 @@ try {
         <TopLoader />
         <Offline />
         <I18nProvider>
+          <TitleBar />
           <ToastProvider>{children}</ToastProvider>
         </I18nProvider>
       </body>

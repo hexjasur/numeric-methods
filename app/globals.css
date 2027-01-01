@@ -37,7 +37,12 @@
   --sar: env(safe-area-inset-right, 0px);
   --content-font-scale: 1;
   --math-font-scale: 1;
+  --titlebar-h: 0px;
 }
+
+/* Custom title bar: Windows desktop app only, see components/shell/title-bar.tsx */
+html[data-titlebar] { --titlebar-h: 36px; scroll-padding-top: var(--titlebar-h); }
+html[data-titlebar] body { padding-top: var(--titlebar-h); }
 
 :root[data-theme="dark"] {
   --bg: #0a0b0d;
@@ -183,7 +188,7 @@
 }
 
 #nprogress .bar {
-  top: var(--sat, 0px) !important;
+  top: calc(var(--sat, 0px) + var(--titlebar-h)) !important;
   height: 3px !important;
   background: linear-gradient(90deg, var(--brand) 0%, #ff8c42 55%, var(--cyan) 100%) !important;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.16);
